@@ -1,0 +1,4 @@
+interface:
+  default_prompt: Build my brand from scratch — I'm just starting out
+  display_name: Smart Web Advisors — Brand Builder
+  short_description: 'Your branding concierge. Builds a complete small-business brand '

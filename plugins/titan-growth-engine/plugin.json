@@ -1,0 +1,28 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "Conversion Content OS is an AI system that creates high-converting social media content, scroll-stopping visuals, and scalable growth strategies. It turns ideas into ready-to-publish assets designed to drive leads, sales, and revenue.",
+  "name": "gpt-f53ad14be3845815b20c9c8748a4ea84",
+  "version": "0.2.1+bundle.b3a540a3d2f26a23313834033dd0641f",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "skills"
+        ],
+        "category": "Other",
+        "defaultPrompt": [
+          "Use the Visual Hook System for this: [BUSINESS / OFFER / AUDIENCE / PLATFORM / GOAL / PROBLEM / CTA]",
+          "Turn my idea into a complete content system",
+          "Build a scroll-stopping image + caption for this offer"
+        ],
+        "developerName": "Larry Christman",
+        "displayName": "Titan Growth Engine",
+        "longDescription": "Conversion Content OS is an AI system that creates high-converting social media content, scroll-stopping visuals, and scalable growth strategies. It turns ideas into ready-to-publish assets designed to drive leads, sales, and revenue.",
+        "shortDescription": "Plan business growth content"
+      }
+    }
+  }
+}

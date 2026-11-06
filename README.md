@@ -1,51 +1,78 @@
-# Smart Web Advisors Plugin Marketplace — Private Pilot
+# Smart Web Advisors Plugin Collection
 
-Two reusable ChatGPT/Codex workflow plugins, prepared for Larry Christman.
+13 Larry Christman-authored ChatGPT/Codex plugins, exported to this private repository with individual installation ZIPs.
 
-| Plugin | Version | Included capabilities |
-| --- | --- | --- |
-| Marketing Powerhouse | 0.9.19 | Brand profiles, strategy, source research, prospecting, content, campaigns, GHL CSV tools, creative direction, quality review and audit references |
-| Video Prompt Architect | 0.2.1+bundle.14734b64080b98194352ee979c13e6e6 | Cinematic video concepts and scene-by-scene generation prompts |
+## Install a plugin — simplest option
 
-These are instruction and helper-script packages. They rely on the receiving host's available tools for browsing, image generation and file creation. They do not include an AI model, a hosted API, GHL credentials, client brand records, or a rendered-video service. Video Prompt Architect writes prompts; a connected production tool is needed to render videos. GHL direct scheduling requires a separately authorized connection; CSV preparation is included.
+1. Get read access to this private GitHub repository from the owner.
+2. Choose **Download ZIP** below. On the GitHub file page, use **Download raw file** to save that ZIP. Keep the plugin ZIP compressed.
+3. In ChatGPT, open **Customize → Plugins → Add → Upload plugin archive**.
+4. Select ONE plugin ZIP, follow the prompts, and install/enable the plugin if prompted.
+5. Start a new conversation, select the plugin with `@`, and try a small task.
 
-## Repository
+Account and workspace permissions determine whether archive upload is available. Do not upload GitHub's **Code → Download ZIP** archive through that menu: it contains the whole collection, rather than one plugin.
 
-Private pilot source: https://github.com/Smartwebadvisors-com/swa-plugin-marketplace
+| Plugin | Individual installation archive |
+| --- | --- |
+| Authority Architect | [Download ZIP](downloads/authority-architect.zip) |
+| Batch Image Generator | [Download ZIP](downloads/batch-image-generator.zip) |
+| Digital Product Architect | [Download ZIP](downloads/digital-product-architect.zip) |
+| Email Conversion Architect | [Download ZIP](downloads/email-conversion-architect.zip) |
+| Inbox Ready Email Architect | [Download ZIP](downloads/inbox-ready-email-architect.zip) |
+| Marketing 2026 Strategist | [Download ZIP](downloads/marketing-2026-strategist.zip) |
+| Marketing Powerhouse | [Download ZIP](downloads/marketing-powerhouse.zip) |
+| Marketing Strategy Operator | [Download ZIP](downloads/marketing-strategy-operator.zip) |
+| Nexus Marketing Engine | [Download ZIP](downloads/nexus-marketing-engine.zip) |
+| Smart Web Advisors — Brand Builder | [Download ZIP](downloads/smart-web-advisors-brand-builder.zip) |
+| Social Content Architect | [Download ZIP](downloads/social-content-architect.zip) |
+| Titan Growth Engine | [Download ZIP](downloads/titan-growth-engine.zip) |
+| Video Prompt Architect | [Download ZIP](downloads/video-prompt-architect.zip) |
 
-The catalog is `.agents/plugins/marketplace.json`. Each plugin has its own directory under `plugins/`. Keep hidden folders when copying or cloning this repository. Original ChatGPT workspace plugins are unchanged.
+## What transfers
 
-## Install in another ChatGPT workspace
+Each ZIP contains one plugin, its instructions and supporting files, and its existing assets where present. Plugin names, versions, workflow instructions and component files are preserved. Installed ChatGPT plugins are not changed by this export.
 
-A workspace admin who can read the repository opens Admin → Plugins → Add → Import marketplace. Use the repository URL, leave Path empty (the catalog is at `.agents/plugins/marketplace.json`), and optionally select `main`. Import, then install the desired plugin and test it in a new conversation. Receiving workspace policies and supported features apply. Importing does not connect external service accounts.
+These packages do not transfer conversations, private Library files, client brand records, credentials, paid subscriptions or account connections. Research, image generation, file creation and external actions use tools available to the recipient's ChatGPT/Codex environment. Video Prompt Architect writes prompts; rendering videos requires a separate production service. Marketing Powerhouse includes GHL CSV preparation tools; direct scheduling requires a separately authorized integration.
 
-Do not add source workspace `pluginId` values to this distribution catalog: this is a separate pilot installation, not a migration of the existing workspace plugins.
+## GitHub marketplace option
 
-## Use in local Codex
+The catalog is `.agents/plugins/marketplace.json` and the plugin folders are under `plugins/`.
+
+For workspaces offering marketplace imports, a workspace admin uses **Admin → Plugins → Add → Import marketplace**, enters `https://github.com/Smartwebadvisors-com/swa-plugin-marketplace`, and leaves Path blank. This option is separate from the ordinary Plugins Add menu and may not be available in every account. Use the individual ZIP route above if it is absent.
+
+For a supported Codex client:
 
 ```bash
 codex plugin marketplace add Smartwebadvisors-com/swa-plugin-marketplace
 ```
 
-Use the supported plugin browser to install and enable a plugin. Private-repository access is required. Verify availability on the recipient's client before relying on it.
+Use the client's plugin browser to install and enable a plugin. Private-repository authentication is required. Sharing repository access does not automatically install plugins or connect accounts. Updating the repository does not automatically update manually uploaded ZIP installations.
 
-## Suggested acceptance checks
+## Verification and limitations
 
-- Marketing Powerhouse: supply a fictional business profile and request three social posts. Confirm it uses supplied facts and labels missing information.
-- Campaign export: run the bundled offline tests, then prepare a CSV from a fictional campaign. No live scheduling is part of this pilot.
-- Video Prompt Architect: request a 25-second Reel with voiceover, music direction and timed scenes. Confirm the result is a script/prompt rather than a claim that a video was rendered.
-- Confirm both names, icons and skills appear after importing. A second-account installation has NOT yet been tested.
+- All 13 packages pass manifest, skill metadata, category, icon-reference and archive layout checks.
+- All 25 skills and original supporting components are included; workflow files are compared byte for byte with the installed source packages.
+- Individual ZIP contents are compared byte for byte against their exported plugin folders.
+- `downloads/SHA256SUMS.txt` records a checksum for every installation ZIP.
+- Marketing Powerhouse's 24 campaign tests and 17 offline reporting tests pass. No paid API calls or live CRM actions are part of these checks.
+- Installation in another account has not been tested. Recipients should install one plugin first and try a small task before relying on the collection.
 
-## Distribution notes
+Try Marketing Powerhouse with a fictional business and ask for three posts. Try Video Prompt Architect with a 25-second Reel brief and confirm the output is a prompt/script. Check that supplied facts are used correctly and missing information is labeled.
 
-Source plugin names and versions are preserved. Added the portable manifest schema; added a portable manifest to Video Prompt Architect; shortened listing subtitles. No workflow text or source workspace installation was changed. Marketing Powerhouse retains its first three starter prompts in their original order to meet the three-prompt packaging limit. Its fourth starter prompt remains available here for manual use: `RUN FULL SELF-AUDIT: test and score Marketing Powerhouse capabilities with evidence and an improvement plan`.
+## Source and packaging records
 
-The existing Marketing-powerhouse GitHub repository is a separate web application. This pilot does not change it.
+`inventory.json` records the installed versions available in this ChatGPT session and original component hashes. This covers the 13 created plugins visible in the user's installed collection; it is not an account-wide enumeration API.
 
-## Ownership and reuse
+`provenance/original-manifests/` preserves complete original compatibility manifests, including all starter prompts. Packaging adds a portable schema manifest and shortens listing subtitles to the required length. Marketing Powerhouse's four original starter prompts are preserved in provenance; its installation manifests expose the first three to meet the packaging limit. Its self-audit skill remains included.
 
-Prepared for Larry Christman / Smart Web Advisors. No open-source license is granted by this private pilot. Recipients need the owner's permission to redistribute. Choose an explicit license before any public release.
+Third-party tools such as GitHub, Windsor.ai and Plugin Creator are not Larry-created plugins and are not exported here. No open-source license or redistribution permission is granted by this private export; contact the owner for reuse terms.
 
-Official installation references:
-- https://learn.chatgpt.com/docs/enterprise/plugin-management
-- https://developers.openai.com/plugins/build/plugins
+## Rebuild installation archives
+
+With Python 3 and PyYAML installed, run:
+
+```bash
+python scripts/build_packages.py
+```
+
+The script validates all packages and recreates the individual ZIPs, checksums and `VALIDATION.json` without network calls. It does not fetch newer ChatGPT plugin releases; source must be refreshed before rebuilding updates.

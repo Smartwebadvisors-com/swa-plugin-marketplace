@@ -1,0 +1,26 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "Strategy-first marketing engine with explicit assumptions.",
+  "interface": {
+    "capabilities": [
+      "skills"
+    ],
+    "category": "Productivity",
+    "composerIcon": "./assets/gpt-icon.png",
+    "defaultPrompt": [
+      "Run a Nexus audit and flag assumptions.",
+      "Create a 90-day roadmap and note where clarity is needed.",
+      "Analyze this business strategically and call out gaps."
+    ],
+    "developerName": "Larry Christman",
+    "displayName": "Nexus Marketing Engine",
+    "logo": "./assets/gpt-icon.png",
+    "longDescription": "Strategy-first marketing engine with explicit assumptions.",
+    "shortDescription": "Integrated marketing workflows"
+  },
+  "name": "gpt-a49fd24f5809687ee328f681be06c938",
+  "skills": "./skills/",
+  "version": "0.1.1+bundle.a8541c2d1dc1dc270c30ca8bb265f5ce"
+}

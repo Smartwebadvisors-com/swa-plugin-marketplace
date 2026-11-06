@@ -5,16 +5,64 @@
   },
   "plugins": [
     {
-      "name": "gpt-d6fa6a3b1d2adcf4ff8b320fd5d4f5e2",
+      "name": "gpt-0ae71238691872562a7cc238d33c05e5",
       "source": {
         "source": "local",
-        "path": "./plugins/marketing-powerhouse"
+        "path": "./plugins/authority-architect"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Other"
+    },
+    {
+      "name": "gpt-2030f67c3b18d6074dd1bb1fa43f85c4",
+      "source": {
+        "source": "local",
+        "path": "./plugins/email-conversion-architect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Other"
+    },
+    {
+      "name": "gpt-44ed79aabde7c77e83868c778dfb7641",
+      "source": {
+        "source": "local",
+        "path": "./plugins/smart-web-advisors-brand-builder"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Other"
+    },
+    {
+      "name": "gpt-61ffa9988ddd69144a82db40a698db0e",
+      "source": {
+        "source": "local",
+        "path": "./plugins/marketing-strategy-operator"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Other"
+    },
+    {
+      "name": "gpt-78ea00fb6c34d05db3b65ffb5145b3ac",
+      "source": {
+        "source": "local",
+        "path": "./plugins/marketing-2026-strategist"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Other"
     },
     {
       "name": "gpt-8488782a6170f493e3609bbb45ca702f",
@@ -27,6 +75,90 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Creativity"
+    },
+    {
+      "name": "gpt-95d62b8af6d97e5cc39d09c51f2b2cdb",
+      "source": {
+        "source": "local",
+        "path": "./plugins/digital-product-architect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "gpt-9694c987f03a435152ac298159bba376",
+      "source": {
+        "source": "local",
+        "path": "./plugins/batch-image-generator"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Other"
+    },
+    {
+      "name": "gpt-a49fd24f5809687ee328f681be06c938",
+      "source": {
+        "source": "local",
+        "path": "./plugins/nexus-marketing-engine"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "gpt-d32c56611c2d1564f5d5d9ad9d4f6c65",
+      "source": {
+        "source": "local",
+        "path": "./plugins/social-content-architect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "gpt-d6fa6a3b1d2adcf4ff8b320fd5d4f5e2",
+      "source": {
+        "source": "local",
+        "path": "./plugins/marketing-powerhouse"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "gpt-e0eba349ca657353f82e1877e7e4b3a0",
+      "source": {
+        "source": "local",
+        "path": "./plugins/inbox-ready-email-architect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    },
+    {
+      "name": "gpt-f53ad14be3845815b20c9c8748a4ea84",
+      "source": {
+        "source": "local",
+        "path": "./plugins/titan-growth-engine"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Other"
     }
   ]
 }

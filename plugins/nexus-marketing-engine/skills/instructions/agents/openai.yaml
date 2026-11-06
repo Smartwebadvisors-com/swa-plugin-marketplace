@@ -1,0 +1,4 @@
+interface:
+  default_prompt: Run a Nexus audit and flag assumptions.
+  display_name: Nexus Marketing Engine
+  short_description: Strategy-first marketing engine with explicit assumptions.

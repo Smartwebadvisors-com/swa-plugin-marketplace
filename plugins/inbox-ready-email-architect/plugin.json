@@ -1,0 +1,30 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "Creates engaging, inbox-safe email copy for campaigns and invitations.",
+  "name": "gpt-e0eba349ca657353f82e1877e7e4b3a0",
+  "version": "0.3.1+bundle.0db1c80d02b085b05e1ead10d27bfb7a",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "skills"
+        ],
+        "category": "Creativity",
+        "composerIcon": "./assets/gpt-icon.png",
+        "defaultPrompt": [
+          "Create a high-deliverability intro email for a new product launch",
+          "Write an invitation email optimized for inbox placement",
+          "Generate a campaign email with subject line A/B options"
+        ],
+        "developerName": "Larry Christman",
+        "displayName": "Inbox Ready Email Architect",
+        "logo": "./assets/gpt-icon.png",
+        "longDescription": "Creates engaging, inbox-safe email copy for campaigns and invitations.",
+        "shortDescription": "Create clear, effective emails"
+      }
+    }
+  }
+}

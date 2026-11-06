@@ -1,12 +1,116 @@
 {
   "date": "2026-11-06",
-  "packaging_checks": "passed",
-  "skill_counts": {
-    "Marketing Powerhouse": 13,
-    "Video Prompt Architect": 1
-  },
+  "plugin_count": 13,
+  "package_validation": "passed",
+  "source_components_preserved": true,
+  "zip_byte_comparison": "passed",
   "offline_campaign_tests": 24,
   "offline_reporting_tests": 17,
-  "live_installation": "not tested; recipient import and smoke tests pending",
-  "credential_scan": "No credential patterns found in inspected source; optional evaluator reads user-provided environment key."
+  "recipient_installation": "not tested",
+  "results": [
+    {
+      "plugin": "Authority Architect",
+      "version": "0.2.1+bundle.d4e2295c09315a3a607f7bc77ab8e2a8",
+      "skills": 1,
+      "files": 6,
+      "zip": "downloads/authority-architect.zip",
+      "sha256": "21b7641cf98a2006ece2a0571e20b7a0173968a56f113a35ef30798aebfba7eb"
+    },
+    {
+      "plugin": "Email Conversion Architect",
+      "version": "0.2.1+bundle.7785463abd04678b428c73c28a44937b",
+      "skills": 1,
+      "files": 6,
+      "zip": "downloads/email-conversion-architect.zip",
+      "sha256": "25b56c1d6f0bf382b45c6c39f235fd5926f0642fa2f536be6ca98472613f5522"
+    },
+    {
+      "plugin": "Smart Web Advisors \u2014 Brand Builder",
+      "version": "0.4.1+bundle.a8581378eb07f003c9f068bfc3c95776",
+      "skills": 1,
+      "files": 12,
+      "zip": "downloads/smart-web-advisors-brand-builder.zip",
+      "sha256": "9c8395ea21cc7e6ca92507b4bbd44afab32c4b1885927547ce4aecd65890ea75"
+    },
+    {
+      "plugin": "Marketing Strategy Operator",
+      "version": "0.1.1+bundle.33b4265597ff931f0d8b10bb8d01900c",
+      "skills": 1,
+      "files": 6,
+      "zip": "downloads/marketing-strategy-operator.zip",
+      "sha256": "7c457044bea1d09fb719cdf42ce1428e9ab84b5182b2c564d9a29705dbe408e1"
+    },
+    {
+      "plugin": "Marketing 2026 Strategist",
+      "version": "0.2.1+bundle.65815b72e3b786cf40af390c173cc38c",
+      "skills": 1,
+      "files": 7,
+      "zip": "downloads/marketing-2026-strategist.zip",
+      "sha256": "df44ffaf23c9d324bd9dcd53f6c6a2b9d4e71c360e75518711b825be3559ac24"
+    },
+    {
+      "plugin": "Video Prompt Architect",
+      "version": "0.2.1+bundle.14734b64080b98194352ee979c13e6e6",
+      "skills": 1,
+      "files": 6,
+      "zip": "downloads/video-prompt-architect.zip",
+      "sha256": "a8a8e8c7e2745aacfd6639d9eec636faf90e898e29754026170b175b55f28695"
+    },
+    {
+      "plugin": "Digital Product Architect",
+      "version": "0.1.1+bundle.15daf1b558a07ed9ad212dc123f05e6b",
+      "skills": 1,
+      "files": 6,
+      "zip": "downloads/digital-product-architect.zip",
+      "sha256": "036a808ec7f0fe8861faee4e54f2375892a0f66bbcc829772d2b7206d2831a6d"
+    },
+    {
+      "plugin": "Batch Image Generator",
+      "version": "0.7.1+bundle.4685a886d7de4b5f2d612889bb2997e3",
+      "skills": 1,
+      "files": 15,
+      "zip": "downloads/batch-image-generator.zip",
+      "sha256": "b76af3c5421b218f6d4fd3843aea30954a02cb75b07a075cf2ca04de2e51429e"
+    },
+    {
+      "plugin": "Nexus Marketing Engine",
+      "version": "0.1.1+bundle.a8541c2d1dc1dc270c30ca8bb265f5ce",
+      "skills": 1,
+      "files": 6,
+      "zip": "downloads/nexus-marketing-engine.zip",
+      "sha256": "5ea7484a7179544c0e21b5ee585c89eb2acc3c804b1ea049acc89f30829ad5e9"
+    },
+    {
+      "plugin": "Social Content Architect",
+      "version": "0.5.1+bundle.6a0963b35abc2bd08afa52272264a294",
+      "skills": 1,
+      "files": 14,
+      "zip": "downloads/social-content-architect.zip",
+      "sha256": "218d84ed36d382545d571b4c9b0faa4923214277c08dc02982aa4c5b1ea4d944"
+    },
+    {
+      "plugin": "Marketing Powerhouse",
+      "version": "0.9.19",
+      "skills": 13,
+      "files": 71,
+      "zip": "downloads/marketing-powerhouse.zip",
+      "sha256": "adaaa5ba6a472c70c743e9d0231f0df966e7e6de47e8b7da61eb35009207105f"
+    },
+    {
+      "plugin": "Inbox Ready Email Architect",
+      "version": "0.3.1+bundle.0db1c80d02b085b05e1ead10d27bfb7a",
+      "skills": 1,
+      "files": 6,
+      "zip": "downloads/inbox-ready-email-architect.zip",
+      "sha256": "c1b1fd35a839733cafed6ed4896e56df4c56b8d26a0256643635b5e405d15ce2"
+    },
+    {
+      "plugin": "Titan Growth Engine",
+      "version": "0.2.1+bundle.b3a540a3d2f26a23313834033dd0641f",
+      "skills": 1,
+      "files": 9,
+      "zip": "downloads/titan-growth-engine.zip",
+      "sha256": "3788f534a0eb9f2f6c9a26b12f9ca1bd1344ad630a897a41d9fcd9b36d6a1a06"
+    }
+  ]
 }

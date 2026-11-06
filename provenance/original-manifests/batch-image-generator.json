@@ -1,0 +1,26 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "Generates batches of photorealistic, single-subject images for social media — plus memes and animated GIFs.",
+  "interface": {
+    "capabilities": [
+      "skills"
+    ],
+    "category": "Other",
+    "composerIcon": "./assets/gpt-icon.png",
+    "defaultPrompt": [
+      "Batch of 4 photoreal images — here's my subject",
+      "Make me a meme with this caption",
+      "Turn one image into a looping GIF"
+    ],
+    "developerName": "Larry Christman",
+    "displayName": "Batch Image Generator",
+    "logo": "./assets/gpt-icon.png",
+    "longDescription": "Generates batches of photorealistic, single-subject images for social media — plus memes and animated GIFs.",
+    "shortDescription": "Generates batches of photorealistic, single-subject images for social media — plus memes and animated GIFs."
+  },
+  "name": "gpt-9694c987f03a435152ac298159bba376",
+  "skills": "./skills/",
+  "version": "0.7.1+bundle.4685a886d7de4b5f2d612889bb2997e3"
+}

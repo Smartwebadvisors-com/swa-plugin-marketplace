@@ -1,0 +1,5 @@
+interface:
+  default_prompt: 'Use the Visual Hook System for this: [BUSINESS / OFFER / AUDIENCE
+    / PLATFORM / GOAL / PROBLEM / CTA]'
+  display_name: Titan Growth Engine
+  short_description: Conversion Content OS is an AI system that creates high-converti

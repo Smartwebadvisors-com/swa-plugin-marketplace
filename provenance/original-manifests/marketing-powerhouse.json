@@ -1,0 +1,32 @@
+{
+  "interface": {
+    "capabilities": [
+      "skills"
+    ],
+    "category": "Productivity",
+    "composerIcon": "./assets/gpt-icon.png",
+    "defaultPrompt": [
+      "Find 50 multi-industry business prospects and prepare call sheets for Smart Web Advisors",
+      "Analyze this website or YouTube channel for brand strategy, audience intelligence and content opportunities",
+      "Create a LinkedIn post and quality-checked graphic for Smart Web Advisors",
+      "RUN FULL SELF-AUDIT: test and score Marketing Powerhouse capabilities with evidence and an improvement plan"
+    ],
+    "developerName": "Larry Christman",
+    "displayName": "Marketing Powerhouse",
+    "logo": "./assets/gpt-icon.png",
+    "longDescription": "Brand-aware strategy, prospect discovery, outreach, content, creative production, quality control, launches and optimization.",
+    "shortDescription": "Brand-aware marketing and prospect intelligence"
+  },
+  "name": "gpt-d6fa6a3b1d2adcf4ff8b320fd5d4f5e2",
+  "version": "0.9.19",
+  "description": "Marketing Powerhouse with multi-industry prospect research and outreach workflows.",
+  "author": {
+    "name": "Larry Christman"
+  },
+  "keywords": [
+    "prospecting",
+    "lead generation",
+    "marketing"
+  ],
+  "skills": "./skills"
+}

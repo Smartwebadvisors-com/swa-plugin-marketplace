@@ -5,6 +5,12 @@
   "author": {
     "name": "Larry Christman"
   },
+  "keywords": [
+    "prospecting",
+    "lead generation",
+    "marketing"
+  ],
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -25,6 +31,5 @@
         "shortDescription": "Marketing strategy and content"
       }
     }
-  },
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+  }
 }

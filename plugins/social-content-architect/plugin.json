@@ -1,0 +1,30 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "Create scroll-stopping content backed by psychology and strategy.",
+  "name": "gpt-d32c56611c2d1564f5d5d9ad9d4f6c65",
+  "version": "0.5.1+bundle.6a0963b35abc2bd08afa52272264a294",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "skills"
+        ],
+        "category": "Developer Tools",
+        "composerIcon": "./assets/gpt-icon.png",
+        "defaultPrompt": [
+          "Write me 10 hooks for [topic] on [platform]",
+          "My content gets views but no leads — diagnose it",
+          "Build a 30-day content plan for my business"
+        ],
+        "developerName": "Larry Christman",
+        "displayName": "Social Content Architect",
+        "logo": "./assets/gpt-icon.png",
+        "longDescription": "Create scroll-stopping content backed by psychology and strategy.",
+        "shortDescription": "Create social media content"
+      }
+    }
+  }
+}

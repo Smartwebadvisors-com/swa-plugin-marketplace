@@ -1,0 +1,5 @@
+interface:
+  default_prompt: Batch of 4 photoreal images — here's my subject
+  display_name: Batch Image Generator
+  short_description: Generates batches of photorealistic, single-subject images for
+    s

@@ -1,0 +1,30 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "Strategy-first marketing with adaptive executive discovery",
+  "name": "gpt-61ffa9988ddd69144a82db40a698db0e",
+  "version": "0.1.1+bundle.33b4265597ff931f0d8b10bb8d01900c",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "skills"
+        ],
+        "category": "Other",
+        "composerIcon": "./assets/gpt-icon.png",
+        "defaultPrompt": [
+          "Run an executive intake for my business",
+          "Ask the right questions to shape my strategy",
+          "Create a strategy-first marketing plan"
+        ],
+        "developerName": "Larry Christman",
+        "displayName": "Marketing Strategy Operator",
+        "logo": "./assets/gpt-icon.png",
+        "longDescription": "Strategy-first marketing with adaptive executive discovery",
+        "shortDescription": "Plan practical marketing"
+      }
+    }
+  }
+}

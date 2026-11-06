@@ -1,0 +1,30 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "From idea to build-ready product.",
+  "name": "gpt-95d62b8af6d97e5cc39d09c51f2b2cdb",
+  "version": "0.1.1+bundle.15daf1b558a07ed9ad212dc123f05e6b",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "skills"
+        ],
+        "category": "Productivity",
+        "composerIcon": "./assets/gpt-icon.png",
+        "defaultPrompt": [
+          "Design analytics alerts for my product",
+          "Map events to PostHog",
+          "Turn this idea into a build-ready product"
+        ],
+        "developerName": "Larry Christman",
+        "displayName": "Digital Product Architect",
+        "logo": "./assets/gpt-icon.png",
+        "longDescription": "From idea to build-ready product.",
+        "shortDescription": "Plan digital products"
+      }
+    }
+  }
+}

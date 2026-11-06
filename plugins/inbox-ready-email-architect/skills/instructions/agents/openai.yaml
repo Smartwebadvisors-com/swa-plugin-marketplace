@@ -1,0 +1,4 @@
+interface:
+  default_prompt: Create a high-deliverability intro email for a new product launch
+  display_name: Inbox Ready Email Architect
+  short_description: Creates engaging, inbox-safe email copy for campaigns and invita

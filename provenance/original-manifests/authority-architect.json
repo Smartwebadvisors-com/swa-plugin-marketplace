@@ -1,0 +1,26 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "SEO strategist blending content, strategy, and conversion into one.",
+  "interface": {
+    "capabilities": [
+      "skills"
+    ],
+    "category": "Other",
+    "composerIcon": "./assets/gpt-icon.png",
+    "defaultPrompt": [
+      "Give me a contrarian blog post on X",
+      "Find a unique angle competitors missed for X",
+      "Rewrite this with a stronger positioning"
+    ],
+    "developerName": "Larry Christman",
+    "displayName": "Authority Architect",
+    "logo": "./assets/gpt-icon.png",
+    "longDescription": "SEO strategist blending content, strategy, and conversion into one.",
+    "shortDescription": "SEO strategist blending content, strategy, and conversion into one."
+  },
+  "name": "gpt-0ae71238691872562a7cc238d33c05e5",
+  "skills": "./skills/",
+  "version": "0.2.1+bundle.d4e2295c09315a3a607f7bc77ab8e2a8"
+}

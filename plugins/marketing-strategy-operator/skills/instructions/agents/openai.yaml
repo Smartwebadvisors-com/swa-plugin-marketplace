@@ -1,0 +1,4 @@
+interface:
+  default_prompt: Run an executive intake for my business
+  display_name: Marketing Strategy Operator
+  short_description: Strategy-first marketing with adaptive executive discovery

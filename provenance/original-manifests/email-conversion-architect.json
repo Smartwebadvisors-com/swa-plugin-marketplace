@@ -1,0 +1,26 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "Builds high-converting emails and outbound systems.",
+  "interface": {
+    "capabilities": [
+      "skills"
+    ],
+    "category": "Other",
+    "composerIcon": "./assets/gpt-icon.png",
+    "defaultPrompt": [
+      "Build me a full cold outbound system",
+      "Write a high-converting cold email",
+      "Create replies for interested prospects"
+    ],
+    "developerName": "Larry Christman",
+    "displayName": "Email Conversion Architect",
+    "logo": "./assets/gpt-icon.png",
+    "longDescription": "Builds high-converting emails and outbound systems.",
+    "shortDescription": "Builds high-converting emails and outbound systems."
+  },
+  "name": "gpt-2030f67c3b18d6074dd1bb1fa43f85c4",
+  "skills": "./skills/",
+  "version": "0.2.1+bundle.7785463abd04678b428c73c28a44937b"
+}

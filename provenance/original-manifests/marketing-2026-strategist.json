@@ -1,0 +1,26 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "All-in-one 2026 marketing system + execution engine",
+  "interface": {
+    "capabilities": [
+      "skills"
+    ],
+    "category": "Other",
+    "composerIcon": "./assets/gpt-icon.png",
+    "defaultPrompt": [
+      "Build a full growth system with prioritized steps",
+      "Create ads + funnel + content with a 14-day plan",
+      "Generate a client proposal + onboarding + execution checklist"
+    ],
+    "developerName": "Larry Christman",
+    "displayName": "Marketing 2026 Strategist",
+    "logo": "./assets/gpt-icon.png",
+    "longDescription": "All-in-one 2026 marketing system + execution engine",
+    "shortDescription": "All-in-one 2026 marketing system + execution engine"
+  },
+  "name": "gpt-78ea00fb6c34d05db3b65ffb5145b3ac",
+  "skills": "./skills/",
+  "version": "0.2.1+bundle.65815b72e3b786cf40af390c173cc38c"
+}

@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "name": "01-psychology-principles.pdf",
+      "path": "references/01-psychology-principles.pdf"
+    },
+    {
+      "name": "02-hooks-formats-and-formulas.pdf",
+      "path": "references/02-hooks-formats-and-formulas.pdf"
+    },
+    {
+      "name": "03-platform-playbooks.pdf",
+      "path": "references/03-platform-playbooks.pdf"
+    },
+    {
+      "name": "04-strategy-frameworks.pdf",
+      "path": "references/04-strategy-frameworks.pdf"
+    },
+    {
+      "name": "05-operating-rules-and-output-templates.pdf",
+      "path": "references/05-operating-rules-and-output-templates.pdf"
+    },
+    {
+      "name": "06-image-and-content-generation.pdf",
+      "path": "references/06-image-and-content-generation.pdf"
+    },
+    {
+      "name": "07-linkedin-b2b-lead-gen.pdf",
+      "path": "references/07-linkedin-b2b-lead-gen.pdf"
+    },
+    {
+      "name": "environmental-contextual-triggers.md",
+      "path": "references/environmental-contextual-triggers.md"
+    }
+  ]
+}

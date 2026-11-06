@@ -1,0 +1,4 @@
+interface:
+  default_prompt: Build me a full cold outbound system
+  display_name: Email Conversion Architect
+  short_description: Builds high-converting emails and outbound systems.

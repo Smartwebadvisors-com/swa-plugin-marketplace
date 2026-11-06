@@ -1,0 +1,346 @@
+{
+  "exported_on": "2026-11-06",
+  "scope": "All 13 Larry Christman-authored packages available in this session; not a full account-wide inventory API listing",
+  "plugins": [
+    {
+      "display_name": "Authority Architect",
+      "directory": "authority-architect",
+      "plugin_name": "gpt-0ae71238691872562a7cc238d33c05e5",
+      "version": "0.2.1+bundle.d4e2295c09315a3a607f7bc77ab8e2a8",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "assets/gpt-icon.png": "02d6f96bf5f34a2d6b4e1e4018372e03a26a0c63d011c356b996bd0076b4061a",
+        "skills/instructions/SKILL.md": "60f93ef190353fa1d524416c07f6c531bf51ac9c74ae0b5e918ecb3815658b1c",
+        "skills/instructions/agents/openai.yaml": "647ae1a39c1a2d45598bbfa7fe0d20c88dece937d6aafb4819447f2220238aec",
+        "skills/instructions/lookup/knowledge-index.json": "6ac91cab38eae269a4e6457275b3b956f615a7df03de4b1ce88f44b8110efc30"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/authority-architect.zip"
+    },
+    {
+      "display_name": "Email Conversion Architect",
+      "directory": "email-conversion-architect",
+      "plugin_name": "gpt-2030f67c3b18d6074dd1bb1fa43f85c4",
+      "version": "0.2.1+bundle.7785463abd04678b428c73c28a44937b",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "assets/gpt-icon.png": "8d3ffb2d19597eb126fc60eabb5d7bf4ed068850e8683acde5dbbce423586416",
+        "skills/instructions/SKILL.md": "f6cbec4d8663407f578510ea4b80643f8d41899c537cfac6ab3ce97bcbfbe241",
+        "skills/instructions/agents/openai.yaml": "660a56723f54b1baf4c679ee9275ba4c0759d936e3e31e7f8ab7543e1637f992",
+        "skills/instructions/lookup/knowledge-index.json": "6ac91cab38eae269a4e6457275b3b956f615a7df03de4b1ce88f44b8110efc30"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/email-conversion-architect.zip"
+    },
+    {
+      "display_name": "Smart Web Advisors — Brand Builder",
+      "directory": "smart-web-advisors-brand-builder",
+      "plugin_name": "gpt-44ed79aabde7c77e83868c778dfb7641",
+      "version": "0.4.1+bundle.a8581378eb07f003c9f068bfc3c95776",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "skills/instructions/SKILL.md": "ed1d44ef43e0c66fcd98049d24c4096a8b3175a2d1e71abac494b7b0bfcded55",
+        "skills/instructions/agents/openai.yaml": "b2413b610778e3f1dc1105ddb959e5fe870a902b95f61f6031614c79723bb6ae",
+        "skills/instructions/lookup/knowledge-index.json": "6e1129577693d193134c860aeec325acada6c6414a94648057f4a98eaa35cbe9",
+        "skills/instructions/references/BrandCraft Color & Typography Reference.pdf": "65375869c234e48561c7fe5825d8b999cf8d1ee75e0347c3d2d9a4e941ad49da",
+        "skills/instructions/references/BrandCraft Image-Generation Knowledge.pdf": "573c20a7621a752ffbacf7948caa110d2310ecca255e9747a17c8ce8aaf46822",
+        "skills/instructions/references/BrandCraft Industry Cheat Sheets.pdf": "488ad3b0189c77226b424e3957baf484ffce8fb0201cf5b9707b3d860333cf3b",
+        "skills/instructions/references/BrandCraft Knowledge Base.pdf": "4082118be510bfb5ba1591ac6589f5968cac792a0e29c3d28d3ee0387088580a",
+        "skills/instructions/references/BrandCraft Naming, Domain & Trademark Guide.pdf": "97b2c30515cd0e1e75706e2257064cdb8de0e5e39b388533be1169184b9e5d81",
+        "skills/instructions/references/Smart Web Advisors — Company Profile & FAQ.pdf": "c17a0587409713d5cb4c3464ba3fa5f8bab0cc365ae257c729b10df106cdf890",
+        "skills/instructions/references/Smart Web Advisors — Recommended Pricing Plans.pdf": "a65ca5c756f7c78892bbc88c85071c2eeb03f8cc9a6519d043f99bf41dcdeaaa"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/smart-web-advisors-brand-builder.zip"
+    },
+    {
+      "display_name": "Marketing Strategy Operator",
+      "directory": "marketing-strategy-operator",
+      "plugin_name": "gpt-61ffa9988ddd69144a82db40a698db0e",
+      "version": "0.1.1+bundle.33b4265597ff931f0d8b10bb8d01900c",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "assets/gpt-icon.png": "28a04f98f56cf63573f4fbe067b5287afa5cc96e7c0fc5b2641b5fbe03336a61",
+        "skills/instructions/SKILL.md": "7ee915eb0432b7b41bc8935c43c49460c4ecda634324c63ae146daee6dd7f5d6",
+        "skills/instructions/agents/openai.yaml": "0b9fa4b71c5bb2fa56d81bba82afebd0c971da0bec99114b33cddcf55eba8927",
+        "skills/instructions/lookup/knowledge-index.json": "6ac91cab38eae269a4e6457275b3b956f615a7df03de4b1ce88f44b8110efc30"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/marketing-strategy-operator.zip"
+    },
+    {
+      "display_name": "Marketing 2026 Strategist",
+      "directory": "marketing-2026-strategist",
+      "plugin_name": "gpt-78ea00fb6c34d05db3b65ffb5145b3ac",
+      "version": "0.2.1+bundle.65815b72e3b786cf40af390c173cc38c",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "assets/gpt-icon.png": "e96a6a3e830263bba19df2cf785d075b6b1b45f3865f91f54746f2435cd938aa",
+        "skills/instructions/SKILL.md": "e00beef1e891bc1f43eb5a8e433768b29401ed05c80163ec0462d52fd1a7f67b",
+        "skills/instructions/agents/openai.yaml": "c881e650b51ac32f3d3e56f2950e70ac0179e9ddba51b850888d2abadf25d8e9",
+        "skills/instructions/lookup/knowledge-index.json": "cbf974bd3e19244d39d8f44505b55872e2897e71de7fb7882e441895d59a03e6",
+        "skills/instructions/references/Role & Identity.pdf": "6e1303ae816cbd60f065fd22efd926c1cab45dfdf4b2b2ca159eb2d056e4b891"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/marketing-2026-strategist.zip"
+    },
+    {
+      "display_name": "Video Prompt Architect",
+      "directory": "video-prompt-architect",
+      "plugin_name": "gpt-8488782a6170f493e3609bbb45ca702f",
+      "version": "0.2.1+bundle.14734b64080b98194352ee979c13e6e6",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "assets/gpt-icon.png": "c9149aeda4c0d2f48e480491a61c77eb72d74f4ccd922dff554f35a266713c9a",
+        "skills/instructions/SKILL.md": "4841f8c4422b53e33a9a518973750914b6a7cb3fee19b646a4131e03b64e44fd",
+        "skills/instructions/agents/openai.yaml": "46920456acad07a3c7e9fa4d3341bb98d29b8a945d385b4627715c0518b229a5",
+        "skills/instructions/lookup/knowledge-index.json": "6ac91cab38eae269a4e6457275b3b956f615a7df03de4b1ce88f44b8110efc30"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/video-prompt-architect.zip"
+    },
+    {
+      "display_name": "Digital Product Architect",
+      "directory": "digital-product-architect",
+      "plugin_name": "gpt-95d62b8af6d97e5cc39d09c51f2b2cdb",
+      "version": "0.1.1+bundle.15daf1b558a07ed9ad212dc123f05e6b",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "assets/gpt-icon.png": "a18d596eea0224d62ae3090f1aa3880b5a89f133584189d3d6540b7504029342",
+        "skills/instructions/SKILL.md": "59709b933e095f44b6b872c04940d6e23d4d90bada2a6754bc54b4c7171023a6",
+        "skills/instructions/agents/openai.yaml": "7e90d6b18abe51fb43be6332b259299162a33704939175d59b7ab0f4479b80cf",
+        "skills/instructions/lookup/knowledge-index.json": "6ac91cab38eae269a4e6457275b3b956f615a7df03de4b1ce88f44b8110efc30"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/digital-product-architect.zip"
+    },
+    {
+      "display_name": "Batch Image Generator",
+      "directory": "batch-image-generator",
+      "plugin_name": "gpt-9694c987f03a435152ac298159bba376",
+      "version": "0.7.1+bundle.4685a886d7de4b5f2d612889bb2997e3",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "assets/gpt-icon.png": "d5f85e065e6a2c43fd9d94b06d849afcbcf8963eac3819b6cc22bebfb2eaef44",
+        "skills/instructions/SKILL.md": "08327813e24d88c2feb6fecc4993e3a0645cf1f689b85a8833a622646399c863",
+        "skills/instructions/agents/openai.yaml": "5e5b2016ec25d9ecd665baa6732a3ba575ba8180a92bfafc6b0184025f7a9a76",
+        "skills/instructions/lookup/knowledge-index.json": "a40eb1337521b456b65a48d60090afbbe12be4be3e1621280cfe23ae21e1dc72",
+        "skills/instructions/references/# AEO _ GEO Caption Rules.pdf": "e9a58eac932904b6d45d5e51556573d8f8974f30f4a174a113d5142072914579",
+        "skills/instructions/references/# Meme Format Catalog.pdf": "6b4d2bab3e11c8b8dcb99ad6d0941b993595a887fb9bc2f5604b251d7812fa29",
+        "skills/instructions/references/# Platform Specs — Social Image Output Reference.pdf": "1e053a3625e1cc63b23d6d289df6fc62e4b9ff265b3cafb67f45a6216f87c3cc",
+        "skills/instructions/references/# Prompt Component Library.pdf": "a484314f991a80ad85b05f381b5e7f06de781129d851b418af328f629f442f1c",
+        "skills/instructions/references/Anton-Regular.ttf": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+        "skills/instructions/references/brand-kit-TEMPLATE.pdf": "27f9c878dd790d38f86dc6930c376b6cb8aade96cc5edbd2603978d246a40a15",
+        "skills/instructions/references/brand-kit-blindbean.md": "3dbf74a9965ca7045f79edbac95196ecbfb4cfd593475271761fa119a3e46a0c",
+        "skills/instructions/references/brand-kit-smartwebadvisors.pdf": "2b43e9df2a2192c651a3dbf62d203f71f41fd42f62b39321192ff03760a66ce4",
+        "skills/instructions/references/knowledge-5-compositing-code.py": "97cc3add256b43bf1c95ee7f81ee8363743028e10ff1ee2f234df03e70540220"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/batch-image-generator.zip"
+    },
+    {
+      "display_name": "Nexus Marketing Engine",
+      "directory": "nexus-marketing-engine",
+      "plugin_name": "gpt-a49fd24f5809687ee328f681be06c938",
+      "version": "0.1.1+bundle.a8541c2d1dc1dc270c30ca8bb265f5ce",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "assets/gpt-icon.png": "e41a420a3f487652c758a8e91c246de40f3847379b5137ace81e57441367fd00",
+        "skills/instructions/SKILL.md": "34c4b3e16bc7a4819a6bd2fadebdc2e7d77ea073ea7fadc8e742aeb8c2067d84",
+        "skills/instructions/agents/openai.yaml": "7d996a51d9a4d31773a6e286a3eae7e58059a0b89a1e2269f01de698600ebbfc",
+        "skills/instructions/lookup/knowledge-index.json": "6ac91cab38eae269a4e6457275b3b956f615a7df03de4b1ce88f44b8110efc30"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/nexus-marketing-engine.zip"
+    },
+    {
+      "display_name": "Social Content Architect",
+      "directory": "social-content-architect",
+      "plugin_name": "gpt-d32c56611c2d1564f5d5d9ad9d4f6c65",
+      "version": "0.5.1+bundle.6a0963b35abc2bd08afa52272264a294",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "assets/gpt-icon.png": "bd1901bd794b3b29b54c2b8adcde1be1e62a51a75a7f4aff25b27988ed92b2b4",
+        "skills/instructions/SKILL.md": "064ac72bc3aac7a135113fbc1d77b09685d9465af7b56fd4ac93137062239e51",
+        "skills/instructions/agents/openai.yaml": "ec929936632e58851b789e20c29c7aecfa62d20c7cff717f8aecf582baa7b3ea",
+        "skills/instructions/lookup/knowledge-index.json": "e68cab9d02d0c05c299037e32b65bcb0bc5853b5e5083c1872fd03de4f2f8fec",
+        "skills/instructions/references/01-psychology-principles.pdf": "f3aae753e41dcf80871fc8d5a0b2811a4e2d8d6b7831f97842587bc420f66a75",
+        "skills/instructions/references/02-hooks-formats-and-formulas.pdf": "60ed54457d51bb25bbf1a03fe43ae00f0c581a27d7ea0a6a6cbb74382f9efb1e",
+        "skills/instructions/references/03-platform-playbooks.pdf": "7f83cffe059d0f005ac3bc8219aa020dd874b4d05f1f48b92f6cd37a167fb06c",
+        "skills/instructions/references/04-strategy-frameworks.pdf": "c88ce101459624aa0c8923ae58adc3ea70920ab53ff2477afe06613bd80a3200",
+        "skills/instructions/references/05-operating-rules-and-output-templates.pdf": "d94a17da1bd2bdc2ca77c7bc55d40416c7d2eb2d6e75c35fc060409ee6379155",
+        "skills/instructions/references/06-image-and-content-generation.pdf": "a397086820164fee66777da2b033eb6b222dbbcde36a36afcdd0a2b53845de97",
+        "skills/instructions/references/07-linkedin-b2b-lead-gen.pdf": "dc322ad761e0291ce4ca1abccd32dfd224e3011cdf345ef41e28db7f2a83ab08",
+        "skills/instructions/references/environmental-contextual-triggers.md": "ac0094db63530b19c61995fcce066dc1fee4f9367fb0fcb4951bc624ee61d78e"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/social-content-architect.zip"
+    },
+    {
+      "display_name": "Marketing Powerhouse",
+      "directory": "marketing-powerhouse",
+      "plugin_name": "gpt-d6fa6a3b1d2adcf4ff8b320fd5d4f5e2",
+      "version": "0.9.19",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "UPGRADE_NOTES.md": "524ecc3a716910ce8b2f4fc6b3ee012dd4ba57771779143a68bfd4575674d47f",
+        "assets/gpt-icon.png": "1e1f09d5fcbe80e83d9242834ac66fdcc22a6f3d634bed18f68d421483efc49f",
+        "skills/analytics/SKILL.md": "e74bcb26296939036d4d1f5ee86dfd1b39c55747b4f7f66d5e0b961869c8ac5c",
+        "skills/brand-profile/SKILL.md": "9e44798821e5d0375f8758699f18a6c8a4081e4340227744bc28a10c44c33921",
+        "skills/brand-profile/references/brand-record.schema.json": "f99f917e4a38ed227112b3ef9b3b202df292d5784e1190f0d9717c36aedf6484",
+        "skills/brand-profile/references/versioned-brand-record.md": "0dbc863ecf62693258fc39d2c25cf48082a39ba694417a5b8fcc97d45ef6b286",
+        "skills/campaign-workspace/SKILL.md": "f4c056c62ddccfe466727c5b5a4852c81db897caaff03ebc304bf8308154d84e",
+        "skills/campaign-workspace/assets/campaign-record.template.json": "7699671416b5eaea58869a0c49c0b97e87e1a2c6c586c07a97a3b5d64a416a60",
+        "skills/campaign-workspace/references/campaign-record.md": "fdb947cb58124ddd0faab68fcde735658b448d5e6e51ad076f6ff69675c86970",
+        "skills/campaign-workspace/references/conversion-and-learning.md": "ea578d839cf425d51aed29269201dafde004692f8f7a95fc194052c444530259",
+        "skills/campaign-workspace/references/ghl-export.md": "942004298e4845d0adfdb6ab4612af3be437c9c22d33980da63d3ba77c9dc528",
+        "skills/campaign-workspace/scripts/campaign_tools.py": "a34ae744113dd964e1ef63231aa0bf8dc6f6a0d55399f68af2746f549910c60a",
+        "skills/campaign-workspace/scripts/test_campaign_tools.py": "958cc013c396a4598de7160446c1af970de8d2e939de70a0564997e86ff4c44c",
+        "skills/content/SKILL.md": "e4f512019b775e27de3186d76678fe96a457e142452914ea0f3fc78e43dd22db",
+        "skills/content/references/editorial-standards.md": "4e4148610da9757919608b55a29fcc36ee178d7d7f270592e073455cf9ac14fe",
+        "skills/content/references/prompt-framework.md": "8b8cb7824db0eefbb0a629092955acb17b2a2128b775d40055505d4418d3186f",
+        "skills/creative/SKILL.md": "c827cd1bef9594470a4210430bf3f95307f85a64d19de96f28c2b940ed4d1767",
+        "skills/instructions/SKILL.md": "7a69f76061a9a8fd3298bc89e9ca0bd8f465e8c038267b076aee0c43bab9e0d9",
+        "skills/instructions/agents/openai.yaml": "4199fdbcf0a0465db1f701138bcbde39459ce4dfecad1e3051f08deb7541a6e3",
+        "skills/instructions/lookup/knowledge-index.json": "3eddfc592193c8a4332def16351e122e184b93c253d38032fa1e288dd3f55cef",
+        "skills/instructions/references/DISCOVERY MODE & LIGHT BRAND INTAKE.txt": "de2fde99630b42d39a85eca028d621b331477e1c23afcb455ccfecf0c5c3b2fb",
+        "skills/instructions/references/MARKETING POWERHOUSE — COMMAND REFERENCE.txt": "32fa4faff6c359f2d067434d2c2998ec457947f0137b19b6960c6a14ffbaa4ec",
+        "skills/instructions/references/Marketing Powerhouse core.txt": "cbc708cba00b5b9bfc23af093a459b116a12a4e7a2aee598f7df2b9be207bd1c",
+        "skills/instructions/references/SCROLL-STOPPING VISUAL FRAMEWORK.txt": "34325b4276c395fd9dac3bf5aa43e9fd1e0b2dea6ab56d7ce74dd0ff038cdde9",
+        "skills/instructions/references/audience-discovery.md": "494aca711579614ac08005243f78031077ca1be09ff05b7c25de6baedb090d71",
+        "skills/instructions/references/brand-brain-template.txt": "64ec2a6618b309a93e8eee70bf5d2ef2f887a90a1c6229641fb85a068ed703a1",
+        "skills/instructions/references/brand-governance.md": "ea9bb9783eaa2de00347f31219ebfcedf8a343ffd6538727848115d3d72b8343",
+        "skills/instructions/references/content-intelligence.md": "4e67c37a08b09ea0d47501d954e694033b345db951ffaf93ee08632a602a6e2c",
+        "skills/instructions/references/creative-acceptance.md": "82834b765963af4dcd544f14290dc50169a11608cb6875fc41117718b802e168",
+        "skills/instructions/references/creative-intelligence.md": "fd80c72a9a959da74a8248d06ed2c7d6cd54eef268d79c9cc4bb94a0cb6b603b",
+        "skills/instructions/references/creative-quality-control.md": "58b004e1e7fa1faca40f78ca429f2c567be3f569705731337e5cd2e4aeee0fca",
+        "skills/instructions/references/performance-optimization.md": "8a80275f888b9c8de0e6d0f28a34b0d8f55c22f86d34f8a4d3f8dc7ccc899cc8",
+        "skills/instructions/references/platform-intelligence-guide.txt": "182536cbf83c24f0ca4ff4057a13fb273f937dd7c66063e0999ace311a724078",
+        "skills/instructions/references/shared-rules.md": "b85c6ee029b26cacb3376f890faaee813bb9852b1c621fcbd7966a2b79c2a204",
+        "skills/launch/SKILL.md": "46320b58852fe47ff551bb76691f99a60dbd0a06eadacc115663e16e5b8f749b",
+        "skills/launch/references/launch-engine.md": "fcc17c44dc8828723e1e31c7281a498f21ea22d17809e2fc2218ce80ef0b0fb3",
+        "skills/local-services/SKILL.md": "85f534fdd3e86d0928cb248b882dd22301cc33fed51c59e4fd2855b5fc3bfcd9",
+        "skills/multi-industry-prospecting/SKILL.md": "2b2f6fbf665b8493bb5fce5f9327e1f93e8b7cf57a312387caa0113911bad341",
+        "skills/quality-review/SKILL.md": "9e8a9bcc6b58e948ba2fc7daf339b3d0b729b0bd5be1d3439b8ecdd7e9a4fea5",
+        "skills/self-audit/SKILL.md": "f9077cfeea70c212833f54057d5fb103e42848e975937e7f3616e2d3e9034860",
+        "skills/self-audit/references/audit_repro/README.md": "0f870b056969603e477e020de8bf1f96212390b15245a60714f565e6076ed07f",
+        "skills/self-audit/references/audit_repro/frozen-test-manifest.json": "3911120e45b94f1d6fc5e87bc2c9abf76c8098a923e1482f6da68abf48e82d99",
+        "skills/self-audit/references/audit_repro/historical-fixtures.json": "96c90a100ab1ed276175f440e15c0e3e663d62f45694e4767aaabe850a5f1ea5",
+        "skills/self-audit/references/audit_repro/historical-ledger.json": "c8130798ba435d1baaa40cfcc110d1bfa66e8b2fbcc639bd66ae900259997faa",
+        "skills/self-audit/references/audit_repro/qa_096_verify.py": "4a01ef248cbcd9b6fc4c6fd1dfa01afe07d755ece54d732222dea1f7fbed9359",
+        "skills/self-audit/references/audit_repro/verify_bundle.py": "c33e5be66819adf090c9b5ad13c4e6a18354dd0a57fd7f7c8f1668ff6d9e73a8",
+        "skills/self-audit/references/baseline-2026-10-20.json": "2f6961720344e402f8c00ebc507bbf2d5ebe90ccd314dfbd9602b5f7d55b53e2",
+        "skills/self-audit/references/baseline-evidence/fixtures.json": "96c90a100ab1ed276175f440e15c0e3e663d62f45694e4767aaabe850a5f1ea5",
+        "skills/self-audit/references/baseline-evidence/ledger.json": "23d24b504d3cc92e065f80d9c76f5370231bde139670cd00485a3998b5354035",
+        "skills/self-audit/references/baseline-evidence/manifest.json": "cef7118f60331e78264b0d187c5d466e56711416053ab3136ddfb28dc48d0004",
+        "skills/self-audit/references/baseline-evidence/verification.json": "8acc43c77f5d07aed0251dbfd22283ec43314fdb116440849e86b7c157dc7df4",
+        "skills/self-audit/references/coverage-gates.md": "fb21dd2e12e948ff514c6fff614a3dcd05cdccdf4528880640b4b7eb381dda7d",
+        "skills/self-audit/references/crm-sandbox-protocol.md": "be0ae11b55a844edb6629e2655b805c1cb45f242cf6c8406bd8fad387e25bc99",
+        "skills/self-audit/references/frozen-test-manifest.json": "3911120e45b94f1d6fc5e87bc2c9abf76c8098a923e1482f6da68abf48e82d99",
+        "skills/self-audit/references/independent-verification.md": "212bbc1f76b2f848b20f8f262b056bb387318d56c4ffba796b42595a8cc82944",
+        "skills/self-audit/references/independent_runner/README.md": "ad9d51dcf73a97619b8b8fd79db690a02c797e7ba96b036349eb581203bbdac7",
+        "skills/self-audit/references/independent_runner/run_external_eval.py": "37d5414aaf2b2b144bb39a726db1e4363e96a5a8c5ed9e576c3d746b325d26b3",
+        "skills/self-audit/references/independent_runner/test_reporting_offline.py": "7e893c00bdc81d70b8e1a8fdc83b6b8d57797a60a093d686e2e6e20156e0e271",
+        "skills/self-audit/references/qa-096-ledger-template.json": "8cf0915890551a511c54edd8817ba488dbd014788a0328e344bbef886c091c4b",
+        "skills/self-audit/references/qa-096-protocol.md": "e7e798575fb1e0699ccc58daedc4cab17ddcf997c479466cfae1c344f55f5807",
+        "skills/self-audit/references/qa_096_verify.py": "4a01ef248cbcd9b6fc4c6fd1dfa01afe07d755ece54d732222dea1f7fbed9359",
+        "skills/self-audit/references/regression-manifest.json": "cef7118f60331e78264b0d187c5d466e56711416053ab3136ddfb28dc48d0004",
+        "skills/self-audit/references/report-template.md": "81b54a950fec5f9f2f7f7385b317492b146f11dd5117b0180d3a239ea86af4b2",
+        "skills/self-audit/references/run-ledger-template.json": "bbae5705f710c23145a7d1f574138f7d8b18130dd23fd6bb5118b06cab987b4e",
+        "skills/self-audit/references/supplemental-brand-conflict.md": "ecb30f8392e4e34e2a79d6ecdb79877eced9fc6408be658eb3c012b7344990aa",
+        "skills/self-audit/references/verify_audit.py": "22794aaba6acb91e527fa295d825383b0220ebad6b846b860ae3578f2af22341",
+        "skills/source-intelligence/SKILL.md": "de173372dbb36e3694edb8eed6b6bc054ed9fc6e0d306646877f5c11ab2c5ef4",
+        "skills/source-intelligence/references/retrieval-evidence.md": "0e92a62d97e197e732558d2143573d3803aad5c2a72457cd5fe47262bc58fa40",
+        "skills/strategy/SKILL.md": "e4100fe6af8baae42f41a11a3fc9301d5387e531cc541719fc1a1d74b2e2de78"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length",
+        "Kept first three starter prompts; full original list preserved in provenance"
+      ],
+      "zip": "downloads/marketing-powerhouse.zip"
+    },
+    {
+      "display_name": "Inbox Ready Email Architect",
+      "directory": "inbox-ready-email-architect",
+      "plugin_name": "gpt-e0eba349ca657353f82e1877e7e4b3a0",
+      "version": "0.3.1+bundle.0db1c80d02b085b05e1ead10d27bfb7a",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "assets/gpt-icon.png": "1d94ed50b45a5436fdf71457a1fb468129a9752d05a55bf84fbfcb64636ead06",
+        "skills/instructions/SKILL.md": "7a66a7f825db3267c5401af3b7fdc5854b6001d9c21e3e018fe40d7a796b8dc1",
+        "skills/instructions/agents/openai.yaml": "c66d0dda8302ab24948123f37c7dc9304cee31816a0a5ebd7aea9ce01d2fca19",
+        "skills/instructions/lookup/knowledge-index.json": "6ac91cab38eae269a4e6457275b3b956f615a7df03de4b1ce88f44b8110efc30"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/inbox-ready-email-architect.zip"
+    },
+    {
+      "display_name": "Titan Growth Engine",
+      "directory": "titan-growth-engine",
+      "plugin_name": "gpt-f53ad14be3845815b20c9c8748a4ea84",
+      "version": "0.2.1+bundle.b3a540a3d2f26a23313834033dd0641f",
+      "author": "Larry Christman",
+      "source": "Installed workspace package available in this ChatGPT session",
+      "source_component_sha256": {
+        "skills/instructions/SKILL.md": "1739ff181c4f09acf2abb6932af48d4a52acbd72bf50eb7f40fc230f97bf7a16",
+        "skills/instructions/agents/openai.yaml": "c5b1de4dd944316c004de8253ab6afbc7c7b2b99495281951630855867ab3921",
+        "skills/instructions/lookup/knowledge-index.json": "b10dec7ecf73383d857d9353130a52739e9fddaf25c828dba8faaa0121c679ee",
+        "skills/instructions/references/Act as a conversion-focused social media strategist and master prompt engineer.pdf": "5df19966729c46ebd6501dc0819dc9383ed461c00243f0c6ff17012fc7d1539c",
+        "skills/instructions/references/Act as a conversion-focused social media strategist, creative director, and prompt engineer.pdf": "57450c525275fe0900635d4062a9bd4bfe05c5636d5d4dabcf3a06b32e207dc4",
+        "skills/instructions/references/KNOWLEDGE_ VISUAL + CONVERSION SYSTEMS.pdf": "92ed1b964dda39c6d71c178b2c1aef290babec097f035828823f13dde84f86cd",
+        "skills/instructions/references/VISUAL HOOK SYSTEM.pdf": "3d110458d45930e223dff27565cc2fece694607c48cf8b3c3cb07f1319adca5d"
+      },
+      "packaging_changes": [
+        "Added portable manifest with schema",
+        "Shortened listing subtitle to supported length"
+      ],
+      "zip": "downloads/titan-growth-engine.zip"
+    }
+  ]
+}

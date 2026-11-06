@@ -1,0 +1,24 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "Your branding concierge. Builds a complete small-business brand step by step — strategy, ideal customer, naming, messaging, and logo.",
+  "interface": {
+    "capabilities": [
+      "skills"
+    ],
+    "category": "Other",
+    "defaultPrompt": [
+      "Build my brand from scratch — I'm just starting out",
+      "I have a name already — help with strategy, messaging & logo",
+      "Create logo concepts and a color palette for my business"
+    ],
+    "developerName": "Larry Christman",
+    "displayName": "Smart Web Advisors — Brand Builder",
+    "longDescription": "Your branding concierge. Builds a complete small-business brand step by step — strategy, ideal customer, naming, messaging, and logo.",
+    "shortDescription": "Build a clear business brand"
+  },
+  "name": "gpt-44ed79aabde7c77e83868c778dfb7641",
+  "skills": "./skills/",
+  "version": "0.4.1+bundle.a8581378eb07f003c9f068bfc3c95776"
+}

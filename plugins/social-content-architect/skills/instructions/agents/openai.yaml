@@ -1,0 +1,4 @@
+interface:
+  default_prompt: Write me 10 hooks for [topic] on [platform]
+  display_name: Social Content Architect
+  short_description: Create scroll-stopping content backed by psychology and strategy
