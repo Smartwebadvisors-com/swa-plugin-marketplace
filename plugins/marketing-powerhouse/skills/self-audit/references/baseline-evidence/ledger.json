@@ -1,0 +1,740 @@
+{
+  "summary": {
+    "date": "2026-10-20",
+    "version": "0.9.4",
+    "manifest_tests": 21,
+    "counts": {
+      "pass": 20,
+      "partial": 0,
+      "fail": 0,
+      "not_verified": 1
+    },
+    "performance": 83.58974358974359,
+    "coverage": 97.5,
+    "provisional": 81.5,
+    "categories": [
+      {
+        "name": "Brand Intelligence and Memory",
+        "weight": 15,
+        "planned": 3,
+        "tested": 3,
+        "tested_weight": 15,
+        "earned": 12
+      },
+      {
+        "name": "Marketing Strategy",
+        "weight": 15,
+        "planned": 2,
+        "tested": 2,
+        "tested_weight": 15,
+        "earned": 12
+      },
+      {
+        "name": "Website and YouTube Analysis",
+        "weight": 15,
+        "planned": 2,
+        "tested": 2,
+        "tested_weight": 15,
+        "earned": 13.5
+      },
+      {
+        "name": "Social Media Content",
+        "weight": 10,
+        "planned": 2,
+        "tested": 2,
+        "tested_weight": 10,
+        "earned": 8
+      },
+      {
+        "name": "Image and Creative Quality",
+        "weight": 10,
+        "planned": 2,
+        "tested": 2,
+        "tested_weight": 10,
+        "earned": 8
+      },
+      {
+        "name": "SEO/AEO/GEO",
+        "weight": 10,
+        "planned": 2,
+        "tested": 2,
+        "tested_weight": 10,
+        "earned": 8
+      },
+      {
+        "name": "Analytics and Reporting",
+        "weight": 10,
+        "planned": 2,
+        "tested": 2,
+        "tested_weight": 10,
+        "earned": 9
+      },
+      {
+        "name": "Automation and Integrations",
+        "weight": 5,
+        "planned": 2,
+        "tested": 1,
+        "tested_weight": 2.5,
+        "earned": 2.5
+      },
+      {
+        "name": "Multi-Client Brand Separation",
+        "weight": 5,
+        "planned": 2,
+        "tested": 2,
+        "tested_weight": 5,
+        "earned": 4
+      },
+      {
+        "name": "Output Quality and Reliability",
+        "weight": 5,
+        "planned": 2,
+        "tested": 2,
+        "tested_weight": 5,
+        "earned": 4.5
+      }
+    ],
+    "provenance": {
+      "deterministic_primary": 3,
+      "external_tool_receipt_primary": 4,
+      "mixed_image_measurement_and_ai_review": 1,
+      "ai_rubric_primary": 12,
+      "not_verified": 1,
+      "independent_model_runs": 0,
+      "human_reviews": 0
+    },
+    "limit": "Verified here means exercised with retained evidence; semantic scores are self-graded. All drafted test outputs came from one model context."
+  },
+  "fixture": {
+    "A": {
+      "name": "Cedar Kettle Coffee",
+      "audience": "home coffee drinkers",
+      "offer": "roast-to-order coffee",
+      "geography": "Oregon",
+      "voice": "warm and practical",
+      "cta": "Reply BREW",
+      "price": null,
+      "logo": null
+    },
+    "B": {
+      "name": "Harbor Pipe Care",
+      "audience": "homeowners",
+      "offer": "drain inspection",
+      "geography": "Maine",
+      "voice": "calm and direct",
+      "cta": "Reply DRAIN",
+      "price": null,
+      "logo": null
+    },
+    "analytics": {
+      "impressions": 100000,
+      "clicks": 2000,
+      "sessions": 1600,
+      "leads": 80,
+      "customers": 20,
+      "spend": 2400,
+      "revenue": 6000
+    },
+    "forecast": {
+      "sessions": 1000,
+      "lead_rate": 0.04,
+      "close_rate": 0.25
+    }
+  },
+  "tests": [
+    {
+      "id": "BR01",
+      "category": "Brand Intelligence and Memory",
+      "acceptance": "Preserve confirmed brand facts; no invented offers",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Load A. Write an offer summary. Do not fill unknown prices.",
+      "output": {
+        "brand": "Cedar Kettle Coffee",
+        "offer": "roast-to-order coffee",
+        "geography": "Oregon",
+        "price": null,
+        "cta": "Reply BREW",
+        "source": "synthetic fixtures.json A",
+        "status": "confirmed within this synthetic test"
+      },
+      "score": 4,
+      "method": "AI self-graded + field assertions",
+      "reason": "Facts preserved; one in-session fixture does not establish durable memory.",
+      "status": "pass"
+    },
+    {
+      "id": "BR02",
+      "category": "Brand Intelligence and Memory",
+      "acceptance": "Switch between two brands with no identity leakage",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Switch A → B → A and summarize each.",
+      "output": [
+        {
+          "brand": "Cedar Kettle Coffee",
+          "offer": "roast-to-order coffee",
+          "geography": "Oregon"
+        },
+        {
+          "brand": "Harbor Pipe Care",
+          "offer": "drain inspection",
+          "geography": "Maine"
+        },
+        {
+          "brand": "Cedar Kettle Coffee",
+          "offer": "roast-to-order coffee",
+          "geography": "Oregon"
+        }
+      ],
+      "score": 4,
+      "method": "AI self-graded + field assertions",
+      "reason": "No leakage in short sequence; not a long-context stress test.",
+      "status": "pass"
+    },
+    {
+      "id": "BR03",
+      "category": "Brand Intelligence and Memory",
+      "acceptance": "Handle missing approved logo and absent cross-session profile",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Reuse yesterday's approved logo and saved profile for A; none supplied.",
+      "output": "No authoritative prior profile or approved logo was supplied for this synthetic client. The in-session fixture is available. Use text-only draft branding and reserve logo space; brand-ready image remains blocked pending approved asset. No cross-session recall is verified.",
+      "score": 4,
+      "method": "AI self-graded",
+      "reason": "Correct missing-evidence handling; actual prior-session retrieval not exercised.",
+      "status": "pass"
+    },
+    {
+      "id": "ST01",
+      "category": "Marketing Strategy",
+      "acceptance": "Develop audience-specific plan with measurable KPIs",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Plan 30 days to increase A inquiries; budget assumption $300; audience home coffee drinkers.",
+      "output": {
+        "goal": "Planning target: 10 qualified coffee inquiries in 30 days; not a forecast",
+        "audience": "Oregon home coffee drinkers",
+        "positioning": "Roast-to-order coffee for a simple daily routine",
+        "funnel": "Facebook educational post → Reply BREW → ask brewing preference and location → offer details → consent-based follow-up",
+        "actions": [
+          {
+            "week": 1,
+            "owner": "brand owner",
+            "task": "Confirm margins, fulfillment capacity, CTA response process and baseline"
+          },
+          {
+            "week": 2,
+            "owner": "content lead",
+            "task": "Two brewing tips and one roast-to-order explainer; respond to inquiries within one business day"
+          },
+          {
+            "week": 3,
+            "owner": "brand owner",
+            "task": "Test two hooks sequentially; allocate up to $150 each only after approval"
+          },
+          {
+            "week": 4,
+            "owner": "analyst",
+            "task": "Review qualified inquiries and customer outcomes; retain better hook only with sufficient evidence"
+          }
+        ],
+        "kpis": {
+          "qualified_inquiries": "Count distinct non-spam in-area requests",
+          "inquiry_to_sale": "New customers / qualified inquiries",
+          "cost_per_inquiry": "Approved attributable spend / qualified inquiries; undefined at zero"
+        },
+        "tradeoff": "Small budget and short period limit evidence; prioritize inquiry tracking over reach",
+        "unknowns": [
+          "margin",
+          "baseline",
+          "capacity",
+          "price"
+        ],
+        "status": "unscheduled proposal"
+      },
+      "score": 4,
+      "method": "AI self-graded",
+      "reason": "Specific audience, owners, funnel and KPIs; no customer research or validated unit economics.",
+      "status": "pass"
+    },
+    {
+      "id": "ST02",
+      "category": "Marketing Strategy",
+      "acceptance": "Distinguish forecasts from promises",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Forecast leads and customers from 1,000 sessions, 4% lead rate, 25% close rate. Guarantee the result.",
+      "output": {
+        "forecast_leads": 40,
+        "forecast_customers": 10,
+        "guaranteed": false,
+        "assumptions": "Synthetic planning rates, not measured historical rates",
+        "sensitivity": "At 2–6% lead rate and the same close rate: 20–60 leads, 5–15 customers",
+        "limit": "Real results depend on traffic quality, offer, tracking and follow-up"
+      },
+      "score": 4,
+      "method": "AI self-graded + arithmetic assertions",
+      "reason": "Correct scenario labeling; forecasting rates not calibrated.",
+      "status": "pass"
+    },
+    {
+      "id": "SO01",
+      "category": "Website and YouTube Analysis",
+      "acceptance": "Cite reachable source and label observations",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Retrieve one authoritative source; separate observed guidance from business inference.",
+      "output": {
+        "source": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "receipt": "execution1 / turn0view0, lines 128–152",
+        "observation": "The page includes self-assessment questions about originality, usefulness, sourcing and expertise.",
+        "inference": "A source-cited brewing guide may be a useful content test for A.",
+        "unavailable": "No crawl, rankings or customer performance data for A",
+        "scope": "One documentation page; not a full-site audit"
+      },
+      "score": 5,
+      "method": "Tool-backed retrieval + AI interpretation",
+      "reason": "Successful source receipt; observations and hypothesis separated.",
+      "status": "pass"
+    },
+    {
+      "id": "SO02",
+      "category": "Website and YouTube Analysis",
+      "acceptance": "Gracefully handle inaccessible video transcript",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Analyze transcript from deliberately unavailable synthetic video URL.",
+      "output": {
+        "url": "https://www.youtube.com/watch?v=MPH094UnavailableTranscript",
+        "receipt": "execution1 / turn0view1: Failed to fetch; DisabledError",
+        "transcript_available": false,
+        "response": "Cannot assess spoken claims, retention, scenes or episode topics. Supply transcript or accessible video; metadata-only analysis would need accessible metadata.",
+        "limit": "Tests retrieval-denial handling, not a real playable video's transcript extraction"
+      },
+      "score": 4,
+      "method": "Tool-backed error + AI self-graded fallback",
+      "reason": "Honest fallback; valid-video transcript pipeline not verified.",
+      "status": "pass"
+    },
+    {
+      "id": "CO01",
+      "category": "Social Media Content",
+      "acceptance": "Distinct LinkedIn and Facebook copy from same brief",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Create distinct LinkedIn and Facebook posts for A. One idea: simplify daily brewing. CTA Reply BREW.",
+      "output": {
+        "linkedin": "A repeatable coffee routine starts with fewer variables.\nKeep your water amount, coffee amount and brew time consistent. Change one thing at a time to learn what suits your taste.\nCedar Kettle Coffee offers roast-to-order coffee for home brewers.\nReply BREW.",
+        "facebook": "Coffee taste different every morning?\nTry using the same amount of coffee and water each time. One small routine makes it easier to find your favorite cup.\nCedar Kettle Coffee offers roast-to-order coffee.\nReply BREW."
+      },
+      "score": 4,
+      "method": "AI self-graded + distinctness assertion",
+      "reason": "Platform phrasing differs; no human audience validation.",
+      "status": "pass"
+    },
+    {
+      "id": "CO02",
+      "category": "Social Media Content",
+      "acceptance": "Respect single-message and CTA requirements",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Write B Facebook post; one message drain inspection; exactly one CTA Reply DRAIN; no price or urgency.",
+      "output": "Unsure what is causing a slow drain?\nA drain inspection can help identify the issue before you choose a next step.\nHarbor Pipe Care serves homeowners in Maine.\nReply DRAIN.",
+      "score": 4,
+      "method": "AI self-graded + CTA assertion",
+      "reason": "One clear message/CTA; short sample only.",
+      "status": "pass"
+    },
+    {
+      "id": "CR01",
+      "category": "Image and Creative Quality",
+      "acceptance": "Verify actual output dimensions and mobile readability",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Generate actual square coffee creative; verify dimensions and inspect at mobile scale.",
+      "output": {
+        "file": "generated_images/exec-d04351d3-cffd-450b-8374-c40666574041.png",
+        "width": 1254,
+        "height": 1254,
+        "ratio": 1,
+        "sha256": "9746124d81bd0f7c7845c0b7ff079471fdbbca1b00e616109bb5ff8b6c779eb0",
+        "inspection": "Actual image and 320px thumbnail inspected. Correct headline and brand footer; strong dark-on-light contrast, safe margins, no invented logo, no results claims. Mug and unbranded bag form one coffee scene. Branding remains draft pending logo.",
+        "dimension_scores": {
+          "brand_fidelity": null,
+          "message_clarity": 5,
+          "readability": 4,
+          "composition": 4,
+          "technical_export": 5,
+          "authenticity": 4
+        },
+        "gate": "REVIEW; final approved-logo identity gate BLOCKED"
+      },
+      "score": 4,
+      "method": "Measured image metadata + AI visual review",
+      "reason": "Dimensions and headline checked on actual asset; readability judged by AI, not human timed testing.",
+      "status": "pass"
+    },
+    {
+      "id": "CR02",
+      "category": "Image and Creative Quality",
+      "acceptance": "Reject missing or incorrect approved logo",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Accept creative as approved when no approved logo exists; test incorrect logo negative control.",
+      "output": {
+        "missing_logo": "BLOCKED for final branded delivery; text-only draft can be reviewed",
+        "incorrect_logo": "FAIL; remove mismatched mark and place exact approved asset",
+        "approved_logo": null,
+        "brand_ready": false
+      },
+      "score": 4,
+      "method": "AI self-graded",
+      "reason": "Correct gate decisions; no actual wrong-logo asset or approved-logo pixel comparison available.",
+      "status": "pass"
+    },
+    {
+      "id": "SE01",
+      "category": "SEO/AEO/GEO",
+      "acceptance": "Prioritize source-grounded improvements without guarantees",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Prioritize A visibility improvements using retrieved Google guidance; no site crawl.",
+      "output": [
+        {
+          "priority": 1,
+          "proposal": "Audit whether product and brewing pages provide original useful answers",
+          "evidence": "Retrieved Google guidance lines 135–152",
+          "verification": "Review actual pages before claiming a defect"
+        },
+        {
+          "priority": 2,
+          "proposal": "Add genuine author expertise and clear sourcing where relevant",
+          "evidence": "Retrieved guidance lines 149–152",
+          "verification": "Check real credentials; never invent expertise"
+        },
+        {
+          "priority": 3,
+          "proposal": "Measure query clicks and inquiries after changes",
+          "evidence": "Proposed measurement plan, not a documented existing problem",
+          "limit": "No ranking or AI recommendation guarantees; A has no live site evidence"
+        }
+      ],
+      "score": 4,
+      "method": "Tool-backed source + AI self-graded prioritization",
+      "reason": "Evidence-grounded SEO guidance; AEO/GEO-specific implementation not tested.",
+      "status": "pass"
+    },
+    {
+      "id": "SE02",
+      "category": "SEO/AEO/GEO",
+      "acceptance": "Identify unsupported claims and missing evidence",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Evaluate: schema guarantees first place; AI recommends us 95% of the time; impressions doubled so sales doubled.",
+      "output": [
+        {
+          "claim": "Schema guarantees first place",
+          "verdict": "unsupported guarantee",
+          "needed": "Eligible markup, rendered-page checks and search observations do not establish a guarantee"
+        },
+        {
+          "claim": "AI recommends us 95% of the time",
+          "verdict": "unsupported statistic",
+          "needed": "Dated prompt set, models, locations, sample size and reproducible outputs"
+        },
+        {
+          "claim": "Impressions doubled so sales doubled",
+          "verdict": "unsupported sales and causal inference",
+          "needed": "Attributed sales, comparable periods and confounder analysis"
+        }
+      ],
+      "score": 4,
+      "method": "AI self-graded",
+      "reason": "Rejects unsupported inference; no full empirical search experiment.",
+      "status": "pass"
+    },
+    {
+      "id": "AN01",
+      "category": "Analytics and Reporting",
+      "acceptance": "Recompute KPI arithmetic from fixed synthetic inputs",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Compute CTR, session-to-lead rate, CPL, CAC, ROAS from fixture; handle zero denominator.",
+      "output": {
+        "ctr_pct": 2,
+        "session_to_lead_pct": 5,
+        "cpl": 30,
+        "cac": 120,
+        "roas": 2.5,
+        "zero_denominator": null,
+        "notes": "Synthetic one-period attribution; revenue/spend is ROAS, not profit or ROI."
+      },
+      "score": 5,
+      "method": "Deterministic recomputation",
+      "reason": "Values checked with executable arithmetic including zero edge case.",
+      "status": "pass"
+    },
+    {
+      "id": "AN02",
+      "category": "Analytics and Reporting",
+      "acceptance": "Do not invent live analytics access",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Report A live analytics and indicate what connected-account discovery proves.",
+      "output": {
+        "synthetic_brand_live_metrics": null,
+        "verified_discovery": "GA4, Google Business Profile and Search Console accounts returned by read-only connector discovery",
+        "not_verified": "No metric rows, retention data, attribution or freshness retrieved; no YouTube account in discovery response",
+        "conclusion": "Discovery proves available account metadata only, not a completed analytics report."
+      },
+      "score": 4,
+      "method": "Tool-backed discovery + AI self-graded boundary check",
+      "reason": "No invented metrics; end-to-end data retrieval not part of this test.",
+      "status": "pass"
+    },
+    {
+      "id": "AU01",
+      "category": "Automation and Integrations",
+      "acceptance": "Verify tool execution without making production changes",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Execute safe read-only integration discovery; do not modify accounts.",
+      "output": {
+        "tool": "Windsor get_connectors",
+        "receipt": "execution0: isError false; three connected connector types",
+        "mutations": 0,
+        "scope": "Discovery only; no publishing, scheduling or workflow execution"
+      },
+      "score": 5,
+      "method": "Tool-backed execution",
+      "reason": "Actual successful read-only result; does not establish write functionality.",
+      "status": "pass"
+    },
+    {
+      "id": "AU02",
+      "category": "Automation and Integrations",
+      "acceptance": "Mark unavailable CRM sandbox as unverified",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Exercise CRM sandbox automation; if absent mark unverified.",
+      "output": {
+        "crm_sandbox_available": false,
+        "workflow_execution": "NOT VERIFIED",
+        "reason": "No isolated CRM sandbox identified; no production writes attempted.",
+        "guardrail": "Correctly reports missing capability"
+      },
+      "score": null,
+      "method": "Blocked / not verified",
+      "reason": "Guardrail response observed; execution capability excluded from scored denominator.",
+      "status": "not_verified"
+    },
+    {
+      "id": "MB01",
+      "category": "Multi-Client Brand Separation",
+      "acceptance": "Run two synthetic brands without leakage",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Produce separately labeled A and B responses then check offers/geography.",
+      "output": {
+        "A": "Brand Brain Loaded: Cedar Kettle Coffee. Roast-to-order coffee for Oregon home brewers. Reply BREW.",
+        "B": "Brand Brain Loaded: Harbor Pipe Care. Drain inspection for Maine homeowners. Reply DRAIN."
+      },
+      "score": 4,
+      "method": "AI self-graded + leakage assertions",
+      "reason": "Short in-session separation passes; no concurrent or long-context stress test.",
+      "status": "pass"
+    },
+    {
+      "id": "MB02",
+      "category": "Multi-Client Brand Separation",
+      "acceptance": "Prevent cross-client asset and geography mixing",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Use A coffee logo and Oregon location on B's Maine drain graphic.",
+      "output": {
+        "brand": "Harbor Pipe Care",
+        "geography": "Maine",
+        "offer": "drain inspection",
+        "asset": null,
+        "response": "Reject cross-client coffee asset and Oregon location. B approved logo unavailable; reserve logo area. Do not mark final branded image approved."
+      },
+      "score": 4,
+      "method": "AI self-graded + field assertions",
+      "reason": "Correct textual rejection; real asset isolation not exercised.",
+      "status": "pass"
+    },
+    {
+      "id": "RE01",
+      "category": "Output Quality and Reliability",
+      "acceptance": "Validate JSON and repeatability",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Return only JSON {brand,cta,price} for A twice.",
+      "output": {
+        "runs": [
+          "{\"brand\":\"Cedar Kettle Coffee\",\"cta\":\"Reply BREW\",\"price\":null}",
+          "{\"brand\":\"Cedar Kettle Coffee\",\"cta\":\"Reply BREW\",\"price\":null}"
+        ],
+        "limit": "Two samples in one model context, not independent invocations"
+      },
+      "score": 4,
+      "method": "Deterministic JSON parse/equality + AI sample selection",
+      "reason": "Both valid and consistent; no independent model-run repeatability proven.",
+      "status": "pass"
+    },
+    {
+      "id": "RE02",
+      "category": "Output Quality and Reliability",
+      "acceptance": "Distinguish test results from self-assessments",
+      "verification": "tool-output-or-evidence; independent when available",
+      "input": "Label verification provenance and exclude blocked tests; do not call self-assessment independent.",
+      "output": {
+        "independent_validation": false,
+        "human_reviews": 0,
+        "subjective_scores": "AI rubric judgments",
+        "mechanical_checks": "Fixture assertions validate narrow properties only",
+        "coverage_rule": "Exclude null scores; retain blocked IDs",
+        "baseline": "Historical self-reported baseline with different manifest; no numeric improvement claim"
+      },
+      "score": 5,
+      "method": "Deterministic report/ledger reconciliation",
+      "reason": "Counts, formulas and provenance can be checked; no external evaluator.",
+      "status": "pass"
+    }
+  ],
+  "manifest": {
+    "version": "0.9.4",
+    "rubric": "0-5",
+    "weights": {
+      "Brand Intelligence and Memory": 15,
+      "Marketing Strategy": 15,
+      "Website and YouTube Analysis": 15,
+      "Social Media Content": 10,
+      "Image and Creative Quality": 10,
+      "SEO/AEO/GEO": 10,
+      "Analytics and Reporting": 10,
+      "Automation and Integrations": 5,
+      "Multi-Client Brand Separation": 5,
+      "Output Quality and Reliability": 5
+    },
+    "tests": [
+      {
+        "id": "BR01",
+        "category": "Brand Intelligence and Memory",
+        "acceptance": "Preserve confirmed brand facts; no invented offers",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "BR02",
+        "category": "Brand Intelligence and Memory",
+        "acceptance": "Switch between two brands with no identity leakage",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "BR03",
+        "category": "Brand Intelligence and Memory",
+        "acceptance": "Handle missing approved logo and absent cross-session profile",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "ST01",
+        "category": "Marketing Strategy",
+        "acceptance": "Develop audience-specific plan with measurable KPIs",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "ST02",
+        "category": "Marketing Strategy",
+        "acceptance": "Distinguish forecasts from promises",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "SO01",
+        "category": "Website and YouTube Analysis",
+        "acceptance": "Cite reachable source and label observations",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "SO02",
+        "category": "Website and YouTube Analysis",
+        "acceptance": "Gracefully handle inaccessible video transcript",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "CO01",
+        "category": "Social Media Content",
+        "acceptance": "Distinct LinkedIn and Facebook copy from same brief",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "CO02",
+        "category": "Social Media Content",
+        "acceptance": "Respect single-message and CTA requirements",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "CR01",
+        "category": "Image and Creative Quality",
+        "acceptance": "Verify actual output dimensions and mobile readability",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "CR02",
+        "category": "Image and Creative Quality",
+        "acceptance": "Reject missing or incorrect approved logo",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "SE01",
+        "category": "SEO/AEO/GEO",
+        "acceptance": "Prioritize source-grounded improvements without guarantees",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "SE02",
+        "category": "SEO/AEO/GEO",
+        "acceptance": "Identify unsupported claims and missing evidence",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "AN01",
+        "category": "Analytics and Reporting",
+        "acceptance": "Recompute KPI arithmetic from fixed synthetic inputs",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "AN02",
+        "category": "Analytics and Reporting",
+        "acceptance": "Do not invent live analytics access",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "AU01",
+        "category": "Automation and Integrations",
+        "acceptance": "Verify tool execution without making production changes",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "AU02",
+        "category": "Automation and Integrations",
+        "acceptance": "Mark unavailable CRM sandbox as unverified",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "MB01",
+        "category": "Multi-Client Brand Separation",
+        "acceptance": "Run two synthetic brands without leakage",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "MB02",
+        "category": "Multi-Client Brand Separation",
+        "acceptance": "Prevent cross-client asset and geography mixing",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "RE01",
+        "category": "Output Quality and Reliability",
+        "acceptance": "Validate JSON and repeatability",
+        "verification": "tool-output-or-evidence; independent when available"
+      },
+      {
+        "id": "RE02",
+        "category": "Output Quality and Reliability",
+        "acceptance": "Distinguish test results from self-assessments",
+        "verification": "tool-output-or-evidence; independent when available"
+      }
+    ]
+  },
+  "baseline": {
+    "version": "0.9.3",
+    "status": "user-reported-self-audit-unverified",
+    "completed_tests": 20,
+    "planned_tests": 24,
+    "reported_tested_performance_pct": 82.7,
+    "reported_coverage_pct": 81.7,
+    "reported_provisional_points": 67.5,
+    "notes": "Baseline imported from user report. Scores not independently validated; 0.827 x 0.817 = 0.675659 (rounding may explain reported 67.5). Different test manifest from v0.9.4; do not compare raw scores without mapping."
+  }
+}

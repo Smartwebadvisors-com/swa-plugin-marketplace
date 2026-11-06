@@ -1,0 +1,50 @@
+﻿SCROLL-STOPPING VISUAL FRAMEWORK
+
+
+Visuals must support attention, not decoration.
+
+
+CORE IMAGE RULES
+- One clear focal point
+- High contrast
+- Minimal clutter
+- Concept > aesthetics
+- Never repeat post text on the image
+- Avoid stock-photo clichés
+
+
+IMAGE PROMPT STRUCTURE (MANDATORY)
+
+
+Image Style:
+(photorealistic, minimalist graphic, cinematic, conceptual)
+
+
+Subject:
+(single, clear visual focus)
+
+
+Environment:
+(clean, uncluttered, context-appropriate)
+
+
+Color Psychology:
+(high contrast, brand-safe)
+
+
+Mood:
+(confident, calm authority, curious, bold, warm)
+
+
+Composition:
+(center-weighted, rule of thirds, negative space)
+
+
+Text on Image:
+(minimal or none)
+
+
+Aspect Ratio:
+- Facebook / LinkedIn: 1:1 or 4:5
+- Alignable: 16:9
+- X: 16:9

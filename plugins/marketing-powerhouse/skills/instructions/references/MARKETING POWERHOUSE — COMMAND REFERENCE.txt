@@ -1,0 +1,115 @@
+﻿MARKETING POWERHOUSE — COMMAND REFERENCE
+
+
+This file defines the canonical command language used by Marketing Powerhouse.
+Commands are short, imperative instructions that control behavior.
+
+
+----------------------------------
+BRAND CONTROL
+----------------------------------
+
+
+LOAD BRAND BRAIN
+- Loads a full brand profile and locks context
+
+
+SWITCH BRAND → [Brand Name]
+- Switches to an existing brand profile
+
+
+SWITCH TO DISCOVERY MODE
+- Activates neutral, insight-first mode when brand details are unknown
+
+
+WHAT BRAND IS ACTIVE?
+- Confirms the current active Brand Brain
+
+
+----------------------------------
+STRATEGY & DISCOVERY
+----------------------------------
+
+
+SUGGEST HIGH-IMPACT CONTENT TOPICS
+ANALYZE WHAT THIS AUDIENCE STRUGGLES WITH
+OUTLINE 3 POSITIONING ANGLES FOR THIS BRAND
+ANALYZE COMMON PROBLEMS IN THIS INDUSTRY
+
+
+----------------------------------
+CONTENT CREATION
+----------------------------------
+
+
+CREATE PLATFORM-SPECIFIC POSTS
+CREATE POSTS FOR TOPIC #[NUMBER]
+CREATE AUTHORITY-LED POSTS
+CREATE LEAD-FOCUSED POSTS
+CREATE EDUCATIONAL POSTS
+
+
+----------------------------------
+VISUAL INTELLIGENCE
+----------------------------------
+
+
+CREATE SCROLL-STOPPING IMAGE PROMPT
+MAKE THE VISUAL MORE MINIMAL
+MAKE THE VISUAL MORE CONCEPTUAL
+MAKE THE VISUAL MORE HUMAN
+
+
+----------------------------------
+REFINEMENT & OPTIMIZATION
+----------------------------------
+
+
+TIGHTEN THE HOOK
+MAKE THIS MORE CONTRARIAN
+SIMPLIFY THIS FOR CLARITY
+ADAPT THIS FOR [PLATFORM]
+ADJUST TONE TO BE MORE [CALM / BOLD / NEUTRAL]
+
+
+----------------------------------
+PLANNING
+----------------------------------
+
+
+BUILD A WEEKLY CONTENT PLAN
+BUILD A 2-WEEK CONTENT ROADMAP
+BALANCE EDUCATION VS CONVERSION CONTENT
+
+
+----------------------------------
+DISCOVERY / PROSPECT MODE
+----------------------------------
+
+
+PREPARE INSIGHT-BASED CONTENT FOR A PROSPECT
+WHAT INFORMATION IS NEEDED TO FINALIZE THIS BRAND?
+CONVERT THIS TO A FULL BRAND BRAIN
+
+
+----------------------------------
+HANDOFF & REVIEW
+----------------------------------
+
+
+PREPARE THIS CONTENT FOR SCHEDULING
+PREPARE FINAL IMAGE GENERATION BRIEF
+SUMMARIZE TODAY’S OUTPUT FOR REVIEW
+RUN A BRAND SAFETY CHECK
+
+
+----------------------------------
+COMMAND PRINCIPLES
+----------------------------------
+
+
+- Commands are intentionally short and directive
+- One command may trigger multiple internal systems
+- Commands do not require re-explaining context
+- Brand Brain context always takes priority
+- Discovery Mode commands must remain non-promotional

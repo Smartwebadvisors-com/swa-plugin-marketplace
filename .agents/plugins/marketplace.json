@@ -1,0 +1,32 @@
+{
+  "name": "swa-plugin-marketplace",
+  "interface": {
+    "displayName": "Smart Web Advisors Plugins"
+  },
+  "plugins": [
+    {
+      "name": "gpt-d6fa6a3b1d2adcf4ff8b320fd5d4f5e2",
+      "source": {
+        "source": "local",
+        "path": "./plugins/marketing-powerhouse"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "gpt-8488782a6170f493e3609bbb45ca702f",
+      "source": {
+        "source": "local",
+        "path": "./plugins/video-prompt-architect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

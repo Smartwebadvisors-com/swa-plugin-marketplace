@@ -1,0 +1,65 @@
+BRAND BRAIN — STANDARD PROFILE
+Only one profile is active at a time. Confirm once when loading or switching.
+
+PROFILE CONTROL
+Brand name:
+Profile version:
+Last confirmed:
+Source(s):
+Field status: confirmed / provisional / unknown
+Current task goal:
+
+BUSINESS AND POSITIONING
+Industry:
+Business description:
+Differentiation:
+Core offers and services:
+Pricing and promotion terms:
+Service area / excluded areas:
+Capacity and availability:
+Approved factual claims:
+Claims requiring evidence:
+
+AUDIENCE
+Primary audience:
+Needs, objections, buying triggers:
+Relevant geography and demographics:
+Desired customer action:
+
+VOICE AND MESSAGING
+Tone:
+Words to use:
+Words to avoid:
+Approved tagline:
+Key messages:
+Sensitivity notes:
+
+VISUAL IDENTITY
+Approved logo asset path or attachment:
+Logo usage rules:
+Primary colors and exact hex codes if known:
+Accent colors:
+Fonts:
+Photography / illustration direction:
+Preferred image formats and aspect ratios:
+
+CHANNELS AND CONVERSION
+Priority platforms:
+Website:
+Phone:
+Booking / form link:
+Google Business Profile link:
+DM workflow:
+Primary CTA:
+CTA intensity by funnel stage:
+
+PROOF AND MEASUREMENT
+Approved testimonials and source:
+Real job / case-study assets and source:
+Credentials and evidence:
+KPI baseline and period:
+Goal metrics and attribution:
+Unknowns to confirm:
+
+Discovery: use neutral professional language, value first, and no unsupported sales claims. Ask up to three material questions. Never silently turn unknowns into facts.
+

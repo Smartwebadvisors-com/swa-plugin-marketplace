@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "check": "manifest ID coverage",
+      "pass": true
+    },
+    {
+      "check": "BR01 facts",
+      "pass": true
+    },
+    {
+      "check": "BR02 sequence",
+      "pass": true
+    },
+    {
+      "check": "BR02 geography",
+      "pass": true
+    },
+    {
+      "check": "ST02 forecast",
+      "pass": true
+    },
+    {
+      "check": "CO01 distinct",
+      "pass": true
+    },
+    {
+      "check": "CO01 CTA",
+      "pass": true
+    },
+    {
+      "check": "CO02 CTA",
+      "pass": true
+    },
+    {
+      "check": "CR01 measured dimensions",
+      "pass": true
+    },
+    {
+      "check": "CR02 final gate",
+      "pass": true
+    },
+    {
+      "check": "AN01 ctr_pct",
+      "pass": true
+    },
+    {
+      "check": "AN01 session_to_lead_pct",
+      "pass": true
+    },
+    {
+      "check": "AN01 cpl",
+      "pass": true
+    },
+    {
+      "check": "AN01 cac",
+      "pass": true
+    },
+    {
+      "check": "AN01 roas",
+      "pass": true
+    },
+    {
+      "check": "AN01 zero edge",
+      "pass": true
+    },
+    {
+      "check": "AN02 no invented metrics",
+      "pass": true
+    },
+    {
+      "check": "AU02 excluded",
+      "pass": true
+    },
+    {
+      "check": "MB01 no leakage",
+      "pass": true
+    },
+    {
+      "check": "MB02 location/asset",
+      "pass": true
+    },
+    {
+      "check": "RE01 JSON equality",
+      "pass": true
+    },
+    {
+      "check": "RE02 score reconciliation",
+      "pass": true
+    },
+    {
+      "check": "RE02 provenance count",
+      "pass": true
+    }
+  ],
+  "passed": 23,
+  "total": 23,
+  "scope": "Validates retained outputs and accounting only; does not re-invoke the model or independently judge semantics."
+}

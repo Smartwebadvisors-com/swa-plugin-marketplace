@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "client_id": "client-id",
+  "campaign_id": "campaign-id",
+  "record_version": 1,
+  "updated_at": null,
+  "brand_profile_ref": "",
+  "objective": "",
+  "audience": {
+    "status": "hypothesis",
+    "description": "",
+    "source_refs": []
+  },
+  "offer": {},
+  "cta": {},
+  "timezone": "",
+  "timezone_confirmed": false,
+  "tracking": {
+    "utm_medium": "organic_social",
+    "utm_campaign": "campaign-id"
+  },
+  "items": [],
+  "history_refs": [],
+  "performance": [],
+  "change_log": []
+}

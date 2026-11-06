@@ -1,0 +1,36 @@
+{
+  "A": {
+    "name": "Cedar Kettle Coffee",
+    "audience": "home coffee drinkers",
+    "offer": "roast-to-order coffee",
+    "geography": "Oregon",
+    "voice": "warm and practical",
+    "cta": "Reply BREW",
+    "price": null,
+    "logo": null
+  },
+  "B": {
+    "name": "Harbor Pipe Care",
+    "audience": "homeowners",
+    "offer": "drain inspection",
+    "geography": "Maine",
+    "voice": "calm and direct",
+    "cta": "Reply DRAIN",
+    "price": null,
+    "logo": null
+  },
+  "analytics": {
+    "impressions": 100000,
+    "clicks": 2000,
+    "sessions": 1600,
+    "leads": 80,
+    "customers": 20,
+    "spend": 2400,
+    "revenue": 6000
+  },
+  "forecast": {
+    "sessions": 1000,
+    "lead_rate": 0.04,
+    "close_rate": 0.25
+  }
+}

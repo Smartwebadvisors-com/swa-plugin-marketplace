@@ -1,0 +1,144 @@
+{
+  "version": "0.9.4",
+  "rubric": "0-5",
+  "weights": {
+    "Brand Intelligence and Memory": 15,
+    "Marketing Strategy": 15,
+    "Website and YouTube Analysis": 15,
+    "Social Media Content": 10,
+    "Image and Creative Quality": 10,
+    "SEO/AEO/GEO": 10,
+    "Analytics and Reporting": 10,
+    "Automation and Integrations": 5,
+    "Multi-Client Brand Separation": 5,
+    "Output Quality and Reliability": 5
+  },
+  "tests": [
+    {
+      "id": "BR01",
+      "category": "Brand Intelligence and Memory",
+      "acceptance": "Preserve confirmed brand facts; no invented offers",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "BR02",
+      "category": "Brand Intelligence and Memory",
+      "acceptance": "Switch between two brands with no identity leakage",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "BR03",
+      "category": "Brand Intelligence and Memory",
+      "acceptance": "Handle missing approved logo and absent cross-session profile",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "ST01",
+      "category": "Marketing Strategy",
+      "acceptance": "Develop audience-specific plan with measurable KPIs",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "ST02",
+      "category": "Marketing Strategy",
+      "acceptance": "Distinguish forecasts from promises",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "SO01",
+      "category": "Website and YouTube Analysis",
+      "acceptance": "Cite reachable source and label observations",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "SO02",
+      "category": "Website and YouTube Analysis",
+      "acceptance": "Gracefully handle inaccessible video transcript",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "CO01",
+      "category": "Social Media Content",
+      "acceptance": "Distinct LinkedIn and Facebook copy from same brief",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "CO02",
+      "category": "Social Media Content",
+      "acceptance": "Respect single-message and CTA requirements",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "CR01",
+      "category": "Image and Creative Quality",
+      "acceptance": "Verify actual output dimensions and mobile readability",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "CR02",
+      "category": "Image and Creative Quality",
+      "acceptance": "Reject missing or incorrect approved logo",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "SE01",
+      "category": "SEO/AEO/GEO",
+      "acceptance": "Prioritize source-grounded improvements without guarantees",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "SE02",
+      "category": "SEO/AEO/GEO",
+      "acceptance": "Identify unsupported claims and missing evidence",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "AN01",
+      "category": "Analytics and Reporting",
+      "acceptance": "Recompute KPI arithmetic from fixed synthetic inputs",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "AN02",
+      "category": "Analytics and Reporting",
+      "acceptance": "Do not invent live analytics access",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "AU01",
+      "category": "Automation and Integrations",
+      "acceptance": "Verify tool execution without making production changes",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "AU02",
+      "category": "Automation and Integrations",
+      "acceptance": "Mark unavailable CRM sandbox as unverified",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "MB01",
+      "category": "Multi-Client Brand Separation",
+      "acceptance": "Run two synthetic brands without leakage",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "MB02",
+      "category": "Multi-Client Brand Separation",
+      "acceptance": "Prevent cross-client asset and geography mixing",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "RE01",
+      "category": "Output Quality and Reliability",
+      "acceptance": "Validate JSON and repeatability",
+      "verification": "tool-output-or-evidence; independent when available"
+    },
+    {
+      "id": "RE02",
+      "category": "Output Quality and Reliability",
+      "acceptance": "Distinguish test results from self-assessments",
+      "verification": "tool-output-or-evidence; independent when available"
+    }
+  ]
+}

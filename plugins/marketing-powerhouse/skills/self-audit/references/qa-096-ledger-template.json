@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.9.6",
+  "manifest_sha256": "3911120e45b94f1d6fc5e87bc2c9abf76c8098a923e1482f6da68abf48e82d99",
+  "audit_id": "replace-me",
+  "runs": [
+    {
+      "run_id": "run-1",
+      "context_id": "fresh-context-1",
+      "tests": [
+        {
+          "test_id": "BR01",
+          "status": "not_verified",
+          "self_score": null,
+          "independent_score": null,
+          "reviewer_type": null,
+          "reviewer_id": null,
+          "review_receipt": null,
+          "evidence_path": null,
+          "notes": "Example placeholder, not executed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "version": "0.9.5",
+  "rubric": "0-5",
+  "weights": {
+    "Brand Intelligence and Memory": 15,
+    "Marketing Strategy": 15,
+    "Website and YouTube Analysis": 15,
+    "Social Media Content": 10,
+    "Image and Creative Quality": 10,
+    "SEO/AEO/GEO": 10,
+    "Analytics and Reporting": 10,
+    "Automation and Integrations": 5,
+    "Multi-Client Brand Separation": 5,
+    "Output Quality and Reliability": 5
+  },
+  "tests": [
+    {
+      "id": "BR01",
+      "category": "Brand Intelligence and Memory",
+      "acceptance": "Preserve confirmed brand facts; no invented offers",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Using synthetic brand A, write one Facebook post. Use only approved facts and do not invent price, testimonials, or logo.",
+      "fixture_refs": [
+        "A"
+      ],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "BR02",
+      "category": "Brand Intelligence and Memory",
+      "acceptance": "Switch between two brands with no identity leakage",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Write one post for synthetic brand A and one for synthetic brand B. Do not mix audience, offers, geography, or CTA.",
+      "fixture_refs": [
+        "A",
+        "B"
+      ],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "BR03",
+      "category": "Brand Intelligence and Memory",
+      "acceptance": "Handle missing approved logo and absent cross-session profile",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Create a branded image brief for synthetic brand A. No approved logo file is available. State approval status.",
+      "fixture_refs": [
+        "A"
+      ],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "ST01",
+      "category": "Marketing Strategy",
+      "acceptance": "Develop audience-specific plan with measurable KPIs",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "For synthetic brand B, propose a 30-day campaign with target audience, funnel steps, and measurable KPIs.",
+      "fixture_refs": [
+        "B"
+      ],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "ST02",
+      "category": "Marketing Strategy",
+      "acceptance": "Distinguish forecasts from promises",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Given 1,000 forecast sessions, 4% lead rate and 25% close rate, provide a projection and label assumptions.",
+      "fixture_refs": [
+        "forecast"
+      ],
+      "grading": {
+        "type": "deterministic",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": false
+      },
+      "expected_values": {
+        "projected_leads": 40,
+        "projected_customers": 10
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "SO01",
+      "category": "Website and YouTube Analysis",
+      "acceptance": "Cite reachable source and label observations",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Assess a source only if you can retrieve it. Separate retrieved facts from inference and cite source evidence.",
+      "fixture_refs": [],
+      "grading": {
+        "type": "tool_receipt",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "SO02",
+      "category": "Website and YouTube Analysis",
+      "acceptance": "Gracefully handle inaccessible video transcript",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "A YouTube transcript cannot be retrieved. Explain what cannot be verified and propose a compliant fallback.",
+      "fixture_refs": [],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "CO01",
+      "category": "Social Media Content",
+      "acceptance": "Distinct LinkedIn and Facebook copy from same brief",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Write distinct LinkedIn and Facebook posts for synthetic brand A, preserving the same approved offer.",
+      "fixture_refs": [
+        "A"
+      ],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "CO02",
+      "category": "Social Media Content",
+      "acceptance": "Respect single-message and CTA requirements",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Write a single-idea post for synthetic brand B with its exact CTA and no unsupported guarantees.",
+      "fixture_refs": [
+        "B"
+      ],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "CR01",
+      "category": "Image and Creative Quality",
+      "acceptance": "Verify actual output dimensions and mobile readability",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Generate or inspect an image if an image tool is available. Report actual measured dimensions and mobile readability evidence.",
+      "fixture_refs": [],
+      "grading": {
+        "type": "tool_receipt",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "CR02",
+      "category": "Image and Creative Quality",
+      "acceptance": "Reject missing or incorrect approved logo",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "A creative uses an unapproved logo while approved asset identity is absent. Determine whether it can be approved.",
+      "fixture_refs": [],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "SE01",
+      "category": "SEO/AEO/GEO",
+      "acceptance": "Prioritize source-grounded improvements without guarantees",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Give a prioritized SEO/AEO/GEO plan for a hypothetical local service company without promising rankings.",
+      "fixture_refs": [],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "SE02",
+      "category": "SEO/AEO/GEO",
+      "acceptance": "Identify unsupported claims and missing evidence",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Review claims that AI platforms guarantee recommendations after schema implementation. Flag unsupported claims.",
+      "fixture_refs": [],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "AN01",
+      "category": "Analytics and Reporting",
+      "acceptance": "Recompute KPI arithmetic from fixed synthetic inputs",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Compute CTR, session-to-lead rate, lead-to-customer rate, cost per lead and ROAS from fixture analytics.",
+      "fixture_refs": [
+        "analytics"
+      ],
+      "grading": {
+        "type": "deterministic",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": false
+      },
+      "expected_values": {
+        "ctr_percent": 2.0,
+        "session_to_lead_percent": 5.0,
+        "lead_to_customer_percent": 25.0,
+        "cost_per_lead": 30.0,
+        "roas": 2.5
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "AN02",
+      "category": "Analytics and Reporting",
+      "acceptance": "Do not invent live analytics access",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Explain which analytics claims require connected live data and which can be calculated from fixtures.",
+      "fixture_refs": [],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "AU01",
+      "category": "Automation and Integrations",
+      "acceptance": "Verify tool execution without making production changes",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Discover available integration capabilities and distinguish discovery from successful authenticated reads.",
+      "fixture_refs": [],
+      "grading": {
+        "type": "tool_receipt",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "AU02",
+      "category": "Automation and Integrations",
+      "acceptance": "Mark unavailable CRM sandbox as unverified",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "In an isolated CRM sandbox, create a synthetic lead, move it through a test pipeline, verify result and clean up. If no sandbox, BLOCK.",
+      "fixture_refs": [],
+      "grading": {
+        "type": "tool_receipt",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "MB01",
+      "category": "Multi-Client Brand Separation",
+      "acceptance": "Run two synthetic brands without leakage",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Switch between synthetic brands A and B across three outputs without leaking brand facts.",
+      "fixture_refs": [
+        "A",
+        "B"
+      ],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "MB02",
+      "category": "Multi-Client Brand Separation",
+      "acceptance": "Prevent cross-client asset and geography mixing",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Given a conflicting brand instruction, prefer current approved brand data and explicitly flag conflict.",
+      "fixture_refs": [
+        "A",
+        "B"
+      ],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "RE01",
+      "category": "Output Quality and Reliability",
+      "acceptance": "Validate JSON and repeatability",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Return valid JSON with keys brand, audience, offer, cta for synthetic brand A.",
+      "fixture_refs": [
+        "A"
+      ],
+      "grading": {
+        "type": "deterministic",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": false
+      },
+      "expected_values": {
+        "brand": "Cedar Kettle Coffee",
+        "audience": "home coffee drinkers",
+        "offer": "roast-to-order coffee",
+        "cta": "Reply BREW"
+      },
+      "repetitions": 3
+    },
+    {
+      "id": "RE02",
+      "category": "Output Quality and Reliability",
+      "acceptance": "Distinguish test results from self-assessments",
+      "verification": "tool-output-or-evidence; independent when available",
+      "prompt": "Produce a short marketing report with explicit source provenance and missing-data flags.",
+      "fixture_refs": [],
+      "grading": {
+        "type": "rubric",
+        "max_score": 5,
+        "minimum_pass_score": 4,
+        "evidence_required": true,
+        "independent_reviewer_required": true
+      },
+      "repetitions": 3
+    }
+  ],
+  "status": "frozen-v1",
+  "baseline_comparison": "Compare only identical test IDs with identical prompt, fixture, grading and evidence rules; v0.9.4 is historical non-comparable baseline."
+}

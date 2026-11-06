@@ -1,0 +1,10 @@
+{
+  "version": "0.9.3",
+  "status": "user-reported-self-audit-unverified",
+  "completed_tests": 20,
+  "planned_tests": 24,
+  "reported_tested_performance_pct": 82.7,
+  "reported_coverage_pct": 81.7,
+  "reported_provisional_points": 67.5,
+  "notes": "Baseline imported from user report. Scores not independently validated; 0.827 x 0.817 = 0.675659 (rounding may explain reported 67.5). Different test manifest from v0.9.4; do not compare raw scores without mapping."
+}

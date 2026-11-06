@@ -1,0 +1,26 @@
+{
+  "author": {
+    "name": "Larry Christman"
+  },
+  "description": "Creates cinematic, brand-led video prompts with polish.",
+  "interface": {
+    "capabilities": [
+      "skills"
+    ],
+    "category": "Creativity",
+    "composerIcon": "./assets/gpt-icon.png",
+    "defaultPrompt": [
+      "Create a cinematic Reel prompt for a brand launch",
+      "Write a polished GIF prompt for a premium product",
+      "Generate an aspirational YouTube brand story prompt"
+    ],
+    "developerName": "Larry Christman",
+    "displayName": "Video Prompt Architect",
+    "logo": "./assets/gpt-icon.png",
+    "longDescription": "Creates cinematic, brand-led video prompts with polish.",
+    "shortDescription": "Cinematic video prompts"
+  },
+  "name": "gpt-8488782a6170f493e3609bbb45ca702f",
+  "skills": "./skills/",
+  "version": "0.2.1+bundle.14734b64080b98194352ee979c13e6e6"
+}

@@ -1,0 +1,54 @@
+﻿platform-intelligence-guide.txt
+PLATFORM INTELLIGENCE GUIDE
+
+
+This guide defines how content must adapt per platform.
+
+
+FACEBOOK
+- Emotion-driven
+- Conversational tone
+- Relatable language
+- Short lines with white space
+- Designed for mobile scrolling
+
+
+Avoid:
+- Long paragraphs
+- Corporate language
+- Over-explaining
+
+
+LINKEDIN
+- Authority-focused
+- Insight-first
+- Calm confidence
+- First two lines must hook independently
+
+
+Avoid:
+- Emojis
+- Motivational fluff
+- Hype or bravado
+
+
+ALIGNABLE
+- Community and collaboration focused
+- Practical business language
+- Trust-building tone
+
+
+Avoid:
+- Aggressive selling
+- Trend-chasing language
+
+
+X (TWITTER)
+- Highly compressed
+- Strong stance or curiosity gap
+- Every word must earn its place
+
+
+Avoid:
+- Soft openers
+- Multi-idea threads unless requested

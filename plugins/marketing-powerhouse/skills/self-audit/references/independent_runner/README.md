@@ -1,0 +1,2 @@
+## v0.9.14 offline reliability checks
+Run `python test_reporting_offline.py` before paid evaluations. The 17 deterministic checks use only synthetic data and local API stubs, making zero paid API calls. The evaluator requires a nonempty generated response with generation ID, a reviewer ID, a complete review JSON with consistent score, rationale and issues list, unique run identities, and nonblank distinct context IDs for three-run coverage. Generation evidence persists even if the reviewer fails. These checks do not certify real API session isolation or live integrations.

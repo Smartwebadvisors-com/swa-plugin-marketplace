@@ -1,0 +1,4 @@
+interface:
+  default_prompt: Create a cinematic Reel prompt for a brand launch
+  display_name: Video Prompt Architect
+  short_description: Creates cinematic, brand-led video prompts with polish.
