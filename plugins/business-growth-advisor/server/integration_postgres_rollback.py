@@ -59,6 +59,15 @@ def main():
                 expect(404, lambda: app.update(client, record, if_match="1", principal=(b, "synthetic-b")))
                 expect(404, lambda: app.history(client, principal=(b, "synthetic-b")))
                 assert app.create(copy.deepcopy(record), principal=(b, "synthetic-b"))["record_version"] == 1
+                # Exercise the dashboard listing against actual PostgreSQL with
+                # two independent workspaces and a shared synthetic client ID.
+                listing_a = app.list_clients(limit=100, offset=0, principal=(a, "synthetic-a"))
+                listing_b = app.list_clients(limit=100, offset=0, principal=(b, "synthetic-b"))
+                assert len([x for x in listing_a["items"] if x["client_id"] == client]) == 1
+                assert len([x for x in listing_b["items"] if x["client_id"] == client]) == 1
+                assert all(x["client_id"] != client for x in app.list_clients(limit=100, offset=0, principal=("qa-empty-" + uuid.uuid4().hex, "synthetic-c"))["items"])
+                assert listing_a["items"][0]["business_name"] == "SYNTHETIC TEST - NO REAL CLIENT"
+                assert any(x["record_version"] == 1 for x in listing_a["items"] if x["client_id"] == client)
                 changed = copy.deepcopy(record)
                 changed["actions"][0]["owner"] = "Changed"
                 assert app.update(client, changed, if_match="1", principal=(a, "synthetic-a"))["record_version"] == 2
@@ -68,7 +77,7 @@ def main():
                 expect(409, lambda: app.create(record, principal=(a, "synthetic-a")))
                 assert len(app.history(client, principal=(a, "synthetic-a"))) == 2
                 assert len(app.history(client, principal=(b, "synthetic-b"))) == 1
-            print("PASS: PostgreSQL CRUD, three priorities, version conflict, audit and workspace isolation")
+            print("PASS: PostgreSQL CRUD, listing, three priorities, version conflict, audit and workspace isolation")
         finally:
             conn.rollback()
     # A separate connection proves synthetic records were not persisted.
