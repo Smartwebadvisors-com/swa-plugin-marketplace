@@ -35,9 +35,12 @@ def main():
     # Avoid passing secrets in command-line arguments or printing them.
     env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "DATABASE_URL": dsn,
            "PYTHONDONTWRITEBYTECODE": "1"}
-    command = ["runuser", "-u", "bga_service", "--", str(PYTHON), str(TEST)]
+    runuser = next((p for p in ("/usr/sbin/runuser", "/usr/bin/runuser", "/bin/runuser") if Path(p).is_file()), None)
+    command = [runuser, "-u", "bga_service", "--", str(PYTHON), str(TEST)] if runuser else None
     diagnostic = "execution_failure"
     try:
+        if command is None:
+            raise FileNotFoundError("runuser executable unavailable")
         result = subprocess.run(command, cwd=WORKDIR, env=env, capture_output=True,
                                 text=True, timeout=90, check=False)
         success = result.returncode == 0 and "PASS: transaction rolled back" in result.stdout
@@ -57,7 +60,17 @@ def main():
                 "ImportError": "python_dependency",
                 "ModuleNotFoundError": "python_dependency",
             }.get(error, "other_test_failure")
-    except (OSError, subprocess.TimeoutExpired):
+    except subprocess.TimeoutExpired:
+        diagnostic = "execution_timeout"
+        success = False
+    except FileNotFoundError:
+        diagnostic = "executable_missing"
+        success = False
+    except PermissionError:
+        diagnostic = "execution_permission_denied"
+        success = False
+    except OSError:
+        diagnostic = "execution_os_error"
         success = False
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     if REPORT.parent.is_symlink() or REPORT.parent.stat().st_uid != 0 or REPORT.parent.stat().st_mode & (stat.S_IWGRP | stat.S_IWOTH):
