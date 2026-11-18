@@ -9,7 +9,7 @@ from typing import Any
 
 import jwt
 import psycopg
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from jwt import PyJWKClient
 from jsonschema import Draft202012Validator
 
@@ -76,6 +76,24 @@ def create(record: dict[str, Any], principal=Depends(identity)):
             raise HTTPException(409, "Client already exists")
         cur.execute("INSERT INTO client_audit(workspace_id,client_id,actor_id,operation,new_version) VALUES (%s,%s,%s,'create',1)", (workspace,record["client_id"],actor))
     return {"client_id":record["client_id"],"record_version":1}
+
+@app.get("/v1/clients")
+def list_clients(limit: int = Query(default=50, ge=1, le=100), offset: int = Query(default=0, ge=0), principal=Depends(identity)):
+    """Workspace-scoped, bounded client listing for the consulting dashboard."""
+    workspace, _ = principal
+    with db() as cur:
+        cur.execute(
+            "SELECT client_id, record_version, payload->'profile'->>'business_name', updated_at "
+            "FROM client_records WHERE workspace_id=%s "
+            "ORDER BY updated_at DESC, client_id ASC LIMIT %s OFFSET %s",
+            (workspace, limit, offset),
+        )
+        rows = cur.fetchall()
+    return {"items": [
+        {"client_id": client_id, "record_version": version,
+         "business_name": business_name, "updated_at": updated_at.isoformat()}
+        for client_id, version, business_name, updated_at in rows
+    ], "limit": limit, "offset": offset}
 
 @app.get("/v1/clients/{client_id}")
 def get(client_id: str, principal=Depends(identity)):
