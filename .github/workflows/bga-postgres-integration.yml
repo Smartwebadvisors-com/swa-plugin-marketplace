@@ -1,0 +1,67 @@
+name: BGA PostgreSQL integration (synthetic)
+
+on:
+  push:
+    branches:
+      - feature/bga-persistent-storage-v1
+    paths:
+      - 'plugins/business-growth-advisor/server/**'
+      - '.github/workflows/bga-postgres-integration.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bga_test
+          POSTGRES_PASSWORD: synthetic-ci-only-password
+          POSTGRES_DB: bga_clients
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bga_test -d bga_clients"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://bga_test:synthetic-ci-only-password@127.0.0.1:5432/bga_clients
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGUSER: bga_test
+      PGPASSWORD: synthetic-ci-only-password
+      PGDATABASE: bga_clients
+    steps:
+      - name: Check out reviewed development revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: python -m pip install -r plugins/business-growth-advisor/server/requirements.txt
+      - name: Create dedicated synthetic test schema
+        run: psql -v ON_ERROR_STOP=1 -f plugins/business-growth-advisor/server/schema.sql
+      - name: Run offline regression suite
+        run: python -m unittest discover -s plugins/business-growth-advisor/server -p 'test_*.py' -v
+      - name: Run real PostgreSQL integration and rollback check
+        working-directory: plugins/business-growth-advisor/server
+        run: python integration_postgres_rollback.py
+      - name: Summarize limitations
+        if: always()
+        run: |
+          {
+            echo '### BGA synthetic PostgreSQL integration'
+            echo '- Database: disposable PostgreSQL 16 GitHub-hosted service, NOT Hostinger'
+            echo '- Data: synthetic only; integration transaction rolls back'
+            echo '- Does not run BGA production API or use Auth0 secrets'
+            echo '- Still required: signed Auth0 token, Hostinger database test, real restore, off-host backups'
+          } >> "$GITHUB_STEP_SUMMARY"
