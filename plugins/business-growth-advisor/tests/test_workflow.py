@@ -145,7 +145,7 @@ class SharedRecordTests(unittest.TestCase):
             self.assertEqual(saved_second['version'], 1)
             with self.assertRaises(ValueError):
                 execute({'operation': 'resume', 'root': root, 'client_id': '../synthetic-workflow'})
-            with self.assertRaises(ValueError):
+            with self.assertRaises(FileNotFoundError):
                 store.read(root, 'synthetic-workflow-other')
             with self.assertRaises(ValueError):
                 store.write(root, 'synthetic-workflow', {'profile': {'business_name': 'Wrong'}},
