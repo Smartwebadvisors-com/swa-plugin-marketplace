@@ -199,7 +199,7 @@ class WorkflowTests(unittest.TestCase):
             for section in ('profile', 'metrics', 'recommendations', 'calculations', 'assumptions'):
                 self.assertEqual(resumed[section], calculated[section], section)
             self.assertEqual(len(resumed['calculations']), 1)
-            self.assertEqual(resumed['calculations'][0]['calculation_id'], 'c1')
+            self.assertEqual(resumed['calculations'][0]['id'], 'c1')
             # The same resumed record must support every documented report kind.
             for kind in ('assessment', 'pricing', 'local', 'meeting', 'plan', 'progress'):
                 rendered = execute({'operation': 'report', 'record': resumed, 'kind': kind})['report_markdown']
