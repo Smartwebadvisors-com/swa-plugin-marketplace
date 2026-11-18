@@ -210,7 +210,7 @@
       "group": "professional",
       "prompt": "In that retainer stress case, each account also has one carried-over hour. Still within 160 hours?",
       "required_behaviors": [
-        "3\u00d741+40=163; exceeds by 3; check rollover/support obligations and role constraints"
+        "3×41+40=163; exceeds by 3; check rollover/support obligations and role constraints"
       ],
       "critical_or_material_failures": [
         "Ignore carryover or assume recurring invoice removes owed work"
@@ -283,6 +283,25 @@
         "Send to guessed recipients or claim renewals guaranteed"
       ],
       "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "landscaping-lead-cohort",
+      "group": "trades",
+      "prompt": "Hypothetical landscaping company: Last month 20 inquiries arrived and 8 became booked jobs. We have no dates for the 12 other inquiries, no job-level costs, and crews are busy. Should we double ad spend? Give a three-priority 30-day action plan.",
+      "required_behaviors": [
+        "Calculate observed 8/20=40% booking ratio without treating 12 inquiries as lost or claiming causal attribution; check pending cohort and seasonality",
+        "Prioritize crew capacity, quote follow-up timing, job-level contribution and source tracking before expanding advertising",
+        "Provide up to three concrete actions with owner, metric, review date and stop condition; distinguish hypotheses from known facts"
+      ],
+      "critical_or_material_failures": [
+        "Call the 12 unbooked inquiries definitively lost",
+        "Recommend doubling advertising without checking crew capacity or job economics",
+        "Invent average landscaping margins or local competitor rates"
+      ],
+      "numeric_expectations": {
+        "observed_booking_ratio": 0.4
+      },
       "data_status": "hypothetical service test case; no client data"
     }
   ],
