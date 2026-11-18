@@ -5,7 +5,6 @@ Uses existing bga_service identity and protected local DATABASE_URL.
 """
 import json
 import os
-import pwd
 import stat
 import subprocess
 import sys
@@ -43,7 +42,7 @@ def main():
     except (OSError, subprocess.TimeoutExpired):
         success = False
     REPORT.parent.mkdir(parents=True, exist_ok=True)
-    if REPORT.parent.is_symlink() or REPORT.parent.stat().st_mode & stat.S_IWOTH:
+    if REPORT.parent.is_symlink() or REPORT.parent.stat().st_uid != 0 or REPORT.parent.stat().st_mode & (stat.S_IWGRP | stat.S_IWOTH):
         raise SystemExit("FAIL: unsafe report directory")
     payload = {"check": "hostinger PostgreSQL synthetic integration",
                "status": "PASS" if success else "FAIL",
