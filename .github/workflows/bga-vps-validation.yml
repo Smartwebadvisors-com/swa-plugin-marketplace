@@ -41,15 +41,19 @@ jobs:
         run: |
           set -euo pipefail
           echo "### Host staging diagnostics (read-only)" >> "$GITHUB_STEP_SUMMARY"
-          if test -d /opt/bga/repository; then
-            echo "- Application repository: present" >> "$GITHUB_STEP_SUMMARY"
+          if test ! -x /opt/bga; then
+            echo "- /opt/bga: inaccessible to restricted runner (expected; contents not assessed)" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "- Application repository: missing" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          if test -f /opt/bga/venv/bin/python; then
-            echo "- Application Python environment: present" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "- Application Python environment: missing" >> "$GITHUB_STEP_SUMMARY"
+            if test -d /opt/bga/repository; then
+              echo "- Application repository: visible" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- Application repository: missing or inaccessible" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            if test -f /opt/bga/venv/bin/python; then
+              echo "- Application Python environment: visible" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- Application Python environment: missing or inaccessible" >> "$GITHUB_STEP_SUMMARY"
+            fi
           fi
           if systemctl list-unit-files --no-legend bga-api.service 2>/dev/null | grep -q '^bga-api.service'; then
             echo "- BGA API service unit: present" >> "$GITHUB_STEP_SUMMARY"
