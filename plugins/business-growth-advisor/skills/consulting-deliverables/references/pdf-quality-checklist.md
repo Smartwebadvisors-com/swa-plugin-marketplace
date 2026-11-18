@@ -12,3 +12,11 @@ Before delivering any rendered PDF:
 7. Re-render after corrections and review again. Record visual QA as a separate status from calculator and conversational tests.
 
 Observed regression examples: dark text on navy tables in plumbing and restaurant PDFs; missing/unreadable food-truck header labels; marketing agency report with an underused second page. These were **submitted artifact observations**, not proof of a specific PDF engine bug.
+
+## Pagination acceptance — multi-priority plans
+
+- Keep each priority's heading, owner, due/review dates, metrics and stop condition in a **single unbroken section** when feasible. If it cannot fit, start that priority on the next page; never strand its heading or split its owner/stop condition across pages.
+- In a ReportLab Platypus renderer, use a `KeepTogether` group per short priority, and `keepWithNext` on the heading. In DOCX, use paragraph `keep_with_next` and `keep_together` for the corresponding paragraphs. For long priorities that exceed one page, allow controlled splits at subsection boundaries.
+- Check both A4 and US Letter only if those page sizes are actually supported; do not claim both are verified otherwise. For the synthetic landscaping example, explicitly check that **P2 does not start at the bottom of page 1 and continue on page 2**.
+- Avoid forcing every priority to a new page when it creates mostly blank pages. Prefer moving a complete priority to the next page and adjusting preceding spacing, margins within readable bounds, or section ordering. Do not change the underlying plan facts to improve layout.
+- Record page count, renderer/tool, visual reviewer and PASS/FAIL separately from source-code CI. These instructions alone do not modify an external PDF engine.
