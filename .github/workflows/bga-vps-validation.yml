@@ -25,7 +25,7 @@ jobs:
           test ! -r /etc/bga/bga.env
           test ! -w /opt/bga/repository
       - name: Check out requested revision (read-only runner workspace)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Run regression tests
@@ -36,6 +36,37 @@ jobs:
           "$RUNNER_TEMP/bga-ci-venv/bin/pip" install -r plugins/business-growth-advisor/server/requirements.txt
           "$RUNNER_TEMP/bga-ci-venv/bin/python" -m unittest discover -s plugins/business-growth-advisor/server -p 'test_*.py' -v
           "$RUNNER_TEMP/bga-ci-venv/bin/python" -m py_compile plugins/business-growth-advisor/server/deploy_preflight.py
+      - name: Read-only host staging diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "### Host staging diagnostics (read-only)" >> "$GITHUB_STEP_SUMMARY"
+          if test -d /opt/bga/repository; then
+            echo "- Application repository: present" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Application repository: missing" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if test -f /opt/bga/venv/bin/python; then
+            echo "- Application Python environment: present" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Application Python environment: missing" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if systemctl list-unit-files --no-legend bga-api.service 2>/dev/null | grep -q '^bga-api.service'; then
+            echo "- BGA API service unit: present" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- BGA API service unit: not staged" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if systemctl is-active --quiet bga-api.service; then
+            echo "- BGA API service: active (requires review)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- BGA API service: inactive" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",8765)); s.close()' 2>/dev/null; then
+            echo "- Loopback port 8765: available" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Loopback port 8765: in use" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "- Database/Auth0 secrets and backups: not accessed (privileged checks remain separate)" >> "$GITHUB_STEP_SUMMARY"
       - name: Record validation summary
         if: always()
         shell: bash
