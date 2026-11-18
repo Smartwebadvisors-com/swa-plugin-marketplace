@@ -193,6 +193,18 @@ class WorkflowTests(unittest.TestCase):
             calculated = execute({'operation': 'calculate', 'record': draft, 'input': model_input(), 'calculation_id': 'c1'})['record']
             saved = execute({'operation': 'save', 'root': root, 'record': calculated, 'create': True})['record']
             resumed = execute({'operation': 'resume', 'root': root, 'client_id': saved['client_id']})['record']
+            # End-to-end invariant: client identity, financial calculations, metrics and
+            # recommendations must survive the disk round trip before report generation.
+            self.assertEqual(resumed['client_id'], calculated['client_id'])
+            for section in ('profile', 'metrics', 'recommendations', 'calculations', 'assumptions'):
+                self.assertEqual(resumed[section], calculated[section], section)
+            self.assertEqual(len(resumed['calculations']), 1)
+            self.assertEqual(resumed['calculations'][0]['calculation_id'], 'c1')
+            # The same resumed record must support every documented report kind.
+            for kind in ('assessment', 'pricing', 'local', 'meeting', 'plan', 'progress'):
+                rendered = execute({'operation': 'report', 'record': resumed, 'kind': kind})['report_markdown']
+                self.assertTrue(rendered.strip(), kind)
+                self.assertIn('Synthetic Workflow Only', rendered, kind)
             output = execute({'operation': 'report', 'record': resumed, 'kind': 'progress'})['report_markdown']
             self.assertIn('qualified\\_inquiries', output)
             updated = execute({'operation': 'save', 'root': root, 'record': resumed, 'expected_version': 1,
