@@ -15,3 +15,9 @@ Keep records outside plugin source and never package actual client data. Restore
 
 ## Handoff
 Give current record/version and successful durable link when available; changes actually made; next three actions; missing evidence; and review timing. Distinguish report generation, local saving, durable saving, reminders and external actions. Mark completion only with actual evidence. Reports must use the same updated record rather than a divergent copy.
+
+## Persistence truth and portable recovery
+
+Use references/storage-capability-matrix.md to classify the actual storage capability before promising continuity. A downloadable JSON record, a ChatGPT conversation attachment, a Library file, a plugin-managed remote database, and a local runtime file are **different storage mechanisms**. Do not imply one exists because another exists.
+
+For file-based recovery, return the exported canonical JSON and explain how to upload it in a new conversation; report whether the resumed content came from that upload. Record client ID, schema version, record version and file identity; compare all material fields and identify changes. If provider persistence is not configured and successfully verified, state **plugin-managed persistence not verified/unavailable**. Never claim an automatic cross-conversation lookup by client ID alone.
