@@ -71,6 +71,41 @@ jobs:
             echo "- Loopback port 8765: in use" >> "$GITHUB_STEP_SUMMARY"
           fi
           echo "- Database/Auth0 secrets and backups: not accessed (privileged checks remain separate)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Inspect sanitized privileged preflight report (if installed)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime
+          import json
+          import pathlib
+          import os
+
+          path = pathlib.Path("/var/lib/bga-preflight/status.json")
+          summary = os.environ["GITHUB_STEP_SUMMARY"]
+          with open(summary, "a") as out:
+              out.write("### Privileged preflight report (read-only)\\n")
+              if not path.is_file():
+                  out.write("- Not installed or not readable. Privileged checks have NOT run through this workflow.\\n")
+              else:
+                  try:
+                      if path.stat().st_size > 32768:
+                          raise ValueError("report too large")
+                      data = json.loads(path.read_text())
+                      if not isinstance(data, dict) or not isinstance(data.get("checks"), list):
+                          raise ValueError("invalid report schema")
+                      generated = datetime.datetime.fromisoformat(data["generated_utc"])
+                      if generated.tzinfo is None:
+                          raise ValueError("timestamp missing timezone")
+                      age = datetime.datetime.now(datetime.timezone.utc) - generated
+                      out.write("- Report age: " + ("fresh (within 24 hours)" if datetime.timedelta(0) <= age <= datetime.timedelta(hours=24) else "STALE or future-dated") + "\\n")
+                      out.write("- Report entries: " + str(len(data["checks"])) + "\\n")
+                      out.write("- Checks passed: " + str(sum(c.get("status") == "PASS" for c in data["checks"] if isinstance(c, dict))) + "\\n")
+                      out.write("- Checks failed: " + str(sum(c.get("status") != "PASS" for c in data["checks"] if isinstance(c, dict))) + "\\n")
+                      out.write("- This report is informational, not proof of restore or production readiness.\\n")
+                  except (OSError, ValueError, KeyError, TypeError):
+                      out.write("- Report invalid or unreadable; administrator review required.\\n")
+          PY
       - name: Record validation summary
         if: always()
         shell: bash
