@@ -1,0 +1,44 @@
+name: BGA VPS staging validation (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bga-vps-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    # Dedicated self-hosted runner must be registered with ALL these labels.
+    # Do not assign this runner to untrusted/public repositories.
+    runs-on: [self-hosted, linux, x64, bga-staging]
+    timeout-minutes: 15
+    steps:
+      - name: Check dedicated runner identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -un)" = "bga_runner"
+          test ! -r /etc/bga/bga.env
+          test ! -w /opt/bga/repository
+      - name: Check out requested revision (read-only runner workspace)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/bga-ci-venv"
+          "$RUNNER_TEMP/bga-ci-venv/bin/pip" install -r plugins/business-growth-advisor/server/requirements.txt
+          "$RUNNER_TEMP/bga-ci-venv/bin/python" -m unittest discover -s plugins/business-growth-advisor/server -p 'test_*.py' -v
+          "$RUNNER_TEMP/bga-ci-venv/bin/python" -m py_compile plugins/business-growth-advisor/server/deploy_preflight.py
+      - name: Record validation summary
+        if: always()
+        shell: bash
+        run: |
+          echo "VPS runner validation only. No privileged deploy or production activation." >> "$GITHUB_STEP_SUMMARY"
+          echo "Git revision: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
