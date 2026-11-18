@@ -70,15 +70,12 @@ def health():
 def create(record: dict[str, Any], principal=Depends(identity)):
     workspace, actor = principal
     check_record(record)
-    if record.get("version", 1) != 1:
-        raise HTTPException(422, "New record version must be 1")
-    record["version"] = 1
     with db() as cur:
         cur.execute("INSERT INTO client_records(workspace_id,client_id,record_version,payload) VALUES (%s,%s,1,%s::jsonb) ON CONFLICT DO NOTHING RETURNING record_version", (workspace, record["client_id"], json.dumps(record,allow_nan=False)))
         if cur.fetchone() is None:
             raise HTTPException(409, "Client already exists")
         cur.execute("INSERT INTO client_audit(workspace_id,client_id,actor_id,operation,new_version) VALUES (%s,%s,%s,'create',1)", (workspace,record["client_id"],actor))
-    return {"client_id":record["client_id"],"version":1}
+    return {"client_id":record["client_id"],"record_version":1}
 
 @app.get("/v1/clients/{client_id}")
 def get(client_id: str, principal=Depends(identity)):
@@ -99,8 +96,6 @@ def update(client_id: str, record: dict[str, Any], if_match: str | None = Header
         if expected < 1: raise ValueError()
     except ValueError:
         raise HTTPException(428,"If-Match must be the observed integer record version")
-    if record.get("version") != expected:
-        raise HTTPException(422,"Payload version must equal If-Match")
     with db() as cur:
         cur.execute("SELECT record_version,payload FROM client_records WHERE workspace_id=%s AND client_id=%s FOR UPDATE",(workspace,client_id))
         row=cur.fetchone()
@@ -110,12 +105,11 @@ def update(client_id: str, record: dict[str, Any], if_match: str | None = Header
         # Do not allow deletion or rewriting of append-only decision history.
         old_decisions=prior.get("decisions",[])
         new_decisions=record.get("decisions",[])
-        if new_decisions[:len(old_decisions)] != old_decisions:
+        if not isinstance(old_decisions, list) or not isinstance(new_decisions, list) or new_decisions[:len(old_decisions)] != old_decisions:
             raise HTTPException(422,"Decision history cannot be rewritten")
-        record["version"]=old+1
         cur.execute("UPDATE client_records SET payload=%s::jsonb,record_version=%s,updated_at=now() WHERE workspace_id=%s AND client_id=%s",(json.dumps(record,allow_nan=False),old+1,workspace,client_id))
         cur.execute("INSERT INTO client_audit(workspace_id,client_id,actor_id,operation,old_version,new_version) VALUES (%s,%s,%s,'update',%s,%s)",(workspace,client_id,actor,old,old+1))
-    return {"client_id":client_id,"version":old+1}
+    return {"client_id":client_id,"record_version":old+1}
 
 @app.get("/v1/clients/{client_id}/history")
 def history(client_id: str, principal=Depends(identity)):
