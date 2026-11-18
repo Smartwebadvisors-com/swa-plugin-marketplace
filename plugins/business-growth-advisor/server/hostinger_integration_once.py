@@ -4,6 +4,7 @@ Never run from GitHub Actions. No API startup, network listener, or schema chang
 Uses existing bga_service identity and protected local DATABASE_URL.
 """
 import json
+import re
 import os
 import stat
 import subprocess
@@ -35,10 +36,27 @@ def main():
     env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "DATABASE_URL": dsn,
            "PYTHONDONTWRITEBYTECODE": "1"}
     command = ["runuser", "-u", "bga_service", "--", str(PYTHON), str(TEST)]
+    diagnostic = "execution_failure"
     try:
         result = subprocess.run(command, cwd=WORKDIR, env=env, capture_output=True,
                                 text=True, timeout=90, check=False)
         success = result.returncode == 0 and "PASS: transaction rolled back" in result.stdout
+        if not success:
+            match = re.search(r"FAIL: integration check \(([A-Za-z_][A-Za-z_0-9]*)\)", result.stderr)
+            error = match.group(1) if match else ""
+            diagnostic = {
+                "OperationalError": "database_connection",
+                "InvalidPassword": "database_authentication",
+                "InsufficientPrivilege": "database_permissions",
+                "UndefinedTable": "database_tables_missing",
+                "AssertionError": "test_assertion",
+                "ValidationError": "record_validation",
+                "HTTPException": "application_http_exception",
+                "KeyError": "application_data_shape",
+                "TypeError": "application_type_error",
+                "ImportError": "python_dependency",
+                "ModuleNotFoundError": "python_dependency",
+            }.get(error, "other_test_failure")
     except (OSError, subprocess.TimeoutExpired):
         success = False
     REPORT.parent.mkdir(parents=True, exist_ok=True)
@@ -47,6 +65,7 @@ def main():
     payload = {"check": "hostinger PostgreSQL synthetic integration",
                "status": "PASS" if success else "FAIL",
                "data": "synthetic transaction rolled back; no client payload retained" if success else "review locally",
+               "diagnostic_category": "none" if success else diagnostic,
                "production_activated": False,
                "not_verified": ["live Auth0-issued user token", "HTTPS", "restore", "off-host backups"]}
     import tempfile
