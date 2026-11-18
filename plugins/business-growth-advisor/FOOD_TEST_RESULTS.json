@@ -1,0 +1,338 @@
+{
+  "version": "0.6.0",
+  "scope": "food-industry expansion; service work retained",
+  "data_status": "all examples/tests hypothetical; no real client data",
+  "automated_regression": {
+    "tests_run": 79,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "status": "passed",
+    "basis": "Executed python unittest discover after correcting test fixture context override"
+  },
+  "examples": {
+    "recipe_sell_through": {
+      "input": {
+        "model": "recipe_sell_through",
+        "client_id": "hypothetical-food",
+        "currency": "USD",
+        "period": "test-period",
+        "ingredients": [
+          {
+            "name": "ingredient",
+            "purchase_quantity": 10,
+            "purchase_cost": 40,
+            "purchase_unit": "kg",
+            "recipe_quantity": 5,
+            "recipe_unit": "kg",
+            "usable_yield_fraction": 0.8
+          }
+        ],
+        "produced_portions": 20,
+        "sell_through_fraction": 0.75,
+        "batch_labor_cost": 20,
+        "other_batch_cost": 5,
+        "packaging_per_produced_unit": 0.5,
+        "realized_price": 8,
+        "revenue_fee_rate": 0.03,
+        "per_sold_unit_cost": 0.2,
+        "target_contribution_margin": 0.3
+      },
+      "actual_output": {
+        "model": "recipe_sell_through",
+        "context": {
+          "client_id": "hypothetical-food",
+          "currency": "USD",
+          "period": "test-period",
+          "evidence_status": "scenario"
+        },
+        "results": {
+          "ingredients": [
+            {
+              "name": "ingredient",
+              "unit": "kg",
+              "usable_unit_cost": "5",
+              "recipe_cost": "25"
+            }
+          ],
+          "batch_ingredient_cost": "25",
+          "total_batch_production_cost": "60.0",
+          "produced_portions": "20",
+          "expected_sold_portions": "15.00",
+          "unsold_portions": "5.00",
+          "production_cost_per_produced_portion": "3.0",
+          "batch_cost_recovery_per_sold_portion": "4",
+          "expected_revenue": "120.00",
+          "expected_batch_contribution": "53.4000",
+          "expected_contribution_margin": "0.445",
+          "target_recovery_price_rounded_up": "6.27",
+          "limitation": "Full produced-batch costs charged against expected sold portions; excludes unlisted costs/shared overhead. Physical yields, demand, safe process and shelf life are not verified."
+        }
+      },
+      "status": "executed hypothetical calculator example"
+    },
+    "menu_mix": {
+      "input": {
+        "model": "menu_mix",
+        "client_id": "hypothetical-food",
+        "currency": "USD",
+        "period": "test-period",
+        "period_fixed_costs": 100,
+        "items": [
+          {
+            "name": "A",
+            "realized_price": 10,
+            "sold_units": 20,
+            "variable_cost_per_unit": 4,
+            "revenue_fee_rate": 0,
+            "constraint_minutes_per_unit": 2
+          },
+          {
+            "name": "B",
+            "realized_price": 5,
+            "sold_units": 10,
+            "variable_cost_per_unit": 2,
+            "revenue_fee_rate": 0,
+            "constraint_minutes_per_unit": 1
+          }
+        ]
+      },
+      "actual_output": {
+        "model": "menu_mix",
+        "context": {
+          "client_id": "hypothetical-food",
+          "currency": "USD",
+          "period": "test-period",
+          "evidence_status": "scenario"
+        },
+        "results": {
+          "items": [
+            {
+              "name": "A",
+              "sold_units": "20",
+              "net_sales": "200",
+              "unit_contribution": "6",
+              "total_contribution": "120",
+              "contribution_per_named_constraint_minute": "3",
+              "unit_popularity_share": "0.6666666666666666666666666667"
+            },
+            {
+              "name": "B",
+              "sold_units": "10",
+              "net_sales": "50",
+              "unit_contribution": "3",
+              "total_contribution": "30",
+              "contribution_per_named_constraint_minute": "3",
+              "unit_popularity_share": "0.3333333333333333333333333333"
+            }
+          ],
+          "total_sold_units": "30",
+          "total_net_sales": "250",
+          "total_contribution": "150",
+          "period_operating_result": "50",
+          "contribution_margin": "0.6",
+          "limitation": "Actual/scenario mix as supplied; no basket effects, demand or bottleneck causation inferred. Define variable costs and a real named resource; overhead counted once."
+        }
+      },
+      "status": "executed hypothetical calculator example"
+    },
+    "event_profitability": {
+      "input": {
+        "model": "event_profitability",
+        "client_id": "hypothetical-food",
+        "currency": "USD",
+        "period": "test-period",
+        "orders_or_guests": 100,
+        "realized_price_per_unit": 40,
+        "variable_cost_per_unit": 15,
+        "revenue_fee_rate": 0,
+        "event_direct_costs": {
+          "labor": 700,
+          "rental_travel_other": 500
+        },
+        "allocated_overhead": 200,
+        "total_event_labor_hours": 20
+      },
+      "actual_output": {
+        "model": "event_profitability",
+        "context": {
+          "client_id": "hypothetical-food",
+          "currency": "USD",
+          "period": "test-period",
+          "evidence_status": "scenario"
+        },
+        "results": {
+          "revenue": "4000",
+          "unit_contribution_before_event_costs": "25",
+          "event_direct_costs": {
+            "labor": "700",
+            "rental_travel_other": "500"
+          },
+          "event_contribution_before_shared_overhead": "1300",
+          "allocated_operating_result": "1100",
+          "event_contribution_per_total_labor_hour": "65",
+          "theoretical_orders_to_cover_event_direct_costs": "48",
+          "whole_orders_to_cover_event_direct_costs": 48,
+          "limitation": "Fee rate applies to supplied net sales; include all actual prep/service/travel/cleanup costs once. Event break-even excludes shared overhead; demand, steps in capacity and cash timing remain separate."
+        }
+      },
+      "status": "executed hypothetical calculator example"
+    },
+    "production_yield": {
+      "input": {
+        "model": "production_yield",
+        "client_id": "hypothetical-food",
+        "currency": "USD",
+        "period": "test-period",
+        "quantity_unit": "lb",
+        "input_quantity": 100,
+        "saleable_output_quantity": 85,
+        "package_quantity": 1,
+        "raw_material_cost": 500,
+        "processing_cost": 85,
+        "packaging_cost_per_package": 1,
+        "other_cost_per_package": 0
+      },
+      "actual_output": {
+        "model": "production_yield",
+        "context": {
+          "client_id": "hypothetical-food",
+          "currency": "USD",
+          "period": "test-period",
+          "evidence_status": "scenario"
+        },
+        "results": {
+          "quantity_unit": "lb",
+          "saleable_yield_ratio": "0.85",
+          "output_exceeds_input": false,
+          "theoretical_package_count": "85",
+          "whole_package_count": 85,
+          "remaining_output_quantity": "0",
+          "cost_per_output_quantity_unit": "6.882352941176470588235294118",
+          "production_cost_per_theoretical_package": "7.882352941176470588235294118",
+          "full_batch_recovery_cost_per_whole_package": "7.882352941176470588235294118",
+          "limitation": "Same quantity unit throughout; fraction/whole package costs use different recovery assumptions. Remaining output is not automatically waste. Output/input may exceed one for hydration; validate process data. No shelf-life/safety inference."
+        }
+      },
+      "status": "executed hypothetical calculator example"
+    },
+    "channel_margin": {
+      "input": {
+        "model": "channel_margin",
+        "client_id": "hypothetical-food",
+        "currency": "USD",
+        "period": "test-period",
+        "period_fixed_costs": 100,
+        "channels": [
+          {
+            "name": "wholesale",
+            "producer_realized_price": 10,
+            "production_cost_per_unit": 6,
+            "channel_cost_per_unit": 1,
+            "revenue_fee_rate": 0,
+            "sold_units": 100
+          },
+          {
+            "name": "direct",
+            "producer_realized_price": 15,
+            "production_cost_per_unit": 6,
+            "channel_cost_per_unit": 2,
+            "revenue_fee_rate": 0.1,
+            "sold_units": 20
+          }
+        ]
+      },
+      "actual_output": {
+        "model": "channel_margin",
+        "context": {
+          "client_id": "hypothetical-food",
+          "currency": "USD",
+          "period": "test-period",
+          "evidence_status": "scenario"
+        },
+        "results": {
+          "channels": [
+            {
+              "name": "wholesale",
+              "sold_units": "100",
+              "producer_revenue": "1000",
+              "contribution_per_unit": "3",
+              "total_contribution": "300",
+              "contribution_margin": "0.3"
+            },
+            {
+              "name": "direct",
+              "sold_units": "20",
+              "producer_revenue": "300",
+              "contribution_per_unit": "5.5",
+              "total_contribution": "110.0",
+              "contribution_margin": "0.3666666666666666666666666667"
+            }
+          ],
+          "total_producer_revenue": "1300",
+          "total_contribution": "410.0",
+          "period_operating_result": "310.0",
+          "weighted_contribution_margin": "0.3153846153846153846153846154",
+          "limitation": "Producer receipts/earned net prices, not downstream shelf prices. Match per-meal/order/route/bag allocations and actual fee bases; periods, demand, returns and cash timing need validation."
+        }
+      },
+      "status": "executed hypothetical calculator example"
+    },
+    "inventory_variance": {
+      "input": {
+        "model": "inventory_variance",
+        "client_id": "hypothetical-food",
+        "currency": "USD",
+        "period": "test-period",
+        "beginning_inventory_at_cost": 1000,
+        "net_purchases_at_cost": 2000,
+        "transfers_in_at_cost": 0,
+        "transfers_out_at_cost": 0,
+        "ending_inventory_at_cost": 800,
+        "theoretical_recipe_usage_cost": 1800,
+        "logged_waste_cost_included_in_usage": 200
+      },
+      "actual_output": {
+        "model": "inventory_variance",
+        "context": {
+          "client_id": "hypothetical-food",
+          "currency": "USD",
+          "period": "test-period",
+          "evidence_status": "scenario"
+        },
+        "results": {
+          "actual_inventory_usage_cost": "2200",
+          "theoretical_recipe_usage_cost": "1800",
+          "total_usage_variance": "400",
+          "known_logged_waste_already_in_usage": "200",
+          "residual_variance_after_logged_waste": "200",
+          "negative_usage_requires_review": false,
+          "limitation": "Same period, valuation and recipe basis; usage already includes waste. Variance does not prove theft or waste causation; check counts, purchase returns, transfers, price/mix/recipe changes and adjustments."
+        }
+      },
+      "status": "executed hypothetical calculator example"
+    }
+  },
+  "conversational_coverage": {
+    "scenarios.json": {
+      "cases": 30,
+      "expected_runs": 90,
+      "reviewed_runs": 0,
+      "status": "pending actual selected-plugin conversations"
+    },
+    "service-scenarios.json": {
+      "cases": 20,
+      "expected_runs": 60,
+      "reviewed_runs": 0,
+      "status": "pending actual selected-plugin conversations"
+    },
+    "food-scenarios.json": {
+      "cases": 21,
+      "expected_runs": 63,
+      "reviewed_runs": 0,
+      "status": "pending actual selected-plugin conversations"
+    }
+  },
+  "real_client_outcomes": "not evaluated"
+}
+

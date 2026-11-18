@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Business Growth Advisor client record v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "client_id",
+    "profile"
+  ],
+  "properties": {
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "diagnosis": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "calculations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "market_research": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "report_sections": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "business_name"
+      ],
+      "properties": {
+        "business_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "owner",
+            "consultant"
+          ]
+        }
+      }
+    },
+    "intake": {
+      "type": "object"
+    },
+    "meeting": {
+      "type": "object"
+    },
+    "plan": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "next_review": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}
