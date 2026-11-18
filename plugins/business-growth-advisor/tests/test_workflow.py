@@ -132,6 +132,41 @@ class SharedRecordTests(unittest.TestCase):
                 self.assertEqual(resumed[key], value[key])
             self.assertEqual(saved['version'], 1)
 
+    def test_two_clients_remain_isolated_across_save_resume_and_update(self):
+        with tempfile.TemporaryDirectory() as root:
+            first = record()
+            second = copy.deepcopy(first)
+            second['client_id'] = 'synthetic-second-client'
+            second['profile']['business_name'] = 'Second Synthetic Client'
+            second['metrics'][0]['actual'] = 3
+            saved_first = execute({'operation': 'save', 'root': root, 'record': first, 'create': True})['record']
+            saved_second = execute({'operation': 'save', 'root': root, 'record': second, 'create': True})['record']
+            self.assertEqual(saved_first['version'], 1)
+            self.assertEqual(saved_second['version'], 1)
+            with self.assertRaises(ValueError):
+                execute({'operation': 'resume', 'root': root, 'client_id': '../synthetic-workflow'})
+            with self.assertRaises(ValueError):
+                store.read(root, 'synthetic-workflow-other')
+            with self.assertRaises(ValueError):
+                store.write(root, 'synthetic-workflow', {'profile': {'business_name': 'Wrong'}},
+                            expected_version=2)
+            updated = execute({'operation': 'save', 'root': root, 'record': saved_first,
+                               'expected_version': 1, 'decision': {'decision': 'Test first client only',
+                               'reason': 'Isolation regression'}})['record']
+            self.assertEqual(updated['version'], 2)
+            reopened_second = execute({'operation': 'resume', 'root': root,
+                                      'client_id': 'synthetic-second-client'})['record']
+            self.assertEqual(reopened_second['version'], 1)
+            self.assertEqual(reopened_second['client_id'], 'synthetic-second-client')
+            self.assertEqual(reopened_second['profile']['business_name'], 'Second Synthetic Client')
+            self.assertEqual(reopened_second['metrics'][0]['actual'], 3)
+            self.assertEqual(reopened_second['decisions'], [])
+            reopened_first = execute({'operation': 'resume', 'root': root,
+                                     'client_id': 'synthetic-workflow'})['record']
+            self.assertEqual(reopened_first['version'], 2)
+            self.assertEqual(len(reopened_first['decisions']), 1)
+            self.assertEqual(reopened_first['profile']['business_name'], 'Synthetic Workflow Only')
+
     def test_cannot_recreate_history_as_new_record(self):
         value = record();value['version'] = 7;value['decisions'] = [{'decision': 'Keep', 'reason': 'Known'}]
         with tempfile.TemporaryDirectory() as root, self.assertRaises(ValueError):
