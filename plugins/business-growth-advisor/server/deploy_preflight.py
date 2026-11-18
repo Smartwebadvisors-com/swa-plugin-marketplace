@@ -97,12 +97,34 @@ def main():
             record("temporary backup verification", False, "requires root to run as postgres")
         else:
             import tempfile
+            # postgres must be able to traverse the temporary directory.
+            # tempfile.TemporaryDirectory defaults to 0700 root-owned and
+            # causes pg_dump -f to fail before it can write the archive.
             with tempfile.TemporaryDirectory(prefix="bga-backup-check-") as directory:
+                os.chmod(directory, 0o700)
                 target = str(Path(directory) / "bga_clients.dump")
-                dump = command(["runuser", "-u", "postgres", "--", "pg_dump", "-Fc", "-f", target, "bga_clients"], timeout=120)
+                # Write the archive via pg_dump stdout to a root-owned file.
+                # This avoids granting postgres access to a root-private dir.
+                with open(target, "wb") as output:
+                    dump = subprocess.run(
+                        ["runuser", "-u", "postgres", "--", "pg_dump", "-Fc", "bga_clients"],
+                        stdout=output, stderr=subprocess.PIPE, timeout=120
+                    )
                 inspect = command(["pg_restore", "-l", target], timeout=30) if dump.returncode == 0 else None
-                backup_ok = dump.returncode == 0 and inspect.returncode == 0 and "client_records" in inspect.stdout and "client_audit" in inspect.stdout
-                record("temporary backup verification", backup_ok, "archive inspected and deleted; NOT a restore or off-host backup" if backup_ok else "failed; inspect pg_dump permissions")
+                backup_ok = (
+                    dump.returncode == 0 and inspect is not None
+                    and inspect.returncode == 0
+                    and "client_records" in inspect.stdout
+                    and "client_audit" in inspect.stdout
+                )
+                record(
+                    "temporary backup verification",
+                    backup_ok,
+                    "archive inspected and deleted; NOT a restore or off-host backup"
+                    if backup_ok else
+                    ("pg_dump failed: " + dump.stderr.decode(errors="replace")[:250]
+                     if dump.returncode != 0 else "pg_restore archive inspection failed")
+                )
     else:
         record("temporary backup verification", True, "not requested; use --backup-check")
 
