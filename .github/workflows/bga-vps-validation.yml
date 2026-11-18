@@ -112,6 +112,33 @@ jobs:
                   except (OSError, ValueError, KeyError, TypeError):
                       out.write("- Report invalid or unreadable; administrator review required.\n")
           PY
+      - name: Read sanitized live PostgreSQL integration result
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import os
+          path = Path("/var/lib/bga-preflight/hostinger-integration.json")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write("### Hostinger PostgreSQL integration (read-only)\n")
+              try:
+                  if not path.is_file() or path.stat().st_size > 4096:
+                      raise ValueError("missing or oversized report")
+                  result = json.loads(path.read_text())
+                  if result.get("check") != "hostinger PostgreSQL synthetic integration":
+                      raise ValueError("unexpected report type")
+                  if result.get("status") not in ("PASS", "FAIL"):
+                      raise ValueError("unexpected status")
+                  if result.get("production_activated") is not False:
+                      raise ValueError("unexpected activation flag")
+                  out.write("- Synthetic integration: " + result["status"] + "\n")
+                  out.write("- Production API activation: NO (per report)\n")
+                  out.write("- This is a previously generated report, not a fresh test or production authorization.\n")
+              except (OSError, ValueError, TypeError, json.JSONDecodeError):
+                  out.write("- Integration report unavailable or invalid; administrator review required.\n")
+          PY
       - name: Record validation summary
         if: always()
         shell: bash
