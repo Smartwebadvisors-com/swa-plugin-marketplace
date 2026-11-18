@@ -5,6 +5,10 @@ SOURCE=/opt/bga/repository/plugins/business-growth-advisor/server/privileged_aud
 TARGET=/usr/local/libexec/bga-preflight/audit.py
 if [[ $(id -u) != 0 ]]; then echo "Run as root"; exit 1; fi
 if [[ ! -f "$SOURCE" ]]; then echo "Missing helper source; update BGA repository first"; exit 1; fi
+# Pin reviewed source content: refuse changed GitHub or local copies.
+EXPECTED_BLOB=1bf3807b3de046a9fc0e5aea5b5242325047775d
+ACTUAL_BLOB=$(git hash-object "$SOURCE")
+if [[ "$ACTUAL_BLOB" != "$EXPECTED_BLOB" ]]; then echo "Audit source differs from reviewed version. Refusing installation."; exit 1; fi
 if [[ ! -f /etc/bga/bga.env ]]; then echo "Missing BGA configuration"; exit 1; fi
 if ! id bga_runner >/dev/null 2>&1; then echo "Missing restricted runner"; exit 1; fi
 if ! id bga_service >/dev/null 2>&1; then echo "Missing BGA service account"; exit 1; fi
@@ -15,7 +19,9 @@ if [[ -e "$TARGET" ]]; then echo "Existing installed audit found. Refusing overw
 # A root operator must review the pinned helper source before invoking this installer.
 install -d -o root -g root -m 0755 /usr/local/libexec/bga-preflight
 install -o root -g root -m 0644 "$SOURCE" "$TARGET"
+if [[ $(git hash-object "$TARGET") != "$EXPECTED_BLOB" ]]; then echo "Installed copy failed integrity check"; exit 1; fi
 python3 -m py_compile "$TARGET"
+if [[ -e /var/lib/bga-preflight && ( ! -d /var/lib/bga-preflight || -L /var/lib/bga-preflight ) ]]; then echo "Unsafe status directory"; exit 1; fi
 install -d -o root -g root -m 0755 /var/lib/bga-preflight
 cat > /etc/systemd/system/bga-preflight.service <<'EOF'
 [Unit]
