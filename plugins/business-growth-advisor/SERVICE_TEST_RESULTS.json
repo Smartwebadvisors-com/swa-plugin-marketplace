@@ -1,0 +1,349 @@
+{
+  "version": "0.5.0",
+  "scope": "service consulting",
+  "data_status": "hypothetical test fixtures only; no real client data",
+  "automated_regression": {
+    "tests_run": 59,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "status": "passed"
+  },
+  "executed_model_examples": {
+    "trade_quote": {
+      "input": {
+        "model": "service_quote",
+        "client_id": "hypothetical-test",
+        "currency": "USD",
+        "period": "one job",
+        "labor": [
+          {
+            "role": "technician",
+            "people": 2,
+            "hours_per_person": 4,
+            "hourly_cost": 30,
+            "hourly_cost_basis": "base_wage",
+            "burden_rate": 0.25
+          }
+        ],
+        "materials": 200,
+        "subcontractors": 0,
+        "equipment": 0,
+        "permits_disposal": 0,
+        "other_variable": 0,
+        "explicit_contingency": 0,
+        "allocated_overhead": 100,
+        "revenue_fee_rate": 0.03,
+        "target_margin": 0.3,
+        "margin_basis": "allocated_operating",
+        "realized_price": 900
+      },
+      "actual_output": {
+        "model": "service_quote",
+        "context": {
+          "client_id": "hypothetical-test",
+          "currency": "USD",
+          "period": "one job",
+          "evidence_status": "scenario"
+        },
+        "results": {
+          "labor": [
+            {
+              "role": "technician",
+              "labor_hours": "8",
+              "economic_labor_cost": "300.00"
+            }
+          ],
+          "total_labor_hours": "8",
+          "other_direct_costs": {
+            "materials": "200",
+            "subcontractors": "0",
+            "equipment": "0",
+            "permits_disposal": "0",
+            "other_variable": "0",
+            "explicit_contingency": "0"
+          },
+          "direct_economic_cost": "500.00",
+          "allocated_overhead": "100",
+          "margin_basis": "allocated_operating",
+          "minimum_price_rounded_up": "895.53",
+          "contribution_at_minimum_price": "368.6641",
+          "contribution_margin_at_minimum_price": "0.4116714124596607595502104899",
+          "allocated_operating_result_at_minimum_price": "268.6641",
+          "allocated_operating_margin_at_minimum_price": "0.3000056949515929114602525879",
+          "limitation": "Economic planning price, not customer willingness to pay or a legal quote. Hours are per person; all preparation/travel/setup/rework assumptions and owner compensation must be classified once.",
+          "at_supplied_price": {
+            "realized_price": "900",
+            "contribution": "373.00",
+            "allocated_operating_result": "273.00",
+            "contribution_margin": "0.4144444444444444444444444444",
+            "allocated_operating_margin": "0.3033333333333333333333333333"
+          }
+        }
+      },
+      "status": "executed hypothetical calculator example, not client advice"
+    },
+    "trade_variance": {
+      "input": {
+        "model": "job_variance",
+        "client_id": "hypothetical-test",
+        "currency": "USD",
+        "period": "one job",
+        "planned": {
+          "revenue": 20000,
+          "direct_costs": {
+            "labor": 6000,
+            "materials": 8000,
+            "other": 1000
+          },
+          "allocated_overhead": 1000,
+          "labor_hours": 160
+        },
+        "actual": {
+          "revenue": 20000,
+          "direct_costs": {
+            "labor": 7500,
+            "materials": 8500,
+            "other": 1000
+          },
+          "allocated_overhead": 1000,
+          "labor_hours": 200
+        }
+      },
+      "actual_output": {
+        "model": "job_variance",
+        "context": {
+          "client_id": "hypothetical-test",
+          "currency": "USD",
+          "period": "one job",
+          "evidence_status": "scenario"
+        },
+        "results": {
+          "planned": {
+            "revenue": "20000",
+            "direct_costs": {
+              "labor": "6000",
+              "materials": "8000",
+              "other": "1000"
+            },
+            "total_direct_cost": "15000",
+            "allocated_overhead": "1000",
+            "labor_hours": "160",
+            "contribution": "5000",
+            "allocated_operating_result": "4000",
+            "contribution_margin": "0.25",
+            "allocated_operating_margin": "0.2",
+            "realized_revenue_per_labor_hour": "125"
+          },
+          "actual": {
+            "revenue": "20000",
+            "direct_costs": {
+              "labor": "7500",
+              "materials": "8500",
+              "other": "1000"
+            },
+            "total_direct_cost": "17000",
+            "allocated_overhead": "1000",
+            "labor_hours": "200",
+            "contribution": "3000",
+            "allocated_operating_result": "2000",
+            "contribution_margin": "0.15",
+            "allocated_operating_margin": "0.1",
+            "realized_revenue_per_labor_hour": "100"
+          },
+          "direct_cost_variance_by_category": {
+            "labor": "1500",
+            "materials": "500",
+            "other": "0"
+          },
+          "labor_hours_variance": "40",
+          "revenue_change": "0",
+          "direct_cost_change": "2000",
+          "overhead_change": "0",
+          "operating_result_change": "-2000",
+          "result_bridge": "-2000",
+          "limitation": "Positive cost/hour variances mean actual exceeds estimate, not proof of a cause. Callback/change costs must not also be counted in another category; collections remain separate."
+        }
+      },
+      "status": "executed hypothetical calculator example, not client advice"
+    },
+    "professional_project_quote": {
+      "input": {
+        "model": "service_quote",
+        "client_id": "hypothetical-test",
+        "currency": "USD",
+        "period": "one job",
+        "labor": [
+          {
+            "role": "consultant prep/delivery/followup",
+            "people": 1,
+            "hours_per_person": 50,
+            "hourly_cost": 50,
+            "hourly_cost_basis": "fully_loaded"
+          }
+        ],
+        "materials": 0,
+        "subcontractors": 0,
+        "equipment": 0,
+        "permits_disposal": 0,
+        "other_variable": 0,
+        "explicit_contingency": 0,
+        "allocated_overhead": 500,
+        "revenue_fee_rate": 0,
+        "target_margin": 0.2,
+        "margin_basis": "allocated_operating",
+        "realized_price": 2500
+      },
+      "actual_output": {
+        "model": "service_quote",
+        "context": {
+          "client_id": "hypothetical-test",
+          "currency": "USD",
+          "period": "one job",
+          "evidence_status": "scenario"
+        },
+        "results": {
+          "labor": [
+            {
+              "role": "consultant prep/delivery/followup",
+              "labor_hours": "50",
+              "economic_labor_cost": "2500"
+            }
+          ],
+          "total_labor_hours": "50",
+          "other_direct_costs": {
+            "materials": "0",
+            "subcontractors": "0",
+            "equipment": "0",
+            "permits_disposal": "0",
+            "other_variable": "0",
+            "explicit_contingency": "0"
+          },
+          "direct_economic_cost": "2500",
+          "allocated_overhead": "500",
+          "margin_basis": "allocated_operating",
+          "minimum_price_rounded_up": "3750.00",
+          "contribution_at_minimum_price": "1250.00",
+          "contribution_margin_at_minimum_price": "0.3333333333333333333333333333",
+          "allocated_operating_result_at_minimum_price": "750.00",
+          "allocated_operating_margin_at_minimum_price": "0.2",
+          "limitation": "Economic planning price, not customer willingness to pay or a legal quote. Hours are per person; all preparation/travel/setup/rework assumptions and owner compensation must be classified once.",
+          "at_supplied_price": {
+            "realized_price": "2500",
+            "contribution": "0",
+            "allocated_operating_result": "-500",
+            "contribution_margin": "0",
+            "allocated_operating_margin": "-0.2"
+          }
+        }
+      },
+      "status": "executed hypothetical calculator example, not client advice"
+    },
+    "retainer_expected_stress": {
+      "input": {
+        "model": "retainer_capacity",
+        "client_id": "hypothetical-test",
+        "currency": "USD",
+        "period": "monthly",
+        "monthly_fee": 3000,
+        "fully_loaded_hourly_cost": 50,
+        "other_direct_cost_per_account": 200,
+        "allocated_overhead_per_account": 300,
+        "revenue_fee_rate": 0.03,
+        "target_allocated_operating_margin": 0.2,
+        "proposed_accounts": 3,
+        "available_capacity_hours": 160,
+        "existing_committed_hours": 40,
+        "scenarios": [
+          {
+            "name": "Expected",
+            "delivery_hours": 25,
+            "account_hours": 5,
+            "support_hours": 0,
+            "carryover_hours": 0
+          },
+          {
+            "name": "Stress",
+            "delivery_hours": 35,
+            "account_hours": 5,
+            "support_hours": 0,
+            "carryover_hours": 0
+          }
+        ]
+      },
+      "actual_output": {
+        "model": "retainer_capacity",
+        "context": {
+          "client_id": "hypothetical-test",
+          "currency": "USD",
+          "period": "monthly",
+          "evidence_status": "scenario"
+        },
+        "results": {
+          "scenarios": [
+            {
+              "name": "Expected",
+              "hours_by_activity": {
+                "delivery_hours": "25",
+                "account_hours": "5",
+                "support_hours": "0",
+                "carryover_hours": "0"
+              },
+              "total_account_hours": "30",
+              "direct_cost_per_account": "1700",
+              "contribution_per_account": "1210.00",
+              "allocated_operating_result_per_account": "910.00",
+              "allocated_operating_margin": "0.3033333333333333333333333333",
+              "realized_fee_per_account_hour": "100",
+              "minimum_economic_fee_for_target_rounded_up": "2597.41",
+              "proposed_portfolio_hours": "90",
+              "total_committed_and_proposed_hours": "130",
+              "capacity_exceeded": false,
+              "portfolio_allocated_result_for_proposed_accounts": "2730.00"
+            },
+            {
+              "name": "Stress",
+              "hours_by_activity": {
+                "delivery_hours": "35",
+                "account_hours": "5",
+                "support_hours": "0",
+                "carryover_hours": "0"
+              },
+              "total_account_hours": "40",
+              "direct_cost_per_account": "2200",
+              "contribution_per_account": "710.00",
+              "allocated_operating_result_per_account": "410.00",
+              "allocated_operating_margin": "0.1366666666666666666666666667",
+              "realized_fee_per_account_hour": "75",
+              "minimum_economic_fee_for_target_rounded_up": "3246.76",
+              "proposed_portfolio_hours": "120",
+              "total_committed_and_proposed_hours": "160",
+              "capacity_exceeded": false,
+              "portfolio_allocated_result_for_proposed_accounts": "1230.00"
+            }
+          ],
+          "remaining_capacity_before_proposal": "120",
+          "limitation": "Monthly same-role/blended-cost scenario only. Review roles separately when capacity is not interchangeable; workload, rollover, renewal value, cash and demand are assumptions unless evidenced."
+        }
+      },
+      "status": "executed hypothetical calculator example, not client advice"
+    }
+  },
+  "conversational_coverage": {
+    "scenarios.json": {
+      "cases": 30,
+      "intended_runs": 90,
+      "reviewed_runs": 0,
+      "status": "pending actual selected-plugin responses"
+    },
+    "service-scenarios.json": {
+      "cases": 20,
+      "intended_runs": 60,
+      "reviewed_runs": 0,
+      "status": "pending actual selected-plugin responses"
+    }
+  },
+  "real_client_pilots": "not performed; requires authorized client work and real outcome evidence"
+}
+
+

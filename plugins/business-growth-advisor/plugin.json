@@ -1,0 +1,51 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "larry@smartwebadvisors.com",
+    "name": "Larry Christman"
+  },
+  "description": "Consulting workflows for small-business diagnosis, pricing, local market research, and practical growth plans.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Business & Operations",
+        "defaultPrompt": [
+          "Assess my business and identify the three problems most worth fixing.",
+          "Review my pricing, costs, and profit margins and model better options.",
+          "Research my local market and build a practical 90-day growth plan."
+        ],
+        "developerName": "Larry Christman",
+        "displayName": "Business Growth Advisor",
+        "longDescription": "Diagnose business problems, analyze unit economics and pricing, research local demand and competitors with available research tools, and build measurable 90-day growth plans. Tailored to restaurants, food trucks, electrical and home service businesses, construction, roofing, software firms, marketing agencies, and consulting firms. Works with conversation context and user-provided records; does not include automatic CRM, accounting, or paid-data connections.",
+        "shortDescription": "Diagnose, price, and grow"
+      }
+    }
+  },
+  "keywords": [
+    "small business",
+    "consulting",
+    "pricing",
+    "local market",
+    "profitability",
+    "growth",
+    "business frameworks",
+    "lean",
+    "experiments",
+    "quality review",
+    "industry intake",
+    "cash flow",
+    "client records",
+    "financial modeling",
+    "service businesses",
+    "trades consulting",
+    "professional services",
+    "job costing",
+    "food industry",
+    "recipe costing",
+    "menu contribution",
+    "food production"
+  ],
+  "name": "business-growth-advisor",
+  "version": "0.7.0"
+}
