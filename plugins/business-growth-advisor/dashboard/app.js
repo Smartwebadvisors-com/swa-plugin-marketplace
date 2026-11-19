@@ -17,7 +17,7 @@ async function login(){
  const verifier=randomValue(),state=randomValue();
  sessionStorage.setItem("bga_pkce_verifier",verifier);sessionStorage.setItem("bga_oauth_state",state);
  const url=new URL("https://"+AUTH_DOMAIN+"/authorize");
- for(const [key,value] of Object.entries({response_type:"code",client_id:CLIENT_ID,redirect_uri:CALLBACK,scope:"openid profile email read:clients read:assessments read:reports",audience:AUDIENCE,code_challenge_method:"S256",code_challenge:await challenge(verifier),state}))url.searchParams.set(key,value);
+ for(const [key,value] of Object.entries({response_type:"code",client_id:CLIENT_ID,redirect_uri:CALLBACK,scope:"openid profile email read:clients write:clients",audience:AUDIENCE,code_challenge_method:"S256",code_challenge:await challenge(verifier),state}))url.searchParams.set(key,value);
  location.assign(url.toString());
 }
 async function callback(){
@@ -40,7 +40,7 @@ async function loadClients(){
  if(!response.ok)throw new Error("Client API unavailable ("+response.status+"). No records were changed.");
  const result=await response.json();if(!Array.isArray(result.items))throw new Error("Unexpected client response");
  const list=document.getElementById("clients");list.replaceChildren();document.getElementById("client-detail").replaceChildren();
- for(const item of result.items){const li=document.createElement("li");li.textContent=(item.business_name||item.client_id)+" — "+item.client_id;const button=document.createElement("button");button.type="button";button.textContent=(item.business_name||item.client_id)+" — "+item.client_id;button.addEventListener("click",()=>loadClient(item.client_id).catch(e=>show(e.message)));li.append(button);list.append(li);}
+ for(const item of result.items){const li=document.createElement("li");const button=document.createElement("button");button.type="button";button.textContent=(item.business_name||item.client_id)+" — "+item.client_id;button.addEventListener("click",()=>loadClient(item.client_id).catch(e=>show(e.message)));li.append(button);list.append(li);}
  show(result.items.length+" authorized client(s) loaded.");
 }
 async function loadClient(clientId){
@@ -56,9 +56,32 @@ async function loadClient(clientId){
  const pre=document.createElement("pre");pre.style.whiteSpace="pre-wrap";pre.style.overflowWrap="anywhere";pre.textContent=JSON.stringify(record,null,2);
  detail.append(heading,description,pre);show("Client record loaded. Read-only preview; no changes saved.");
 }
+async function createClient(event){
+ event.preventDefault();
+ const form=document.getElementById("intake-form"),submit=document.getElementById("intake-submit");
+ if(!accessToken||Date.now()>=tokenExpiry){accessToken=null;setAuthenticated(false);show("Your session expired. Sign in again.");return;}
+ const data=new FormData(form),id=String(data.get("client_id")||"").trim(),name=String(data.get("business_name")||"").trim();
+ if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)||id.length>64){show("Client ID must be lowercase letters, numbers, and single hyphens (max 64).");return;}
+ if(!name){show("Business name is required.");return;}
+ const intake={};
+ for(const field of ["industry","primary_challenge","inquiry_process","follow_up_process","capacity","profitability","goals"]){
+  const value=String(data.get(field)||"").trim();if(value)intake[field]=value;
+ }
+ const record={schema_version:2,client_id:id,profile:{business_name:name,mode:"consultant"},intake};
+ submit.disabled=true;
+ try{
+  const response=await fetch(API_BASE+"/v1/clients",{method:"POST",headers:{"Authorization":"Bearer "+accessToken,"Content-Type":"application/json"},body:JSON.stringify(record),cache:"no-store"});
+  if(response.status===409)throw new Error("That client ID already exists. No record was overwritten.");
+  if(response.status===401||response.status===403)throw new Error("Authorization denied. Sign in with write:clients permission.");
+  if(!response.ok)throw new Error("Client was not saved ("+response.status+").");
+  form.reset();await loadClients();show("New intake record saved. Assessment and priorities have not been generated.");
+ }catch(error){show(error.message);}
+ finally{submit.disabled=false;}
+}
 function logout(){accessToken=null;tokenExpiry=0;sessionStorage.removeItem("bga_pkce_verifier");sessionStorage.removeItem("bga_oauth_state");setAuthenticated(false);document.getElementById("clients").replaceChildren();document.getElementById("client-detail").replaceChildren();show("Signed out locally.");const url=new URL("https://"+AUTH_DOMAIN+"/v2/logout");url.searchParams.set("client_id",CLIENT_ID);url.searchParams.set("returnTo",location.origin);location.assign(url.toString());}
 document.getElementById("login-button").addEventListener("click",()=>login().catch(e=>show(e.message)));
 document.getElementById("logout-button").addEventListener("click",logout);
+document.getElementById("intake-form").addEventListener("submit",createClient);
 if(location.pathname==="/callback")callback().catch(e=>{history.replaceState({},"",location.origin+"/");show(e.message);});
 else if(new URLSearchParams(location.search).has("code")){history.replaceState({},"",location.origin+"/");show("Unexpected authentication response path.");}
 else show("Sign in to access your consulting workspace.");
