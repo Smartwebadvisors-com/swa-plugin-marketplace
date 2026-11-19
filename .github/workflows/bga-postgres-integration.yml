@@ -59,6 +59,17 @@ jobs:
       - name: Run real PostgreSQL integration and rollback check
         working-directory: plugins/business-growth-advisor/server
         run: python integration_postgres_rollback.py
+      - name: Verify synthetic PostgreSQL backup and restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          psql -v ON_ERROR_STOP=1 -c "INSERT INTO client_records (workspace_id,client_id,record_version,payload) VALUES ('synthetic-backup-workspace','synthetic-restore-check',1,'{\"schema_version\":2,\"client_id\":\"synthetic-restore-check\",\"profile\":{\"business_name\":\"Backup Test\"}}'::jsonb)"
+          pg_dump --format=custom --no-owner --no-acl --file=/tmp/bga-synthetic-backup.dump bga_clients
+          createdb bga_restore_verify
+          pg_restore --exit-on-error --no-owner --no-acl --dbname=bga_restore_verify /tmp/bga-synthetic-backup.dump
+          actual="$(psql -d bga_restore_verify -At -c "SELECT payload->'profile'->>'business_name' FROM client_records WHERE workspace_id='synthetic-backup-workspace' AND client_id='synthetic-restore-check' AND record_version=1")"
+          test "$actual" = "Backup Test"
+          echo "Synthetic backup restored and verified in an isolated database."
       - name: Summarize limitations
         if: always()
         run: |
@@ -67,5 +78,6 @@ jobs:
             echo '- Database: disposable PostgreSQL 16 GitHub-hosted service, NOT Hostinger'
             echo '- Data: synthetic only; integration transaction rolls back'
             echo '- Does not run BGA production API or use Auth0 secrets'
+            echo '- Synthetic pg_dump/pg_restore verifies a disposable database only, not a production recovery procedure'
             echo '- Still required: signed Auth0 token, Hostinger database test, real restore, off-host backups'
           } >> "$GITHUB_STEP_SUMMARY"
