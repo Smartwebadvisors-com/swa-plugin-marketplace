@@ -1,6 +1,10 @@
 name: BGA VPS staging validation (manual)
 
 on:
+  pull_request:
+    paths:
+      - 'plugins/business-growth-advisor/server/**'
+      - '.github/workflows/bga-vps-validation.yml'
   workflow_dispatch:
   push:
     branches:
