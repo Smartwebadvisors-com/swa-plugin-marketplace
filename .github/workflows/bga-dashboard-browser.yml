@@ -1,0 +1,30 @@
+name: BGA dashboard browser smoke tests
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'plugins/business-growth-advisor/dashboard/**'
+      - '.github/workflows/bga-dashboard-browser.yml'
+  push:
+    branches:
+      - feature/bga-persistent-storage-v1
+    paths:
+      - 'plugins/business-growth-advisor/dashboard/**'
+      - '.github/workflows/bga-dashboard-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test dependency
+        run: npm install --no-save --no-package-lock playwright@1.58.2
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run real Chromium browser smoke tests (mock API, no credentials)
+        run: node plugins/business-growth-advisor/dashboard/browser-smoke.cjs
