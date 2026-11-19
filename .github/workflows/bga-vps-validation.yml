@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - feature/bga-persistent-storage-v1
+      - main
     paths:
       - 'plugins/business-growth-advisor/server/**'
       - '.github/workflows/bga-vps-validation.yml'
