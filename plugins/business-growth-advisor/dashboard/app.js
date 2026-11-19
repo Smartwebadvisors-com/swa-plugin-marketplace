@@ -1,0 +1,51 @@
+/* Auth0 SPA authorization code + PKCE. No client secret or tokens in persistent storage. */
+"use strict";
+const AUTH_DOMAIN="dev-qh3bxdit2ii2d1r0.us.auth0.com";
+const CLIENT_ID="yPg2TDLTDZJ9bLoPriI3dZGR298Su3ff";
+const AUDIENCE="https://api.smartwebadvisors.com/bga";
+const CALLBACK=window.location.origin+"/callback";
+const API_BASE=window.location.origin+"/api";
+const encoder=new TextEncoder();
+let accessToken=null;
+let tokenExpiry=0;
+function base64url(bytes){let binary="";for(const b of bytes)binary+=String.fromCharCode(b);return btoa(binary).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");}
+function randomValue(){return base64url(crypto.getRandomValues(new Uint8Array(32)));}
+async function challenge(verifier){return base64url(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(verifier))));}
+function show(message){const status=document.getElementById("auth-status");if(status)status.textContent=message;}
+function setAuthenticated(value){document.getElementById("login-button").hidden=value;document.getElementById("logout-button").hidden=!value;document.getElementById("clients-panel").hidden=!value;}
+async function login(){
+ const verifier=randomValue(),state=randomValue();
+ sessionStorage.setItem("bga_pkce_verifier",verifier);sessionStorage.setItem("bga_oauth_state",state);
+ const url=new URL("https://"+AUTH_DOMAIN+"/authorize");
+ for(const [key,value] of Object.entries({response_type:"code",client_id:CLIENT_ID,redirect_uri:CALLBACK,scope:"openid profile email read:clients read:assessments read:reports",audience:AUDIENCE,code_challenge_method:"S256",code_challenge:await challenge(verifier),state}))url.searchParams.set(key,value);
+ location.assign(url.toString());
+}
+async function callback(){
+ const params=new URLSearchParams(location.search);
+ const error=params.get("error");if(error)throw new Error("Authentication failed: "+error);
+ const state=sessionStorage.getItem("bga_oauth_state"),verifier=sessionStorage.getItem("bga_pkce_verifier"),code=params.get("code");
+ sessionStorage.removeItem("bga_oauth_state");sessionStorage.removeItem("bga_pkce_verifier");
+ if(!state||!verifier||!code||params.get("state")!==state)throw new Error("Invalid or expired login attempt");
+ const body=new URLSearchParams({grant_type:"authorization_code",client_id:CLIENT_ID,code,code_verifier:verifier,redirect_uri:CALLBACK});
+ const response=await fetch("https://"+AUTH_DOMAIN+"/oauth/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body,cache:"no-store"});
+ if(!response.ok)throw new Error("Token exchange failed ("+response.status+")");
+ const result=await response.json();if(!result.access_token||!result.expires_in)throw new Error("Incomplete authentication response");
+ accessToken=result.access_token;tokenExpiry=Date.now()+result.expires_in*1000;
+ history.replaceState({},"",location.origin+"/");setAuthenticated(true);show("Signed in. Loading authorized clients…");await loadClients();
+}
+async function loadClients(){
+ if(!accessToken||Date.now()>=tokenExpiry){accessToken=null;setAuthenticated(false);show("Your session expired. Sign in again.");return;}
+ const response=await fetch(API_BASE+"/v1/clients?limit=50",{headers:{Authorization:"Bearer "+accessToken},cache:"no-store"});
+ if(response.status===401||response.status===403)throw new Error("API authorization denied. Check your workspace claim and permissions.");
+ if(!response.ok)throw new Error("Client API unavailable ("+response.status+"). No records were changed.");
+ const result=await response.json();if(!Array.isArray(result.items))throw new Error("Unexpected client response");
+ const list=document.getElementById("clients");list.replaceChildren();
+ for(const item of result.items){const li=document.createElement("li");li.textContent=(item.business_name||item.client_id)+" — "+item.client_id;list.append(li);}
+ show(result.items.length+" authorized client(s) loaded.");
+}
+function logout(){accessToken=null;tokenExpiry=0;sessionStorage.removeItem("bga_pkce_verifier");sessionStorage.removeItem("bga_oauth_state");setAuthenticated(false);show("Signed out locally.");const url=new URL("https://"+AUTH_DOMAIN+"/v2/logout");url.searchParams.set("client_id",CLIENT_ID);url.searchParams.set("returnTo",location.origin);location.assign(url.toString());}
+document.getElementById("login-button").addEventListener("click",()=>login().catch(e=>show(e.message)));
+document.getElementById("logout-button").addEventListener("click",logout);
+if(location.pathname==="/callback")callback().catch(e=>{history.replaceState({},"",location.origin+"/");show(e.message);});
+else if(new URLSearchParams(location.search).has("code")){history.replaceState({},"",location.origin+"/");show("Unexpected authentication response path.");}
+else show("Sign in to access your consulting workspace.");
