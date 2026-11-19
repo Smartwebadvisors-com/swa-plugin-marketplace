@@ -8,6 +8,7 @@ const API_BASE=window.location.origin+"/api";
 const encoder=new TextEncoder();
 let accessToken=null;
 let tokenExpiry=0;
+let selectedClient=null;
 function base64url(bytes){let binary="";for(const b of bytes)binary+=String.fromCharCode(b);return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function randomValue(){return base64url(crypto.getRandomValues(new Uint8Array(32)));}
 async function challenge(verifier){return base64url(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(verifier))));}
@@ -39,22 +40,23 @@ async function loadClients(){
  if(response.status===401||response.status===403)throw new Error("API authorization denied. Check your workspace claim and permissions.");
  if(!response.ok)throw new Error("Client API unavailable ("+response.status+"). No records were changed.");
  const result=await response.json();if(!Array.isArray(result.items))throw new Error("Unexpected client response");
- const list=document.getElementById("clients");list.replaceChildren();document.getElementById("client-detail").replaceChildren();
- for(const item of result.items){const li=document.createElement("li");const button=document.createElement("button");button.type="button";button.textContent=(item.business_name||item.client_id)+" — "+item.client_id;button.addEventListener("click",()=>loadClient(item.client_id).catch(e=>show(e.message)));li.append(button);list.append(li);}
+ selectedClient=null;const list=document.getElementById("clients");list.replaceChildren();document.getElementById("client-detail").replaceChildren();
+ for(const item of result.items){const li=document.createElement("li");const button=document.createElement("button");button.type="button";button.textContent=(item.business_name||item.client_id)+" — "+item.client_id;button.addEventListener("click",()=>loadClient(item.client_id,item.record_version).catch(e=>show(e.message)));li.append(button);list.append(li);}
  show(result.items.length+" authorized client(s) loaded.");
 }
-async function loadClient(clientId){
+async function loadClient(clientId,recordVersion){
  if(!accessToken||Date.now()>=tokenExpiry){accessToken=null;setAuthenticated(false);show("Your session expired. Sign in again.");return;}
  const response=await fetch(API_BASE+"/v1/clients/"+encodeURIComponent(clientId),{headers:{Authorization:"Bearer "+accessToken},cache:"no-store"});
  if(response.status===401||response.status===403)throw new Error("API authorization denied.");
  if(!response.ok)throw new Error("Unable to load client ("+response.status+").");
  const record=await response.json();
  if(record.client_id!==clientId)throw new Error("Client identity mismatch in API response.");
+ selectedClient={record,recordVersion};
  const detail=document.getElementById("client-detail");detail.replaceChildren();
  const heading=document.createElement("h3");heading.textContent=record.profile?.business_name||clientId;
  const description=document.createElement("p");description.textContent="Client ID: "+clientId+" · Schema version: "+record.schema_version;
  const pre=document.createElement("pre");pre.style.whiteSpace="pre-wrap";pre.style.overflowWrap="anywhere";pre.textContent=JSON.stringify(record,null,2);
- detail.append(heading,description,pre);show("Client record loaded. Read-only preview; no changes saved.");
+ detail.append(heading,description,pre);populateAssessment(record);show("Client record loaded. Review the assessment draft before saving.");
 }
 async function createClient(event){
  event.preventDefault();
@@ -78,10 +80,63 @@ async function createClient(event){
  }catch(error){show(error.message);}
  finally{submit.disabled=false;}
 }
-function logout(){accessToken=null;tokenExpiry=0;sessionStorage.removeItem("bga_pkce_verifier");sessionStorage.removeItem("bga_oauth_state");setAuthenticated(false);document.getElementById("clients").replaceChildren();document.getElementById("client-detail").replaceChildren();show("Signed out locally.");const url=new URL("https://"+AUTH_DOMAIN+"/v2/logout");url.searchParams.set("client_id",CLIENT_ID);url.searchParams.set("returnTo",location.origin);location.assign(url.toString());}
+function populateAssessment(record){
+ const form=document.getElementById("assessment-form");
+ form.hidden=false;
+ form.elements.namedItem("reviewed").checked=false;
+ const fields=["diagnosis_summary","evidence","unknowns"];
+ for(const field of fields)form.elements.namedItem(field).value="";
+ for(let i=1;i<=3;i++){
+  for(const field of ["problem","action","owner","due_date","review_date","metric","stop_condition"])
+   form.elements.namedItem("p"+i+"_"+field).value="";
+ }
+ const existing=record.extensions?.consultant_assessment;
+ if(existing){
+  for(const field of fields)form.elements.namedItem(field).value=existing[field]||"";
+  for(let i=1;i<=3;i++){
+   const priority=existing.priorities?.[i-1]||{};
+   for(const field of ["problem","action","owner","due_date","review_date","metric","stop_condition"])
+    form.elements.namedItem("p"+i+"_"+field).value=priority[field]||"";
+  }
+ }else{
+  form.elements.namedItem("evidence").value=Object.entries(record.intake||{}).map(([key,value])=>key+": "+value).join("\\n");
+ }
+}
+async function saveAssessment(event){
+ event.preventDefault();
+ const form=document.getElementById("assessment-form"),button=document.getElementById("assessment-submit");
+ if(!selectedClient){show("Select a client first.");return;}
+ if(!form.elements.namedItem("reviewed").checked){show("Confirm consultant review before saving.");return;}
+ if(!accessToken||Date.now()>=tokenExpiry){accessToken=null;setAuthenticated(false);show("Session expired. Sign in again.");return;}
+ const data=new FormData(form),priorities=[];
+ for(let i=1;i<=3;i++){
+  const item={priority:"P"+i};
+  for(const field of ["problem","action","owner","due_date","review_date","metric","stop_condition"])item[field]=String(data.get("p"+i+"_"+field)||"").trim();
+  if(!item.problem||!item.action||!item.owner||!item.metric||!item.stop_condition){show("All three priorities need a problem, action, owner, metric, and stop condition.");return;}
+  priorities.push(item);
+ }
+ const assessment={status:"consultant-reviewed",diagnosis_summary:String(data.get("diagnosis_summary")||"").trim(),evidence:String(data.get("evidence")||"").trim(),unknowns:String(data.get("unknowns")||"").trim(),priorities};
+ if(!assessment.diagnosis_summary){show("Add an assessment summary before saving.");return;}
+ const {record,recordVersion}=selectedClient;
+ const updated={...record,extensions:{...(record.extensions||{}),consultant_assessment:assessment}};
+ button.disabled=true;
+ try{
+  const response=await fetch(API_BASE+"/v1/clients/"+encodeURIComponent(record.client_id),{method:"PUT",headers:{"Authorization":"Bearer "+accessToken,"Content-Type":"application/json","If-Match":String(recordVersion)},body:JSON.stringify(updated),cache:"no-store"});
+  if(response.status===409)throw new Error("Another change was saved. Reload this client before editing; nothing was overwritten.");
+  if(response.status===401||response.status===403)throw new Error("Authorization denied. No changes saved.");
+  if(!response.ok)throw new Error("Assessment not saved ("+response.status+").");
+  const result=await response.json();
+  selectedClient={record:updated,recordVersion:result.record_version};
+  form.elements.namedItem("reviewed").checked=false;
+  show("Consultant-reviewed assessment and three priorities saved as record version "+result.record_version+".");
+ }catch(error){show(error.message);}
+ finally{button.disabled=false;}
+}
+function logout(){accessToken=null;tokenExpiry=0;sessionStorage.removeItem("bga_pkce_verifier");sessionStorage.removeItem("bga_oauth_state");setAuthenticated(false);selectedClient=null;document.getElementById("assessment-form").hidden=true;document.getElementById("clients").replaceChildren();document.getElementById("client-detail").replaceChildren();show("Signed out locally.");const url=new URL("https://"+AUTH_DOMAIN+"/v2/logout");url.searchParams.set("client_id",CLIENT_ID);url.searchParams.set("returnTo",location.origin);location.assign(url.toString());}
 document.getElementById("login-button").addEventListener("click",()=>login().catch(e=>show(e.message)));
 document.getElementById("logout-button").addEventListener("click",logout);
 document.getElementById("intake-form").addEventListener("submit",createClient);
+document.getElementById("assessment-form").addEventListener("submit",saveAssessment);
 if(location.pathname==="/callback")callback().catch(e=>{history.replaceState({},"",location.origin+"/");show(e.message);});
 else if(new URLSearchParams(location.search).has("code")){history.replaceState({},"",location.origin+"/");show("Unexpected authentication response path.");}
 else show("Sign in to access your consulting workspace.");
