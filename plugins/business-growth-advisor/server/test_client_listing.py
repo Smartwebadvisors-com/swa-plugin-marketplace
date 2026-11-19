@@ -63,9 +63,12 @@ class ClientListingTests(unittest.TestCase):
         route = next(r for r in api.app.routes if getattr(r, "path", "") == "/v1/clients" and "GET" in getattr(r, "methods", set()))
         self.assertEqual(route.endpoint, api.list_clients)
         params = {p.name: p for p in route.dependant.query_params}
-        self.assertEqual(params["limit"].field_info.ge, 1)
-        self.assertEqual(params["limit"].field_info.le, 100)
-        self.assertEqual(params["offset"].field_info.ge, 0)
+        # Pydantic v2 stores numeric constraints in field metadata rather than Query.ge/le.
+        limit_meta = params["limit"].field_info.metadata
+        offset_meta = params["offset"].field_info.metadata
+        self.assertTrue(any(getattr(m, "ge", None) == 1 for m in limit_meta))
+        self.assertTrue(any(getattr(m, "le", None) == 100 for m in limit_meta))
+        self.assertTrue(any(getattr(m, "ge", None) == 0 for m in offset_meta))
         self.assertTrue(route.dependant.dependencies)
 
 if __name__ == "__main__":
