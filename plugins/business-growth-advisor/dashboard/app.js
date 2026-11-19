@@ -99,8 +99,31 @@ function populateAssessment(record){
     form.elements.namedItem("p"+i+"_"+field).value=priority[field]||"";
   }
  }else{
-  form.elements.namedItem("evidence").value=Object.entries(record.intake||{}).map(([key,value])=>key+": "+value).join("\\n");
+  form.elements.namedItem("evidence").value=Object.entries(record.intake||{}).map(([key,value])=>key+": "+value).join("\n");
  }
+}
+function suggestAssessment(){
+ if(!selectedClient){show("Select a client before preparing suggestions.");return;}
+ const form=document.getElementById("assessment-form");
+ const intake=selectedClient.record.intake||{};
+ const known=Object.entries(intake).filter(([,value])=>typeof value==="string"&&value.trim());
+ const unknown=["primary_challenge","inquiry_process","follow_up_process","capacity","profitability","goals"].filter(key=>!String(intake[key]||"").trim());
+ const lines=known.map(([key,value])=>key.replaceAll("_"," ")+": "+value);
+ const suggestions=[
+  {problem:"Inquiry-to-booking process needs verification",action:"Map inquiries, response times, follow-up, and booked jobs using actual records",metric:"Inquiry count, booked count, and verified booking rate",stop_condition:"Pause changes if records or available capacity cannot be confirmed"},
+  {problem:"Job profitability is not yet verified",action:"Review recent jobs for revenue, direct costs, and contribution margin",metric:"Verified margin by job or service",stop_condition:"Pause pricing decisions until costs and margins are supported"},
+  {problem:"Growth capacity and goals need confirmation",action:"Confirm available hours, delivery capacity, and a measurable 30-day goal",metric:"Available capacity and agreed goal baseline",stop_condition:"Do not increase demand if delivery capacity is unknown"}
+ ];
+ form.elements.namedItem("diagnosis_summary").value="Preliminary review required. The client intake identifies: "+(intake.primary_challenge||"no confirmed primary challenge")+". These are investigation priorities, not verified diagnoses.";
+ form.elements.namedItem("evidence").value=lines.length?lines.join("\n"):"No intake answers were provided beyond the business profile.";
+ form.elements.namedItem("unknowns").value=unknown.length?"Unanswered intake fields: "+unknown.join(", "):"Verify all intake claims against records before drawing conclusions.";
+ for(let i=1;i<=3;i++){
+  const item=suggestions[i-1];
+  for(const field of ["problem","action","metric","stop_condition"])form.elements.namedItem("p"+i+"_"+field).value=item[field];
+  for(const field of ["owner","due_date","review_date"])form.elements.namedItem("p"+i+"_"+field).value="";
+ }
+ form.elements.namedItem("reviewed").checked=false;
+ show("Rule-based investigation draft prepared. Not AI-generated or saved. Verify evidence, assign owners and dates, then review before saving.");
 }
 async function saveAssessment(event){
  event.preventDefault();
@@ -137,6 +160,7 @@ document.getElementById("login-button").addEventListener("click",()=>login().cat
 document.getElementById("logout-button").addEventListener("click",logout);
 document.getElementById("intake-form").addEventListener("submit",createClient);
 document.getElementById("assessment-form").addEventListener("submit",saveAssessment);
+document.getElementById("suggest-assessment").addEventListener("click",suggestAssessment);
 if(location.pathname==="/callback")callback().catch(e=>{history.replaceState({},"",location.origin+"/");show(e.message);});
 else if(new URLSearchParams(location.search).has("code")){history.replaceState({},"",location.origin+"/");show("Unexpected authentication response path.");}
 else show("Sign in to access your consulting workspace.");
