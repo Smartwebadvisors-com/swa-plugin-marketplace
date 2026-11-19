@@ -1,0 +1,47 @@
+name: BGA restricted staging deployment
+# Manual only. The privileged command must be installed and reviewed by a VPS administrator.
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Restricted BGA staging operation"
+        type: choice
+        required: true
+        default: prepare
+        options:
+          - prepare
+          - start
+          - stop
+permissions:
+  contents: read
+concurrency:
+  group: bga-restricted-staging
+  cancel-in-progress: false
+jobs:
+  staging:
+    # Configure GitHub Environment 'bga-staging' with required reviewers.
+    environment: bga-staging
+    if: github.ref == 'refs/heads/main' && github.repository == 'Smartwebadvisors-com/swa-plugin-marketplace'
+    runs-on: [self-hosted, linux, x64, bga-staging]
+    timeout-minutes: 15
+    steps:
+      - name: Verify dedicated runner and privilege boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -un)" = bga_runner
+          test ! -r /etc/bga/bga.env
+          test ! -w /opt/bga/repository
+          test -x /usr/local/sbin/bga-staging-deploy
+          sudo -n -l /usr/local/sbin/bga-staging-deploy "${{ inputs.operation }}" >/dev/null
+      - name: Execute fixed, root-owned staging operation
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n /usr/local/sbin/bga-staging-deploy "${{ inputs.operation }}"
+      - name: Record scope
+        if: always()
+        shell: bash
+        run: |
+          echo "Operation: ${{ inputs.operation }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "BGA-only staging operation. No Nginx/DNS/firewall changes or production deployment." >> "$GITHUB_STEP_SUMMARY"
