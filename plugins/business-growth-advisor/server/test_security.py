@@ -113,6 +113,21 @@ class SecurityTests(unittest.TestCase):
             jwks.return_value.get_signing_key_from_jwt.side_effect = InvalidTokenError()
             self.assert_http(401, lambda: api.identity("Bearer invalid"))
 
+    def test_oauth_scope_authorization(self):
+        from fastapi.params import Depends as DependsParam
+        read = api.read_clients.__defaults__[0]
+        write = api.write_clients.__defaults__[0]
+        self.assertIsInstance(read, DependsParam)
+        self.assertIsInstance(write, DependsParam)
+        read_principal = ("tenant-a", "actor-a", {"scope": "read:clients"})
+        write_principal = ("tenant-a", "actor-a", {"scope": "write:clients"})
+        self.assertEqual(api.read_clients(read_principal), ("tenant-a", "actor-a"))
+        self.assertEqual(api.write_clients(write_principal), ("tenant-a", "actor-a"))
+        self.assert_http(403, lambda: api.write_clients(read_principal))
+        self.assert_http(403, lambda: api.read_clients(write_principal))
+        self.assert_http(403, lambda: api.read_clients(("tenant-a", "actor-a", {"scope": "read:clients-extra"})))
+        self.assert_http(403, lambda: api.read_clients(("tenant-a", "actor-a", {})))
+
     def test_workspace_claim_required(self):
         class Key:
             key = "mock-key"
@@ -122,7 +137,7 @@ class SecurityTests(unittest.TestCase):
             decode.return_value = {"sub": "test-user"}
             self.assert_http(403, lambda: api.identity("Bearer synthetic"))
             decode.return_value = {"sub": "test-user", "workspace_id": "tenant-a"}
-            self.assertEqual(api.identity("Bearer synthetic"), ("tenant-a", "test-user"))
+            self.assertEqual(api.identity("Bearer synthetic"), ("tenant-a", "test-user", {"sub": "test-user", "workspace_id": "tenant-a"}))
             self.assertEqual(decode.call_args.kwargs["algorithms"], ["RS256"])
             self.assertEqual(decode.call_args.kwargs["audience"], "test-aud")
 
