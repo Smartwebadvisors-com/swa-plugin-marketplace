@@ -1,6 +1,10 @@
 name: BGA PostgreSQL integration (synthetic)
 
 on:
+  pull_request:
+    paths:
+      - 'plugins/business-growth-advisor/server/**'
+      - '.github/workflows/bga-postgres-integration.yml'
   push:
     branches:
       - feature/bga-persistent-storage-v1
