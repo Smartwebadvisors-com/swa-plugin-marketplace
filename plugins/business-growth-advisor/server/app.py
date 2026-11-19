@@ -47,7 +47,7 @@ def identity(authorization: str | None = Header(default=None)):
 
 def require_scope(required: str) -> Callable:
     """Require a delegated OAuth scope in addition to a valid workspace JWT."""
-    def scoped(principal=Depends(read_clients)):
+    def scoped(principal=Depends(identity)):
         workspace, actor, claims = principal
         scopes = claims.get("scope", "")
         if not isinstance(scopes, str) or required not in scopes.split():
