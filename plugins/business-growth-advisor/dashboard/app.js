@@ -40,7 +40,7 @@ async function loadClients(){
  if(response.status===401||response.status===403)throw new Error("API authorization denied. Check your workspace claim and permissions.");
  if(!response.ok)throw new Error("Client API unavailable ("+response.status+"). No records were changed.");
  const result=await response.json();if(!Array.isArray(result.items))throw new Error("Unexpected client response");
- selectedClient=null;const list=document.getElementById("clients");list.replaceChildren();document.getElementById("client-detail").replaceChildren();
+ selectedClient=null;document.getElementById("assessment-form").hidden=true;const list=document.getElementById("clients");list.replaceChildren();document.getElementById("client-detail").replaceChildren();
  for(const item of result.items){const li=document.createElement("li");const button=document.createElement("button");button.type="button";button.textContent=(item.business_name||item.client_id)+" — "+item.client_id;button.addEventListener("click",()=>loadClient(item.client_id,item.record_version).catch(e=>show(e.message)));li.append(button);list.append(li);}
  show(result.items.length+" authorized client(s) loaded.");
 }
