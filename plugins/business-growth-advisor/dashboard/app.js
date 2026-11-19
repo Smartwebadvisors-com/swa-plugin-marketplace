@@ -39,11 +39,24 @@ async function loadClients(){
  if(response.status===401||response.status===403)throw new Error("API authorization denied. Check your workspace claim and permissions.");
  if(!response.ok)throw new Error("Client API unavailable ("+response.status+"). No records were changed.");
  const result=await response.json();if(!Array.isArray(result.items))throw new Error("Unexpected client response");
- const list=document.getElementById("clients");list.replaceChildren();
- for(const item of result.items){const li=document.createElement("li");li.textContent=(item.business_name||item.client_id)+" — "+item.client_id;list.append(li);}
+ const list=document.getElementById("clients");list.replaceChildren();document.getElementById("client-detail").replaceChildren();
+ for(const item of result.items){const li=document.createElement("li");li.textContent=(item.business_name||item.client_id)+" — "+item.client_id;const button=document.createElement("button");button.type="button";button.textContent=(item.business_name||item.client_id)+" — "+item.client_id;button.addEventListener("click",()=>loadClient(item.client_id).catch(e=>show(e.message)));li.append(button);list.append(li);}
  show(result.items.length+" authorized client(s) loaded.");
 }
-function logout(){accessToken=null;tokenExpiry=0;sessionStorage.removeItem("bga_pkce_verifier");sessionStorage.removeItem("bga_oauth_state");setAuthenticated(false);show("Signed out locally.");const url=new URL("https://"+AUTH_DOMAIN+"/v2/logout");url.searchParams.set("client_id",CLIENT_ID);url.searchParams.set("returnTo",location.origin);location.assign(url.toString());}
+async function loadClient(clientId){
+ if(!accessToken||Date.now()>=tokenExpiry){accessToken=null;setAuthenticated(false);show("Your session expired. Sign in again.");return;}
+ const response=await fetch(API_BASE+"/v1/clients/"+encodeURIComponent(clientId),{headers:{Authorization:"Bearer "+accessToken},cache:"no-store"});
+ if(response.status===401||response.status===403)throw new Error("API authorization denied.");
+ if(!response.ok)throw new Error("Unable to load client ("+response.status+").");
+ const record=await response.json();
+ if(record.client_id!==clientId)throw new Error("Client identity mismatch in API response.");
+ const detail=document.getElementById("client-detail");detail.replaceChildren();
+ const heading=document.createElement("h3");heading.textContent=record.profile?.business_name||clientId;
+ const description=document.createElement("p");description.textContent="Client ID: "+clientId+" · Schema version: "+record.schema_version;
+ const pre=document.createElement("pre");pre.style.whiteSpace="pre-wrap";pre.style.overflowWrap="anywhere";pre.textContent=JSON.stringify(record,null,2);
+ detail.append(heading,description,pre);show("Client record loaded. Read-only preview; no changes saved.");
+}
+function logout(){accessToken=null;tokenExpiry=0;sessionStorage.removeItem("bga_pkce_verifier");sessionStorage.removeItem("bga_oauth_state");setAuthenticated(false);document.getElementById("clients").replaceChildren();document.getElementById("client-detail").replaceChildren();show("Signed out locally.");const url=new URL("https://"+AUTH_DOMAIN+"/v2/logout");url.searchParams.set("client_id",CLIENT_ID);url.searchParams.set("returnTo",location.origin);location.assign(url.toString());}
 document.getElementById("login-button").addEventListener("click",()=>login().catch(e=>show(e.message)));
 document.getElementById("logout-button").addEventListener("click",logout);
 if(location.pathname==="/callback")callback().catch(e=>{history.replaceState({},"",location.origin+"/");show(e.message);});
