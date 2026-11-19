@@ -1,0 +1,54 @@
+name: BGA one-time conflict resolution
+on:
+  push:
+    branches: [feature/bga-persistent-storage-v1]
+    paths: ['.github/workflows/bga-resolve-conflict.yml']
+permissions:
+  contents: write
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Guarded merge of main history into feature (preserve feature tree)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/feature/bga-persistent-storage-v1"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "fdaec1343b0e35285fdce64e736a1db629f5216c"
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo "Main already integrated"
+            exit 0
+          fi
+          base="$(git merge-base HEAD origin/main)"
+          test "$base" = "a59b5876b0ea4b5644bae988f35985e893b25a19"
+          changes="$(git diff --name-only "$base" origin/main)"
+          test "$changes" = ".github/workflows/bga-vps-validation.yml"
+          git show origin/main:.github/workflows/bga-vps-validation.yml > "$RUNNER_TEMP/bga-main-workflow.yml"
+          git show HEAD:.github/workflows/bga-vps-validation.yml > "$RUNNER_TEMP/bga-feature-workflow.yml"
+          python3 - "$RUNNER_TEMP/bga-main-workflow.yml" "$RUNNER_TEMP/bga-feature-workflow.yml" <<'PY'
+          import pathlib, sys
+          main = pathlib.Path(sys.argv[1]).read_text()
+          feature = pathlib.Path(sys.argv[2]).read_text()
+          # Main's read-only runner protections and audit reporting must survive.
+          required = [
+              'permissions:\n  contents: read',
+              'test ! -r /etc/bga/bga.env',
+              'test ! -w /opt/bga/repository',
+              'persist-credentials: false',
+              'Read-only host staging diagnostics',
+              'Inspect sanitized privileged preflight report',
+              'No privileged deploy or production activation.',
+          ]
+          assert all(item in main and item in feature for item in required)
+          assert 'Read sanitized live PostgreSQL integration result' in feature
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge -s ours --no-edit origin/main -m "Resolve BGA VPS workflow add/add conflict; preserve validated feature workflow"
+          git push origin HEAD:feature/bga-persistent-storage-v1
