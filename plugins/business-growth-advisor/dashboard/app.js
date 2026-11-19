@@ -8,7 +8,7 @@ const API_BASE=window.location.origin+"/api";
 const encoder=new TextEncoder();
 let accessToken=null;
 let tokenExpiry=0;
-function base64url(bytes){let binary="";for(const b of bytes)binary+=String.fromCharCode(b);return btoa(binary).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");}
+function base64url(bytes){let binary="";for(const b of bytes)binary+=String.fromCharCode(b);return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function randomValue(){return base64url(crypto.getRandomValues(new Uint8Array(32)));}
 async function challenge(verifier){return base64url(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(verifier))));}
 function show(message){const status=document.getElementById("auth-status");if(status)status.textContent=message;}
