@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 from contextlib import contextmanager
 from functools import lru_cache
+from collections.abc import Callable
 from typing import Any
 
 import jwt
@@ -40,9 +41,22 @@ def identity(authorization: str | None = Header(default=None)):
         workspace = claims.get("workspace_id")
         if not isinstance(workspace, str) or not workspace.strip():
             raise HTTPException(403, "Workspace claim required")
-        return workspace, claims["sub"]
+        return workspace, claims["sub"], claims
     except jwt.PyJWTError:
         raise HTTPException(401, "Invalid token")
+
+def require_scope(required: str) -> Callable:
+    """Require a delegated OAuth scope in addition to a valid workspace JWT."""
+    def scoped(principal=Depends(read_clients)):
+        workspace, actor, claims = principal
+        scopes = claims.get("scope", "")
+        if not isinstance(scopes, str) or required not in scopes.split():
+            raise HTTPException(403, "Required API scope missing")
+        return workspace, actor
+    return scoped
+
+read_clients = require_scope("read:clients")
+write_clients = require_scope("write:clients")
 
 @contextmanager
 def db():
@@ -67,7 +81,7 @@ def health():
     return {"status": "running"}
 
 @app.post("/v1/clients", status_code=201)
-def create(record: dict[str, Any], principal=Depends(identity)):
+def create(record: dict[str, Any], principal=Depends(write_clients)):
     workspace, actor = principal
     check_record(record)
     with db() as cur:
@@ -78,7 +92,7 @@ def create(record: dict[str, Any], principal=Depends(identity)):
     return {"client_id":record["client_id"],"record_version":1}
 
 @app.get("/v1/clients")
-def list_clients(limit: int = Query(default=50, ge=1, le=100), offset: int = Query(default=0, ge=0), principal=Depends(identity)):
+def list_clients(limit: int = Query(default=50, ge=1, le=100), offset: int = Query(default=0, ge=0), principal=Depends(read_clients)):
     """Workspace-scoped, bounded client listing for the consulting dashboard."""
     workspace, _ = principal
     with db() as cur:
@@ -96,7 +110,7 @@ def list_clients(limit: int = Query(default=50, ge=1, le=100), offset: int = Que
     ], "limit": limit, "offset": offset}
 
 @app.get("/v1/clients/{client_id}")
-def get(client_id: str, principal=Depends(identity)):
+def get(client_id: str, principal=Depends(read_clients)):
     workspace, _ = principal
     with db() as cur:
         cur.execute("SELECT payload FROM client_records WHERE workspace_id=%s AND client_id=%s",(workspace,client_id))
@@ -106,7 +120,7 @@ def get(client_id: str, principal=Depends(identity)):
     return row[0]
 
 @app.put("/v1/clients/{client_id}")
-def update(client_id: str, record: dict[str, Any], if_match: str | None = Header(default=None), principal=Depends(identity)):
+def update(client_id: str, record: dict[str, Any], if_match: str | None = Header(default=None), principal=Depends(write_clients)):
     workspace, actor = principal
     check_record(record,client_id)
     try:
@@ -130,7 +144,7 @@ def update(client_id: str, record: dict[str, Any], if_match: str | None = Header
     return {"client_id":client_id,"record_version":old+1}
 
 @app.get("/v1/clients/{client_id}/history")
-def history(client_id: str, principal=Depends(identity)):
+def history(client_id: str, principal=Depends(read_clients)):
     workspace,_=principal
     with db() as cur:
         cur.execute("SELECT 1 FROM client_records WHERE workspace_id=%s AND client_id=%s",(workspace,client_id))
