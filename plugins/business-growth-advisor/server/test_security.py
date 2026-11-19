@@ -128,6 +128,26 @@ class SecurityTests(unittest.TestCase):
         self.assert_http(403, lambda: api.read_clients(("tenant-a", "actor-a", {"scope": "read:clients-extra"})))
         self.assert_http(403, lambda: api.read_clients(("tenant-a", "actor-a", {})))
 
+    def test_routes_enforce_correct_scopes(self):
+        """Exercise actual FastAPI dependency wiring, not only helper functions."""
+        expected = {
+            ("POST", "/v1/clients"): api.write_clients,
+            ("GET", "/v1/clients"): api.read_clients,
+            ("GET", "/v1/clients/{client_id}"): api.read_clients,
+            ("PUT", "/v1/clients/{client_id}"): api.write_clients,
+            ("GET", "/v1/clients/{client_id}/history"): api.read_clients,
+        }
+        for (method, path), required in expected.items():
+            with self.subTest(method=method, path=path):
+                route = next(
+                    r for r in api.app.routes
+                    if getattr(r, "path", None) == path and method in getattr(r, "methods", set())
+                )
+                self.assertTrue(
+                    any(dep.call is required for dep in route.dependant.dependencies),
+                    "Route missing required OAuth scope dependency",
+                )
+
     def test_workspace_claim_required(self):
         class Key:
             key = "mock-key"
