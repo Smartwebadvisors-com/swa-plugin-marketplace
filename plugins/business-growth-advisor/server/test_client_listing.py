@@ -59,6 +59,12 @@ class ClientListingTests(unittest.TestCase):
         self.assertEqual(page2["limit"], 1)
         self.assertEqual(page2["offset"], 1)
 
+    def test_empty_page_retains_requested_pagination(self):
+        result = api.list_clients(limit=10, offset=100, principal=("workspace-a", "user-a"))
+        self.assertEqual(result["items"], [])
+        self.assertEqual(result["limit"], 10)
+        self.assertEqual(result["offset"], 100)
+
     def test_route_declares_authentication_and_query_bounds(self):
         route = next(r for r in api.app.routes if getattr(r, "path", "") == "/v1/clients" and "GET" in getattr(r, "methods", set()))
         self.assertEqual(route.endpoint, api.list_clients)
