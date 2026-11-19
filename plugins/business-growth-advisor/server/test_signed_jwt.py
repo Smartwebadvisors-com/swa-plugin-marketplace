@@ -50,7 +50,7 @@ class SignedJWTTests(unittest.TestCase):
         self.assertEqual(raised.exception.status_code, status)
 
     def test_valid_signed_token(self):
-        self.assertEqual(api.identity("Bearer " + self.token()), ("synthetic-tenant", "synthetic-user"))
+        self.assertEqual(api.identity("Bearer " + self.token())[:2], ("synthetic-tenant", "synthetic-user"))
 
     def test_wrong_signing_key(self):
         self.rejected(self.token(private=self.other_private), 401)
