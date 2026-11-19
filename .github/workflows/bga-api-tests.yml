@@ -1,6 +1,7 @@
 name: BGA storage API tests
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'plugins/business-growth-advisor/server/**'
