@@ -1,10 +1,6 @@
 name: BGA public staging readiness (manual)
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'plugins/business-growth-advisor/server/staging_public_readiness.py'
-      - '.github/workflows/bga-public-staging-readiness.yml'
 permissions:
   contents: read
 jobs:
