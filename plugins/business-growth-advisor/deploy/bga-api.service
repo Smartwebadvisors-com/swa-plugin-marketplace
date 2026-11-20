@@ -10,11 +10,15 @@ User=bga_service
 Group=bga_service
 WorkingDirectory=/opt/bga/repository/plugins/business-growth-advisor/server
 EnvironmentFile=/etc/bga/bga.env
+# Verify the kernel applies the filter before Uvicorn consumes the inherited socket.
+ExecStartPre=/usr/bin/python3 -I -B -c "import errno, socket\nwith socket.socket() as sock:\n    try:\n        sock.bind(('127.0.0.1', 0))\n    except OSError as error:\n        if error.errno != errno.EPERM:\n            raise\n    else:\n        raise SystemExit('BGA startup requires an enforced bind syscall filter')"
 ExecStart=/opt/bga/venv/bin/python -I -B -X pycache_prefix=/dev/null -m uvicorn app:app --app-dir /opt/bga/repository/plugins/business-growth-advisor/server --fd 3 --no-proxy-headers
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
 ProtectHome=yes
 RestrictSUIDSGID=yes
-SocketBindDeny=any
+SystemCallArchitectures=native
+SystemCallFilter=~bind io_uring_setup
+SystemCallErrorNumber=EPERM
 UMask=0077
