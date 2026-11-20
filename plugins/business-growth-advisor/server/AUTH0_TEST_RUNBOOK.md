@@ -1,24 +1,17 @@
-# Auth0 real-token verification — operator runbook
+# Auth0 real-token verification
 
-Status: prepared; **not executed**. Keep bga-api.service inactive.
+Run this acceptance test against the approved loopback staging API using synthetic accounts and client records.
 
-## Preconditions
-- Auth0 application and API audience are configured.
-- The access token is issued by the configured Auth0 tenant for the BGA API audience.
-- The token includes a server-controlled workspace assignment (not a client-supplied request value or mutable user metadata).
-- A short-lived TEST account is used. Never use a production customer's credentials.
+## Configure the staging tenant after approval
 
-## Obtain a test token safely
-Use an approved Auth0 Authorization Code + PKCE login flow for the configured application and BGA API audience. A browser ID token is not an API access token. Do not use an unsigned token, synthetic JWT, or token for the Auth0 Management API. Do not paste the token into chat, shell command arguments, GitHub issues, or CI logs.
+1. Verify the registered Business Growth Advisor Dashboard SPA client ID matches `dashboard/app.js` and that the BGA API audience is `https://api.smartwebadvisors.com/bga`. Verify RS256 and the delegated `read:clients` and `write:clients` scopes.
+2. Create two disposable test accounts in a staging database connection and grant the required BGA test scopes according to the API's permissions settings. Set each account's administrator-managed `app_metadata.bga_workspace_id` to a distinct value such as `bga-staging-a` and `bga-staging-b`. Keep credentials in the sign-in flow.
+3. Review and deploy [the BGA post-login Action](../deploy/auth0-post-login.js), attach it to the tenant's post-login trigger and apply the binding. It issues the workspace claim only for the registered dashboard client and BGA audience. Verify an account with only user-editable metadata receives no workspace claim.
+4. If needed, separately approve a temporary, exact loopback callback URI for the private PKCE test harness. Preserve the existing URI entries. Run the callback listener on loopback and keep the staging API on `127.0.0.1:8765`. Remove the temporary callback when the test is finished.
 
-## Run locally on Hostinger, without opening the API
-The verification script requires OIDC_ISSUER, OIDC_AUDIENCE, and OIDC_JWKS_URL in its process environment. An administrator must load these values from the existing protected /etc/bga/bga.env using a reviewed local method, without echoing their values or granting access to bga_runner.
+## Verify signed tokens and workspace isolation
 
-From the API directory, run the protected venv Python interpreter against verify_auth0_token.py in an interactive terminal. The script prompts for a short-lived access token with hidden input. It verifies the Auth0 JWKS signature, issuer, audience, expiration, subject and workspace claim. It prints only PASS or FAIL and does not start the API.
-
-## Remaining mandatory checks
-- Verify how Auth0 issues the workspace claim: it must be assigned server-side from a trusted tenant membership source.
-- Use two separate real test accounts assigned to distinct workspaces; verify access restrictions through a private staging HTTP test after explicit approval.
-- Check expired, wrong-audience, wrong-issuer, tampered and missing-workspace tokens.
-- Never enable production API or publish DNS/proxy configuration merely because token verification passes.
-- Separately prove encrypted off-host backup restoration into a disposable database.
+- Obtain short-lived API access tokens for both test identities using Authorization Code with PKCE. Use the approved private harness or the interactive `verify_auth0_token.py` procedure with the protected issuer, audience and JWKS settings. Supply tokens through the private test flow and keep them out of chat, shell arguments, logs and persistent files.
+- Verify both signatures and confirm the trusted workspace and subject differ. Verify missing, expired, tampered, wrong-audience, wrong-issuer and missing-workspace tokens are denied.
+- Create a synthetic client in workspace A. Confirm workspace B cannot read its record or history, update it, or see it in listings. Create the same client ID under workspace B and verify each workspace sees its own payload and history. Verify optimistic update conflict handling.
+- Clean up only the synthetic records, temporary accounts and callback used for the test. Keep a sanitized record of the checks and their results. See [Phase 2 release gates](PHASE2_RELEASE_GATES.md) for backup retention and the approval required for external routing.

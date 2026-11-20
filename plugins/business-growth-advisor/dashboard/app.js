@@ -1,7 +1,7 @@
 /* Auth0 SPA authorization code + PKCE. No client secret or tokens in persistent storage. */
 "use strict";
 const AUTH_DOMAIN="dev-qh3bxdit2ii2d1r0.us.auth0.com";
-const CLIENT_ID="yPg2TDLTDZJ9bLoPriI3dZGR298Su3ff";
+const CLIENT_ID="yPg2TDLTDZJ9bLoPrli3dZGR298Su3ff";
 const AUDIENCE="https://api.smartwebadvisors.com/bga";
 const CALLBACK=window.location.origin+"/callback";
 const API_BASE=window.location.origin+"/api";
