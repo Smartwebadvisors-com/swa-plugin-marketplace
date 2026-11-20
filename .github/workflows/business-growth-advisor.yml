@@ -23,5 +23,9 @@ jobs:
           node-version: '22'
       - name: Python regression tests
         run: python -m unittest discover -s tests -v
+      - name: Restricted staging regression tests
+        run: |
+          bash -n deploy/bga-staging-deploy.sh
+          python -m unittest discover -s deploy -v
       - name: Intake form regression test
         run: node tests/test_intake_form.js

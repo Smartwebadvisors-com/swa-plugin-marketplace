@@ -1,10 +1,10 @@
 name: BGA restricted staging deployment
-# Manual only. The privileged command must be installed and reviewed by a VPS administrator.
+
 on:
   workflow_dispatch:
     inputs:
       operation:
-        description: "Restricted BGA staging operation"
+        description: Restricted BGA staging operation
         type: choice
         required: true
         default: prepare
@@ -12,36 +12,37 @@ on:
           - prepare
           - start
           - stop
-permissions:
-  contents: read
+
+permissions: {}
 concurrency:
   group: bga-restricted-staging
   cancel-in-progress: false
+
 jobs:
   staging:
-    # Configure GitHub Environment 'bga-staging' with required reviewers.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'Smartwebadvisors-com/swa-plugin-marketplace'
     environment: bga-staging
-    if: github.ref == 'refs/heads/main' && github.repository == 'Smartwebadvisors-com/swa-plugin-marketplace'
-    runs-on: [self-hosted, linux, x64, bga-staging]
-    timeout-minutes: 15
+    runs-on:
+      group: bga-staging
+      labels: bga-staging
+    timeout-minutes: 10
     steps:
-      - name: Verify dedicated runner and privilege boundary
+      - name: Verify runner and execute the restricted operation
         shell: bash
+        env:
+          OPERATION: ${{ inputs.operation }}
         run: |
           set -euo pipefail
           test "$(id -un)" = bga_runner
           test ! -r /etc/bga/bga.env
           test ! -w /opt/bga/repository
-          test -x /usr/local/sbin/bga-staging-deploy
-          sudo -n -l /usr/local/sbin/bga-staging-deploy "${{ inputs.operation }}" >/dev/null
-      - name: Execute fixed, root-owned staging operation
-        shell: bash
-        run: |
-          set -euo pipefail
-          sudo -n /usr/local/sbin/bga-staging-deploy "${{ inputs.operation }}"
-      - name: Record scope
-        if: always()
-        shell: bash
-        run: |
-          echo "Operation: ${{ inputs.operation }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "BGA-only staging operation. No Nginx/DNS/firewall changes or production deployment." >> "$GITHUB_STEP_SUMMARY"
+          helper=/usr/local/sbin/bga-staging-control
+          test ! -L "$helper"
+          test "$(stat -c '%u:%a' "$helper")" = 0:755
+          case "$OPERATION" in
+            prepare|start) printf '%s\n' "$GITHUB_SHA" | sudo -n "$helper" "$OPERATION" ;;
+            stop) sudo -n "$helper" stop ;;
+            *) exit 2 ;;
+          esac
+          printf 'BGA staging %s succeeded (workflow revision %s, loopback only).\n' \
+            "$OPERATION" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

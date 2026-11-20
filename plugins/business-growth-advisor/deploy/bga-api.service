@@ -1,0 +1,20 @@
+[Unit]
+Description=Business Growth Advisor loopback staging API
+Requires=bga-api.socket
+After=bga-api.socket network-online.target postgresql.service
+
+[Service]
+Type=exec
+Sockets=bga-api.socket
+User=bga_service
+Group=bga_service
+WorkingDirectory=/opt/bga/repository/plugins/business-growth-advisor/server
+EnvironmentFile=/etc/bga/bga.env
+ExecStart=/opt/bga/venv/bin/python -I -B -X pycache_prefix=/dev/null -m uvicorn app:app --app-dir /opt/bga/repository/plugins/business-growth-advisor/server --fd 3 --no-proxy-headers
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictSUIDSGID=yes
+SocketBindDeny=any
+UMask=0077
