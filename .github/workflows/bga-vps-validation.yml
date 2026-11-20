@@ -1,32 +1,22 @@
 name: BGA VPS staging validation (manual)
 
 on:
-  pull_request:
-    paths:
-      - 'plugins/business-growth-advisor/server/**'
-      - '.github/workflows/bga-vps-validation.yml'
   workflow_dispatch:
-  push:
-    branches:
-      - feature/bga-persistent-storage-v1
-      - main
-    paths:
-      - 'plugins/business-growth-advisor/server/**'
-      - '.github/workflows/bga-vps-validation.yml'
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
-  group: bga-vps-validation
+  group: bga-restricted-staging
   cancel-in-progress: false
 
 jobs:
   validate:
-    # Dedicated self-hosted runner must be registered with ALL these labels.
-    # Do not assign this runner to untrusted/public repositories.
-    runs-on: [self-hosted, linux, x64, bga-staging]
-    timeout-minutes: 15
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'Smartwebadvisors-com/swa-plugin-marketplace'
+    environment: bga-staging
+    runs-on:
+      group: bga-staging
+      labels: bga-staging
+    timeout-minutes: 5
     steps:
       - name: Check dedicated runner identity
         shell: bash
@@ -35,18 +25,6 @@ jobs:
           test "$(id -un)" = "bga_runner"
           test ! -r /etc/bga/bga.env
           test ! -w /opt/bga/repository
-      - name: Check out requested revision (read-only runner workspace)
-        uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - name: Run regression tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m venv "$RUNNER_TEMP/bga-ci-venv"
-          "$RUNNER_TEMP/bga-ci-venv/bin/pip" install -r plugins/business-growth-advisor/server/requirements.txt
-          "$RUNNER_TEMP/bga-ci-venv/bin/python" -m unittest discover -s plugins/business-growth-advisor/server -p 'test_*.py' -v
-          "$RUNNER_TEMP/bga-ci-venv/bin/python" -m py_compile plugins/business-growth-advisor/server/deploy_preflight.py
       - name: Read-only host staging diagnostics
         shell: bash
         run: |
@@ -76,10 +54,10 @@ jobs:
           else
             echo "- BGA API service: inactive" >> "$GITHUB_STEP_SUMMARY"
           fi
-          if python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",8765)); s.close()' 2>/dev/null; then
-            echo "- Loopback port 8765: available" >> "$GITHUB_STEP_SUMMARY"
+          if systemctl is-active --quiet bga-api.socket; then
+            echo "- BGA loopback socket unit: active" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "- Loopback port 8765: in use" >> "$GITHUB_STEP_SUMMARY"
+            echo "- BGA loopback socket unit: inactive" >> "$GITHUB_STEP_SUMMARY"
           fi
           echo "- Database/Auth0 secrets and backups: not accessed (privileged checks remain separate)" >> "$GITHUB_STEP_SUMMARY"
       - name: Inspect sanitized privileged preflight report (if installed)
@@ -132,7 +110,7 @@ jobs:
                   if not path.is_file() or path.stat().st_size > 4096:
                       raise ValueError("missing or oversized report")
                   result = json.loads(path.read_text())
-                  if result.get("check") != "hostinger PostgreSQL synthetic integration":
+                  if not isinstance(result, dict) or result.get("check") != "hostinger PostgreSQL synthetic integration":
                       raise ValueError("unexpected report type")
                   if result.get("status") not in ("PASS", "FAIL"):
                       raise ValueError("unexpected status")
