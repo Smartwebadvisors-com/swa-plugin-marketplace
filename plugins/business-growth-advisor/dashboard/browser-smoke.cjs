@@ -4,7 +4,8 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
-const root = __dirname;
+const root = process.argv[2] ? path.resolve(process.argv[2]) : __dirname;
+const production = fs.readFileSync(path.join(root,"index.html"),"utf8").includes('data-bga-environment="production"');
 const record = {schema_version:2,client_id:"synthetic-browser-client",profile:{business_name:"Synthetic Browser Client"},intake:{primary_challenge:"Unverified lead follow-up",capacity:"Unknown"}};
 let saved = null;
 let version = 1;
@@ -36,6 +37,16 @@ const server = http.createServer((req,res)=>{
   assert.equal(await page.title(),"Business Growth Advisor");
   assert.equal(await page.locator("#clients-panel").isVisible(),false);
   assert.equal(await page.locator("#login-button").isVisible(),true);
+  const authorization = page.waitForRequest("https://dev-qh3bxdit2ii2d1r0.us.auth0.com/authorize?*");
+  await page.route("https://dev-qh3bxdit2ii2d1r0.us.auth0.com/authorize?*",route=>route.fulfill({status:200,body:"Synthetic authorization"}));
+  await page.locator("#login-button").click();
+  const login = new URL((await authorization).url()).searchParams;
+  assert.equal(login.get("client_id"), production ? "hjdP1pOm3UN3A7NCLLZUcbTgeVmS1xNm" : "yPg2TDLTDZJ9bLoPrli3dZGR298Su3ff");
+  assert.equal(login.get("audience"), production ? "https://advisor.smartwebadvisors.com/api" : "https://api.smartwebadvisors.com/bga");
+  assert.equal(login.get("connection"), production ? "bga-production-google" : null);
+  assert.equal(login.get("redirect_uri"), base+"/callback");
+  assert.equal(login.get("code_challenge_method"), "S256");
+  await page.goto(base);
   // Synthetic OAuth callback exercises browser PKCE state handling, not live Auth0.
   await page.route("https://dev-qh3bxdit2ii2d1r0.us.auth0.com/oauth/token",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({access_token:"synthetic-browser-token",expires_in:3600})}));
   await page.evaluate(()=>{sessionStorage.setItem("bga_oauth_state","synthetic-state");sessionStorage.setItem("bga_pkce_verifier","synthetic-verifier");});
@@ -52,6 +63,6 @@ const server = http.createServer((req,res)=>{
   assert.equal(saved.client_id,record.client_id);
   assert.equal(saved.intake.capacity,"Unknown");
   assert.deepEqual(errors,[]);
-  console.log("PASS: Chromium rendered dashboard, synthetic OAuth callback, authorized client, investigation draft, reviewed save and preservation.");
+  console.log("PASS: Chromium validated "+(production?"production":"staging")+" authorization settings, synthetic OAuth callback, client workflow and reviewed save.");
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});

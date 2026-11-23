@@ -16,16 +16,32 @@ from jsonschema import Draft202012Validator
 
 app = FastAPI(title="BGA Client Storage", docs_url=None, redoc_url=None)
 CLIENT_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+PRODUCTION_AUDIENCE = "https://advisor.smartwebadvisors.com/api"
+OWNER_CLAIMS = {"azp": "OIDC_CLIENT_ID", "sub": "OIDC_OWNER_SUBJECT", "workspace_id": "BGA_OWNER_WORKSPACE"}
 SCHEMA = json.loads((Path(__file__).resolve().parents[1] / "skills/client-workspace/scripts/bga_runtime/client-record.schema.json").read_text())
 VALIDATOR = Draft202012Validator(SCHEMA)
 
 @lru_cache(maxsize=1)
 def config():
     keys = ("DATABASE_URL", "OIDC_ISSUER", "OIDC_AUDIENCE", "OIDC_JWKS_URL")
+    mode = os.getenv("BGA_ACCESS_MODE", "workspace")
+    production = os.getenv("OIDC_AUDIENCE") == PRODUCTION_AUDIENCE
+    if mode not in {"workspace", "owner-only"} or production != (mode == "owner-only"):
+        raise RuntimeError("Production API audience requires owner-only access mode")
+    if mode == "owner-only":
+        keys += tuple(OWNER_CLAIMS.values())
     missing = [k for k in keys if not os.getenv(k)]
     if missing:
         raise RuntimeError("Missing server configuration: " + ", ".join(missing))
-    return {k: os.environ[k] for k in keys}
+    settings = {k: os.environ[k] for k in keys}
+    if mode == "owner-only":
+        try:
+            database = psycopg.conninfo.conninfo_to_dict(settings["DATABASE_URL"])
+        except psycopg.Error:
+            raise RuntimeError("Invalid production database configuration") from None
+        if database.get("dbname") != "bga_production":
+            raise RuntimeError("Owner-only access requires the BGA production database")
+    return settings
 
 @lru_cache(maxsize=1)
 def jwks():
@@ -37,10 +53,15 @@ def identity(authorization: str | None = Header(default=None)):
     try:
         token = authorization[7:]
         key = jwks().get_signing_key_from_jwt(token).key
-        claims = jwt.decode(token, key, algorithms=["RS256"], audience=config()["OIDC_AUDIENCE"], issuer=config()["OIDC_ISSUER"], options={"require":["exp","iss","aud","sub"]})
+        settings = config()
+        claims = jwt.decode(token, key, algorithms=["RS256"], audience=settings["OIDC_AUDIENCE"], issuer=settings["OIDC_ISSUER"], options={"require":["exp","iss","aud","sub"]})
         workspace = claims.get("workspace_id")
         if not isinstance(workspace, str) or not workspace.strip():
             raise HTTPException(403, "Workspace claim required")
+        if settings["OIDC_AUDIENCE"] == PRODUCTION_AUDIENCE and any(
+            claims.get(claim) != settings[key] for claim, key in OWNER_CLAIMS.items()
+        ):
+            raise HTTPException(403, "Owner workspace access required")
         return workspace, claims["sub"], claims
     except jwt.PyJWTError:
         raise HTTPException(401, "Invalid token")

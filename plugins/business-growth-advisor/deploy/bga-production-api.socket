@@ -1,0 +1,9 @@
+[Unit]
+Description=Business Growth Advisor production loopback listener
+
+[Socket]
+ListenStream=127.0.0.1:8766
+Accept=no
+
+[Install]
+WantedBy=sockets.target

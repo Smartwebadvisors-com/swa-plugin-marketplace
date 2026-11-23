@@ -61,6 +61,29 @@ class SignedJWTTests(unittest.TestCase):
     def test_wrong_audience(self):
         self.rejected(self.token({"aud": "wrong-audience"}), 401)
 
+    def test_production_requires_exact_owner_client_and_workspace(self):
+        settings = {
+            "OIDC_ISSUER": ISSUER,
+            "OIDC_AUDIENCE": api.PRODUCTION_AUDIENCE,
+            "OIDC_CLIENT_ID": "production-client",
+            "OIDC_OWNER_SUBJECT": "production-owner",
+            "BGA_OWNER_WORKSPACE": "owner-workspace",
+        }
+        claims = {
+            "aud": [api.PRODUCTION_AUDIENCE, ISSUER + "userinfo"],
+            "azp": "production-client",
+            "sub": "production-owner",
+            "workspace_id": "owner-workspace",
+        }
+        with patch.object(api, "config", return_value=settings):
+            self.assertEqual(api.identity("Bearer " + self.token(claims))[:2],
+                             ("owner-workspace", "production-owner"))
+            for claim in ("azp", "sub", "workspace_id"):
+                with self.subTest(claim=claim):
+                    self.rejected(self.token({**claims, claim: "wrong"}), 403)
+            self.rejected(self.token({**claims, "azp": None}), 403)
+            self.rejected(self.token({**claims, "aud": AUDIENCE}), 401)
+
     def test_wrong_issuer(self):
         self.rejected(self.token({"iss": "https://wrong.example/"}), 401)
 
@@ -80,6 +103,43 @@ class SignedJWTTests(unittest.TestCase):
         claims = {"iss": ISSUER, "aud": AUDIENCE, "sub": "user", "workspace_id": "tenant",
                   "exp": dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5)}
         self.rejected(jwt.encode(claims, key="", algorithm="none"), 401)
+
+
+class ProductionConfigTests(unittest.TestCase):
+    settings = {
+        "DATABASE_URL": "postgresql://example.invalid/bga_production",
+        "OIDC_ISSUER": ISSUER,
+        "OIDC_AUDIENCE": api.PRODUCTION_AUDIENCE,
+        "OIDC_JWKS_URL": ISSUER + "jwks.json",
+        "BGA_ACCESS_MODE": "owner-only",
+    }
+
+    def setUp(self):
+        api.config.cache_clear()
+        self.addCleanup(api.config.cache_clear)
+
+    def test_production_audience_cannot_use_default_workspace_mode(self):
+        with patch.dict("os.environ", {"OIDC_AUDIENCE": api.PRODUCTION_AUDIENCE}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "requires owner-only"):
+                api.config()
+
+    def test_owner_only_mode_rejects_staging_audience(self):
+        with patch.dict("os.environ", {"OIDC_AUDIENCE": AUDIENCE, "BGA_ACCESS_MODE": "owner-only"}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "requires owner-only"):
+                api.config()
+
+    def test_owner_only_mode_requires_owner_binding(self):
+        with patch.dict("os.environ", self.settings, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "OIDC_CLIENT_ID, OIDC_OWNER_SUBJECT, BGA_OWNER_WORKSPACE"):
+                api.config()
+
+    def test_owner_only_mode_rejects_the_staging_database(self):
+        settings = {**self.settings, "DATABASE_URL": "postgresql://example.invalid/bga_clients",
+                    "OIDC_CLIENT_ID": "production-client", "OIDC_OWNER_SUBJECT": "production-owner",
+                    "BGA_OWNER_WORKSPACE": "owner-workspace"}
+        with patch.dict("os.environ", settings, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "requires the BGA production database"):
+                api.config()
 
 
 if __name__ == "__main__":

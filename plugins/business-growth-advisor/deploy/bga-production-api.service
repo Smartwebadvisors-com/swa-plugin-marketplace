@@ -1,0 +1,21 @@
+[Unit]
+Description=Business Growth Advisor owner workspace API
+Requires=bga-production-api.socket
+After=bga-production-api.socket network-online.target postgresql.service
+
+[Service]
+Type=exec
+Sockets=bga-production-api.socket
+User=bga_production_service
+Group=bga_production_service
+WorkingDirectory=/opt/bga-production/current/plugins/business-growth-advisor/server
+EnvironmentFile=/etc/bga/bga-production.env
+ExecStartPre=/opt/bga-production/current/venv/bin/python -I -B -c "import os, sys; sys.path.insert(0, os.getcwd()); import app; app.config(); assert os.environ.get('BGA_ACCESS_MODE') == 'owner-only'"
+ExecStart=/opt/bga-production/current/venv/bin/python -I -B -m uvicorn app:app --app-dir /opt/bga-production/current/plugins/business-growth-advisor/server --fd 3 --no-proxy-headers --no-access-log
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictSUIDSGID=yes
+SocketBindDeny=any
+UMask=0077
