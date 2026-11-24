@@ -13,8 +13,8 @@
     "shortDescription": "Diagnose, price, and grow"
   },
   "name": "business-growth-advisor",
-  "version": "0.7.0",
-  "description": "Consulting workflows for small-business diagnosis, pricing, local market research, and practical growth plans.",
+  "version": "0.8.0",
+  "description": "Consulting workflows for small-business diagnosis, pricing, local market research, and evidence-linked strategic growth plans.",
   "author": {
     "name": "Larry Christman",
     "email": "larry@smartwebadvisors.com"

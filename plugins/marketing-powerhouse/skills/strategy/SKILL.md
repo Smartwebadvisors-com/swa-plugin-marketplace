@@ -21,3 +21,7 @@ When the audience is unknown, broad, or disputed, use ../instructions/references
 ## Offer and conversion review
 For substantial campaigns apply ../campaign-workspace/references/conversion-and-learning.md. Assess offer fit, CTA/destination match, proof, inquiry handling and measurement before recommending more content. Keep uninspected destinations and unknown operational details provisional.
 
+
+## Business Growth Advisor briefs
+
+For a supplied JSON brief with type `business-growth-advisor.marketing-powerhouse-brief` and schema version 1, confirm the client ID and business name match the active brand. Ask before using a brief for a different brand. Retain the approved plan ID and version in the campaign's strategy context. Read the segments, value propositions, positioning, offers, objectives and priorities together with their evidence. Use the stated constraints and preserve the metrics' definitions, baselines and targets when supplied. Treat hypotheses and unknowns as validation needs even when the plan was approved. Review delivery capacity, channels and conversion readiness before preparing campaign assets. Request separate authorization for publication, spend or account changes.

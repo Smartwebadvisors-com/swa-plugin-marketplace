@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 — Strategic Business Planning Edition
+- Added evidence-linked Business Model and Value Proposition Canvases, customer profile, value map, pain and qualification scoring, validation plans and recommendations.
+- Added individual and combined consultant and leadership editions, branded PDF, Markdown and JSON exports.
+- Added workspace-scoped strategic report storage, append-only revisions, optimistic version checks, approval scope, revision recovery and audit history.
+- Added approved Marketing Powerhouse JSON briefs for manual review and a Smart Web Advisors reference with unvalidated segment assumptions marked.
+- Extended automated coverage to signed-token isolation, concurrency, portable export, and synthetic PostgreSQL migration and backup recovery.
+
 ## 0.7.0 — Workflow and report repairs
 - Replaced the shared report body with six distinct report flows; preserved metrics, assumptions, alternatives, source dates and action details.
 - Added canonical schema v2 and lossless v1 read migration; recommendations, calculations and reports now share persistable data.

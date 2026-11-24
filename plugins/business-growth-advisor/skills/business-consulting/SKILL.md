@@ -25,6 +25,7 @@ Answer narrow questions directly. For assessments confirm the business/model, te
 | Delivery and customer experience | ../operations-capacity/SKILL.md and ../customer-retention/SKILL.md |
 | Tools and automation fit | ../business-tools-ai/SKILL.md |
 | Test, plan and review | ../improvement-experiments/SKILL.md, ../growth-action-plan/SKILL.md, ../performance-accountability/SKILL.md |
+| Strategic canvases, customer validation and marketing briefs | ../strategic-business-planning/SKILL.md |
 | Client records and reports | ../client-workspace/SKILL.md and ../consulting-deliverables/SKILL.md |
 
 ## Execute consistently
