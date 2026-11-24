@@ -1,6 +1,6 @@
 # BGA storage API — staging implementation
 
-This code is committed for review only. **It has not been deployed or tested against Hostinger.** Run only with synthetic data until security, backup, and tenant isolation tests pass.
+Use synthetic data for staging acceptance. See [Strategic reports API](STRATEGIC_REPORTS.md) for the 0.8.0 contract, migration, authorization, and backup recovery plan.
 
 ## Required access / configuration
 - Hostinger VPS administrative access (provide access through a secure deployment mechanism; never paste passwords into ChatGPT).
@@ -13,7 +13,7 @@ This code is committed for review only. **It has not been deployed or tested aga
 Set DATABASE_URL, OIDC_ISSUER, OIDC_AUDIENCE and OIDC_JWKS_URL in protected server secrets. Never commit credentials or client data.
 
 ## Staging installation outline
-1. Provision PostgreSQL with least-privilege service user; apply schema.sql.
+1. Provision PostgreSQL with least-privilege service user; apply schema.sql and the documented migrations in order.
 2. Create a virtual environment and install requirements.txt.
 3. Configure HTTPS reverse proxy, authentication provider, rate limits, request size limits and firewall.
 4. Launch with `uvicorn app:app --host 127.0.0.1 --port 8000` from this directory using protected environment secrets.
@@ -22,4 +22,4 @@ Set DATABASE_URL, OIDC_ISSUER, OIDC_AUDIENCE and OIDC_JWKS_URL in protected serv
 7. Only then configure an authenticated ChatGPT tool and run new-conversation recovery.
 
 ## Known preproduction gaps
-No deployment, host configuration, end-to-end tests, plugin connector or operational backup is included. Authentication assumes an external trusted OIDC provider. Before production, add request size/rate limits, tenant isolation tests, migration strategy, and full canonical runtime validation beyond JSON Schema.
+Before production verify the Hostinger setup, reverse-proxy request size and rate limits, signed Auth0 acceptance, trusted workspace assignment, encrypted off-host backup and restore, and the intended client access mechanism. See [the staging runbook](../deploy/README.md).

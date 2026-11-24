@@ -4,7 +4,7 @@
     "email": "larry@smartwebadvisors.com",
     "name": "Larry Christman"
   },
-  "description": "Consulting workflows for small-business diagnosis, pricing, local market research, and practical growth plans.",
+  "description": "Consulting workflows for small-business diagnosis, pricing, local market research, and evidence-linked strategic growth plans.",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -47,5 +47,5 @@
     "food production"
   ],
   "name": "business-growth-advisor",
-  "version": "0.7.0"
+  "version": "0.8.0"
 }

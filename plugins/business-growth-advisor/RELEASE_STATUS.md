@@ -1,7 +1,7 @@
-# Release status and evidence — v0.7.0
+# Release candidate status — 0.8.0
 
-This release repairs the product audit findings using the existing twenty skill names. It adds distinct complete reports, shared schema-v2 data, one repeatable local operation interface, a portable intake form and stronger evaluation evidence requirements. Existing service and food capabilities are retained.
+The repository manifests identify the Strategic Business Planning Edition as 0.8.0. GitHub validation runs and the release PR carry the current technical results. Earlier release validation and live-evaluation files are historical.
 
-Account activation is verified by the plugin update result and current release/source read-back, not by this document. Package technical checks, actual selected-plugin conversational reviews and real-client outcomes are separate categories. See VALIDATION.md, WORKFLOW_TEST_RESULTS.json and LIVE_EVALUATION_STATUS.json for the recorded evidence at packaging time. Earlier release documents retain their historical context.
+GitHub Actions reported that the required `bga-staging` runner group was unavailable when the existing read-only workflow was dispatched on main. The new release requires the reviewed staging migration, dependency setup, a private deploy and fresh authenticated acceptance on Hostinger. Account activation and production routing require separate authorization and verification.
 
-The runtime uses host capabilities when available; it does not deploy a remote tool server, grant external-account access or activate automatic durable memory. Available operations and limits are stated by the capabilities operation. Do not claim connected services or live tests from package contents.
+See [strategic report deployment and recovery](server/STRATEGIC_REPORTS.md) and [the failed staging diagnostic](https://github.com/Smartwebadvisors-com/swa-plugin-marketplace/actions/runs/45381363713).

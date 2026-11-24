@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from contextlib import contextmanager
 from functools import lru_cache
@@ -13,6 +14,10 @@ import psycopg
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from jwt import PyJWKClient
 from jsonschema import Draft202012Validator
+
+# Share document validation and rendering with the local plugin runtime.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/client-workspace/scripts'))
+from strategic_routes import routes as strategic_routes
 
 app = FastAPI(title="BGA Client Storage", docs_url=None, redoc_url=None)
 CLIENT_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -151,3 +156,6 @@ def history(client_id: str, principal=Depends(read_clients)):
         if not cur.fetchone(): raise HTTPException(404,"Client not found")
         cur.execute("SELECT actor_id,operation,old_version,new_version,created_at FROM client_audit WHERE workspace_id=%s AND client_id=%s ORDER BY id",(workspace,client_id))
         return [{"actor":r[0],"operation":r[1],"old_version":r[2],"new_version":r[3],"at":r[4].isoformat()} for r in cur.fetchall()]
+
+
+app.include_router(strategic_routes(db, read_clients, write_clients, require_scope("approve:strategic-reports")))

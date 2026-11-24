@@ -93,6 +93,10 @@ Only the three exact BGA helper invocations should be allowed. Run the manual **
 
 4. If `prepare` blocks, review dirty files or branch divergence, check the checkout credential, or update the dedicated venv and recorded blob after reviewing dependency changes. If `main` advanced while a job was pending, review the new SHA and dispatch again. After a failed update, keep staging stopped and prepare a reviewed corrective commit or revert on `main`. For a reviewed unit or helper update, stop both staging units, back up the installed BGA files in root-private storage, and repeat the bundle installation using the approved revision. Then run `prepare` twice and review the inactive state before starting. If the helper rejects unit drift during an emergency, have the administrator inspect the units and stop them directly. Keep migrations and restores out of the deployment workflow.
 
+## Strategic planning migration
+
+For 0.8.0, follow the [strategic reports migration](../server/STRATEGIC_REPORTS.md#migration-recovery-and-rollback) before preparing the reviewed release. The staging service requires the approved ReportLab dependency and updated requirements blob. A database administrator applies the additive migration and grants read/insert privileges to the service role through the established database access path.
+
 ## Release gates
 
 A loopback health response proves startup only. Before any proposal for external routing, record evidence for real Auth0-issued access tokens, rejected unauthorized and invalid tokens, and cross-workspace CRUD isolation with two trusted test identities. Verify database and role isolation, encrypted off-host retention and a test restore into a disposable database, and review host permissions, logs, TLS, request limits and monitoring. Use [the Phase 2 release gates](../server/PHASE2_RELEASE_GATES.md) to record the evidence. Public routing and production activation require separate approval and changes.

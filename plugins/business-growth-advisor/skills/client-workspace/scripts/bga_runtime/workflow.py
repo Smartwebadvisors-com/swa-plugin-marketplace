@@ -22,6 +22,8 @@ def capability_status():
     return {'python_runtime': True, 'csv': True, 'xlsx': importlib.util.find_spec('openpyxl') is not None,
             'model_families': ['general', 'service', 'food', 'unit_economics'],
             'local_records': True, 'markdown_reports': True,
+            'strategic_reports': importlib.util.find_spec('jsonschema') is not None,
+            'strategic_pdf': all(importlib.util.find_spec(name) is not None for name in ('jsonschema', 'reportlab')),
             'durable_host_storage': 'Requires an available host storage tool and successful save; not performed by this runtime',
             'research': 'Requires available host browsing or supplied sources',
             'native_remote_tools': False, 'background_monitoring': False}
@@ -160,6 +162,30 @@ def execute(request):
         return ingest(request)
     if operation == 'calculate':
         return calculate(request)
+    if operation == 'strategic_report':
+        try:
+            from bga_runtime import strategic
+        except ModuleNotFoundError as exc:
+            if exc.name != 'jsonschema':
+                raise
+            raise ValueError('Strategic reports require jsonschema; install the package server requirements') from exc
+        record = normalize_record(request.get('record'))
+        key = client_key(record.get('client_id'))
+        report = strategic.validate(request.get('report'), key)
+        kind = request.get('kind', 'combined')
+        edition = request.get('edition', 'consultant')
+        result = {'report': report, 'scores': strategic.scores(report),
+                  'report_markdown': strategic.markdown(report, kind, edition), 'save_status': 'not saved'}
+        if request.get('include_pdf') is True:
+            import base64
+            try:
+                from bga_runtime import strategic_pdf
+            except ModuleNotFoundError as exc:
+                if exc.name != 'reportlab':
+                    raise
+                raise ValueError('PDF rendering requires ReportLab; install the package server requirements') from exc
+            result['pdf_base64'] = base64.b64encode(strategic_pdf.render(report, kind, edition)).decode('ascii')
+        return result
     if operation == 'report':
         record = normalize_record(request.get('record'))
         renderer = module('renderer', 'skills/consulting-deliverables/scripts/render_report.py')

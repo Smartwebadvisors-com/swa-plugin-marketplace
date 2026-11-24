@@ -1,4 +1,4 @@
-# Shared workflow runtime — v0.7.0
+# Shared workflow runtime
 
 Use one canonical schema-v2 JSON client record from intake through analysis, reports and review. It preserves recommendations, metrics, assumptions, model inputs/outputs, source references, market observations, actions, decisions and meeting/plan sections. Unknowns remain null/explicit. Old schema-v1 records are normalized in memory without discarding sections/history; writing advances the observed local version under the existing guard. The local counter is distinct from a durable provider's version.
 
@@ -13,6 +13,7 @@ When Python is available, run `python3 skills/client-workspace/scripts/bga_runti
 | ingest | record, path, explicit mapping | Normalized rows, provenance/issues and updated draft sources/evidence |
 | calculate | record, input, calculation_id; optional source_refs/label/limitations/context_exception | Executed calculator result plus input, context, sources and assumptions retained in draft |
 | report | record; optional kind/mode | One of six distinct Markdown reports and readiness |
+| strategic_report | record, report; optional kind, edition and include_pdf=true | Validated portable report JSON, rubric inputs/scores, Markdown and optional base64 PDF |
 | save | record, external local root, create=true for new record or expected_version for update; optional decision | Guarded local save and resulting version; not durable host save |
 | resume | root, client_id | Current validated local record, ready for further review |
 
@@ -38,3 +39,7 @@ The final handoff records which actions actually ran: import/readiness, calculat
 
 ## User-facing intake
 Open skills/industry-intake/assets/intake.html locally for a five-part quick form and optional industry-specific follow-up. It supports a portable JSON draft and existing record import, sends no network requests and auto-saves nothing. Keep the exported JSON securely and supply it to the advisor for validation. The form's serialization checks use a DOM stub; live visual/browser tests are a separate evidence category.
+
+## Strategic planning reports
+
+`strategic_report` accepts a canonical client record and a matching [strategic report document](strategic-report.schema.json). Install `jsonschema` for validation and `reportlab` for PDF export using the server requirements. For PDF output, decode `pdf_base64` into a .pdf file and inspect it. Select a report kind and leadership or consultant edition using the [API report conventions](../../../../server/STRATEGIC_REPORTS.md). The operation leaves the canonical record unchanged. Use the authenticated storage API to save, approve or restore a version and export an approved marketing brief.
