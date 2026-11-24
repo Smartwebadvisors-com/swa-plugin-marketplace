@@ -1,8 +1,9 @@
 /* Auth0 SPA authorization code + PKCE. No client secret or tokens in persistent storage. */
 "use strict";
 const AUTH_DOMAIN="dev-qh3bxdit2ii2d1r0.us.auth0.com";
-const CLIENT_ID="yPg2TDLTDZJ9bLoPrli3dZGR298Su3ff";
-const AUDIENCE="https://api.smartwebadvisors.com/bga";
+const production = document.documentElement.dataset.bgaEnvironment === "production";
+const CLIENT_ID = production ? "hjdP1pOm3UN3A7NCLLZUcbTgeVmS1xNm" : "yPg2TDLTDZJ9bLoPrli3dZGR298Su3ff";
+const AUDIENCE = production ? "https://advisor.smartwebadvisors.com/api" : "https://api.smartwebadvisors.com/bga";
 const CALLBACK=window.location.origin+"/callback";
 const API_BASE=window.location.origin+"/api";
 const encoder=new TextEncoder();
@@ -19,6 +20,7 @@ async function login(){
  sessionStorage.setItem("bga_pkce_verifier",verifier);sessionStorage.setItem("bga_oauth_state",state);
  const url=new URL("https://"+AUTH_DOMAIN+"/authorize");
  for(const [key,value] of Object.entries({response_type:"code",client_id:CLIENT_ID,redirect_uri:CALLBACK,scope:"openid profile email read:clients write:clients",audience:AUDIENCE,code_challenge_method:"S256",code_challenge:await challenge(verifier),state}))url.searchParams.set(key,value);
+ if (production) url.searchParams.set("connection", "bga-production-google");
  location.assign(url.toString());
 }
 async function callback(){
@@ -32,7 +34,17 @@ async function callback(){
  if(!response.ok)throw new Error("Token exchange failed ("+response.status+")");
  const result=await response.json();if(!result.access_token||!result.expires_in)throw new Error("Incomplete authentication response");
  accessToken=result.access_token;tokenExpiry=Date.now()+result.expires_in*1000;
- history.replaceState({},"",location.origin+"/");setAuthenticated(true);show("Signed in. Loading authorized clients…");await loadClients();
+ history.replaceState({},"",location.origin+"/");
+ show("Signed in. Loading authorized clients…");
+ try {
+  await loadClients();
+  if (accessToken) setAuthenticated(true);
+ } catch (error) {
+  accessToken = null;
+  tokenExpiry = 0;
+  setAuthenticated(false);
+  throw error;
+ }
 }
 async function loadClients(){
  if(!accessToken||Date.now()>=tokenExpiry){accessToken=null;setAuthenticated(false);show("Your session expired. Sign in again.");return;}
@@ -163,4 +175,4 @@ document.getElementById("assessment-form").addEventListener("submit",saveAssessm
 document.getElementById("suggest-assessment").addEventListener("click",suggestAssessment);
 if(location.pathname==="/callback")callback().catch(e=>{history.replaceState({},"",location.origin+"/");show(e.message);});
 else if(new URLSearchParams(location.search).has("code")){history.replaceState({},"",location.origin+"/");show("Unexpected authentication response path.");}
-else show("Sign in to access your consulting workspace.");
+else show(production ? "Sign in with your work Google account." : "Sign in to access your consulting workspace.");
