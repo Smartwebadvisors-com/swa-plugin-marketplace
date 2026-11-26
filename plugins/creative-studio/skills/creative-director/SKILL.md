@@ -11,3 +11,6 @@ Inspect actual output using references/acceptance.md. Revise blocking defects wi
 
 ## Advanced orchestration
 Read references/specialists.md for selected disciplines and references/evaluation.md for release decisions. Classify the requested output first; select only relevant specialists, resolve conflicting constraints in favor of explicit requirements, then produce a single coordinated brief. Record routing and QA evidence for evaluation requests. For a collection, establish shared visual rules and distinct subject concepts before producing individual assets. Do not generate unsolicited variants.
+
+## Internal production mode
+Use native ChatGPT tools when available; no external API, server, paid runner or publishing is required. Read references/internal-production.md for commercial artwork, collection, editing, print and handoff workflows. Use real-project QA and label unverified capabilities. Do not claim the 45-run benchmark passed. Ask only for missing material requirements.
