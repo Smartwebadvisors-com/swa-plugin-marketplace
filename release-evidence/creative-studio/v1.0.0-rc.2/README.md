@@ -9,6 +9,7 @@ Prepared November 26, 2026, Eastern time. **Hold for private ChatGPT host accept
 - [Acceptance ledger](acceptance-ledger.json), [regression transcript](offline-tests.txt), and local print runs [1](print-1.json), [2](print-2.json), and [3](print-3.json)
 - [Frozen synthetic fixture pack and local smoke results](benchmark-fixtures) and [standalone image smoke and correction report](native-smoke)
 - [Host acceptance kit](swa-creative-studio-rc2-host-acceptance.zip) and [run instructions](HOST-ACCEPTANCE.md)
+- [Exact live v0.9.0 source snapshot](swa-creative-studio-live-v0.9.0-source.zip) and [live baseline comparison](live-baseline-verification.json)
 - [RC.1 report](../v1.0.0-rc.1) for earlier changes and defect history
 
 ## Acceptance and defects
@@ -31,6 +32,8 @@ The authorized cumulative limit is USD 10.00. This development effort made zero 
 
 ## Release gate and rollback
 
-The remaining blocker is a validation path for the existing private ChatGPT plugin. Plugin discovery did not return its editable account ID and the previously inspected browser session was signed out. The package has passed local validation. Installed version and release ID, guardable update workflow, and behavior of the installed candidate still require verification. The 42 remaining acceptance cases include native visual tasks and motion planning. The four previously blocked fixture scenarios now have frozen synthetic inputs ready for those runs.
+The [existing private ChatGPT plugin](https://chatgpt.com/plugins/Plugin_1cef00a6d6248191a3936a14f91f7484) was verified through Plugin Creator. Its active v0.9.0 release is `pluginrel_6b07a807663c819180628cb2a76316f9`. All 12 live files were captured for rollback. The candidate retains every live file and changes only the version fields in the manifest pair. The GitHub baseline's compatibility manifest had an older version field than the live release.
+
+The remaining blocker is a predeployment ChatGPT preview for RC.2. The available Plugin Creator connector supports updating the existing plugin and reading its releases. It exposes no draft, preview or candidate invocation operation. The 42 remaining acceptance cases include native visual tasks and motion planning. The four previously blocked fixture scenarios now have frozen synthetic inputs ready for those runs.
 
 The [v0.9.0 branch](https://github.com/Smartwebadvisors-com/swa-plugin-marketplace/tree/creative-studio/v0.9.0/plugins/creative-studio) remains the source rollback at `ec8889b4d29ab486575710af01addd6813c22962`. The [RC.1 branch](https://github.com/Smartwebadvisors-com/swa-plugin-marketplace/tree/creative-studio/v1.0.0-rc.1/plugins/creative-studio) preserves the prior candidate. Deployment and account state changes were withheld.

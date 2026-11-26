@@ -4,7 +4,7 @@ The run kit has 42 pending ChatGPT runs, prompts, scoring limits, frozen files a
 
 ## Start with the existing private plugin
 
-Resolve the exact backend plugin ID and verify its audience, active release ID and permission to edit. Keep a record of v0.9.0 or any newer working release visible in that account. Verify the existing identity and rollback release before any guarded change. Identify an approved host preview or testing path for the same candidate and plugin identity. The live release is eligible for deployment after the acceptance gate clears.
+Plugin Creator verified the [private SWA Creative Studio plugin](https://chatgpt.com/plugins/Plugin_1cef00a6d6248191a3936a14f91f7484) at v0.9.0 and active release `pluginrel_6b07a807663c819180628cb2a76316f9`. The exact live source is archived with the RC.2 evidence. Recheck the release ID before any guarded change. A host preview or testing path for RC.2 is still required. The available connector exposes no preview or draft operation. The live release is eligible for deployment after the acceptance gate clears.
 
 Run all pending slots in the queue in independent ChatGPT conversations using the candidate. Use the prompts as provided and attach the listed source files for the fixture-dependent cases. Record the actual tool, installed candidate version and execution identifier. Keep collection outputs together. Preserve initial artifacts when a run needs correction.
 

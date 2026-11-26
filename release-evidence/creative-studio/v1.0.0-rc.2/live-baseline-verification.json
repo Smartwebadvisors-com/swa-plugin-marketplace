@@ -1,0 +1,54 @@
+{
+  "version": "0.9.0",
+  "current_release_id": "pluginrel_6b07a807663c819180628cb2a76316f9",
+  "private_workspace_plugin": true,
+  "plugin_id": "Plugin_1cef00a6d6248191a3936a14f91f7484",
+  "live_archive_type": "Reconstructed from all readable current release files",
+  "live_files": {
+    ".codex-plugin/plugin.json": "feb6f81c3be5b31e62c2113338f2f7b3edf8eaba3812f64409ffb7c8d6c0ab51",
+    "plugin.json": "b91ee6fb28177001b6ae7340e83b5fa6e50d3fd6d4ac32c052a821dfd77ae351",
+    "skills/creative-director/SKILL.md": "c8f521aa6cc44830bd9a899080471f7970c826fe677d82c047d46d471b9fc354",
+    "skills/creative-director/agents/openai.yaml": "ed1dde5e999ab44e07117e4e6fe3b978577913ac51fb0e209815f4d11476c784",
+    "skills/creative-director/references/acceptance.md": "884f86cf1e8ac26eb5e39688ae07b949c346640b8c746f4e0cefe4e7f240a3b7",
+    "skills/creative-director/references/commercial-suite.md": "2c1e741f54a23e5bd892d89cbc2c4c74effbd8ef07659777846b347dff582eb0",
+    "skills/creative-director/references/evaluation.md": "e790cb41b2bc63622efb02687e6dfe0b60b53e0b3f8c41b88477655e713984fa",
+    "skills/creative-director/references/internal-production.md": "f8b527ba5e2fd33d2e841444583867d6098c079979bc85340c56693effa4b592",
+    "skills/creative-director/references/production.md": "e22e937162f686da7775f9d18749926039bc93e31ffae9fdae0c8a69c8c7158c",
+    "skills/creative-director/references/specialists.md": "0b7a7ada682311634d5ee34cf6c8d0113402f76049cf5eb85d844546d9ba11ba",
+    "skills/creative-director/references/test-manifest.json": "35394270a52507dd93170da6b6b1afebba0a88747b1b2f09d601ea520f51adba",
+    "skills/creative-director/scripts/print_size.py": "f02354513bd86e9ca813aab5fbf3d1826d636fd7485362e354d513d907177163"
+  },
+  "candidate": {
+    "version": "1.0.0-rc.2",
+    "omitted_live_paths": [],
+    "modified_live_paths": [
+      ".codex-plugin/plugin.json",
+      "plugin.json",
+      "skills/creative-director/SKILL.md",
+      "skills/creative-director/references/evaluation.md"
+    ],
+    "new_paths": [
+      "evaluation/README.md",
+      "evaluation/acceptance_manager.py",
+      "evaluation/budget_guard.py",
+      "evaluation/fixtures.json",
+      "evaluation/live_preflight.py",
+      "evaluation/package_candidate.py",
+      "evaluation/requirements.txt",
+      "evaluation/reservation.py",
+      "evaluation/run_print_benchmark.py",
+      "evaluation/runner.py",
+      "evaluation/test_acceptance_manager.py",
+      "evaluation/test_budget_guard.py",
+      "evaluation/test_production.py",
+      "evaluation/test_reservation.py",
+      "evaluation/test_runner.py",
+      "skills/creative-director/references/inspectors.md",
+      "skills/creative-director/references/operations.md",
+      "skills/creative-director/scripts/job_assets.py",
+      "skills/creative-director/scripts/studio_image.py"
+    ],
+    "manifest_changes": "Only version differs in both manifests"
+  },
+  "rollback_zip_sha256": "6eae6b3467dbb11f996a42753ba6db2ef88c80087dff72e755a4cc062c5c014e"
+}
