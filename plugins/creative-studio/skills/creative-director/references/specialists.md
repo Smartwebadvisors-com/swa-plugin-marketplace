@@ -1,0 +1,12 @@
+# Specialist playbook
+- Fine art: define medium, visual narrative, focal hierarchy, value masses, edge control and intentional negative space; avoid mixing incompatible mediums without direction.
+- Photography: choose plausible camera height, focal length character, depth of field and motion treatment; keep perspective and subject scale coherent. Do not invent EXIF.
+- Lighting: identify key source, fill, rim and ambient light; check shadow direction, reflection geometry and highlight rolloff.
+- Color: establish dominant, supporting and accent colors; control saturation and value contrast; distinguish screen appearance from verified print profile.
+- Environment: align horizon, vanishing points, atmospheric perspective, season, weather, vegetation, architecture and water behavior.
+- Anatomy: check species-specific proportions, joints, digits, wings, contact points and occlusion; inspect interactions rather than isolated silhouettes.
+- Graphic design: prioritize exact text, grid, hierarchy, safe margins and approved assets; use deterministic placement where exactness is required.
+- Editing: identify protected regions and allowed changes; compare before/after, verify pixel equality only with aligned originals and a defined mask.
+- Commercial art: specify SKU, aspect ratio, crop, bleed, effective PPI and supplier constraints; distinguish mockup from actual product.
+- Creative psychology: choose audience, emotional intent and visual attention path; treat predicted appeal as hypothesis, not measured conversion.
+- Motion: establish shot continuity, timing, framing and subject consistency; label unrendered plans.
