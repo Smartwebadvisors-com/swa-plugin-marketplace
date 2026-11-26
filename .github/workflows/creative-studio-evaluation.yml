@@ -1,0 +1,25 @@
+name: Creative Studio offline evaluation
+on:
+  pull_request:
+    paths:
+      - 'plugins/creative-studio/**'
+      - '.github/workflows/creative-studio-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate ledger and validate
+        working-directory: plugins/creative-studio/evaluation
+        run: |
+          python3 runner.py --output ledger.json
+          python3 -m unittest discover -p 'test_*.py'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: creative-studio-offline-ledger
+          path: plugins/creative-studio/evaluation/ledger.json
+          retention-days: 7
