@@ -23,11 +23,14 @@ jobs:
       - name: Generate ledger and validate
         working-directory: plugins/creative-studio/evaluation
         run: |
-          python3 runner.py --output ledger.json
+          python3 runner.py --output "${RUNNER_TEMP}/creative-studio-ledger.json"
           python3 -m unittest discover -p 'test_*.py'
           python3 package_candidate.py "${RUNNER_TEMP}/creative-studio.zip"
+          if [ "${GITHUB_REF}" = refs/heads/creative-studio/v1.0.0-rc.1 ]; then
+            cmp "${RUNNER_TEMP}/creative-studio.zip" ../../release-evidence/creative-studio/v1.0.0-rc.1/swa-creative-studio-v1.0.0-rc.1.zip
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: creative-studio-offline-ledger
-          path: plugins/creative-studio/evaluation/ledger.json
+          path: ${{ runner.temp }}/creative-studio-ledger.json
           retention-days: 7

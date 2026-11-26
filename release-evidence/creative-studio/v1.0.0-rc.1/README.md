@@ -35,6 +35,7 @@ The original scenario set and prompts were retained. The manager stores separate
 | No deterministic check compared protected pixels, including alpha | Added mask- and profile-aware comparison and allowed-region compositing. Regression tests detect changes in protected RGB and alpha values and reject mismatched canvases and invalid masks. |
 | Print alpha checks initially included pixels cropped away and allowed a transparent JPEG spec | Restricted checks to the crop and made a transparency/JPEG conflict fail preflight. Both cases pass regression testing. |
 | The package validator initially interpreted punctuation after a Markdown reference as part of a filename | Restricted the reference matcher to known file extensions and validated the rebuilt archive and extracted suite. |
+| The first CI build included its generated planning ledger in the ZIP | Moved the planning output to runner temporary storage and added a byte comparison against the backed-up candidate. |
 | Commercial use records and job path checks were missing | Added source and permission hashes, use scoping, expiry review and confined paths. Tests cover scope mismatch, tampered permission evidence and path traversal. |
 
 The change keeps the previous skill ID, production playbooks, original print helper and budget primitives. It adds local CPU workflows and introduces no service. Native fine-art and reconstructive-restoration quality, approval of real commercial rights, vendor production proofs, and execution inside the intended ChatGPT host remain unverified.
