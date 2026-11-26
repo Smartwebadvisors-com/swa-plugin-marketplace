@@ -1,0 +1,13 @@
+# Unified commercial studio
+## Artwork and collections
+Establish a collection ID, medium, palette, lighting, aspect ratios, recurring motifs and exclusions. Record a style reference and per-piece brief. Vary subject and composition deliberately; inspect each piece against the shared brief. Do not imply exclusivity or copyright registration. Record source permissions and human contributions; flag unresolved rights before commercial release.
+## Merchandise
+For each SKU record supplier, product, decoration method, printable area, file format, color requirements, minimum line width and safe area. Separate artwork master, production derivative and mockup. Inspect actual alpha channel for transparent designs, text spelling, edge halos and legibility at intended size. For embroidery require vendor digitization proof; do not equate raster art with stitch files. Do not invent vendor requirements or label an unverified proof production-ready.
+## Selective editing
+Keep original unchanged. Record permitted changes and protected areas. Compare aligned original and output with an explicit mask when exact preservation is required. If no mask or alignment is available mark exact preservation NOT VERIFIED. Inspect boundaries, lighting, shadows and geometry. Never represent a regenerated face as pixel-identical.
+## Print and export
+Calculate target pixels from trim plus specified bleed and PPI. Check effective PPI after crop, not metadata alone. Record actual pixel dimensions, crop, bleed, safe area, file format, alpha and embedded profile if inspectable. Resampling cannot guarantee recovered detail. Do not convert color profiles without the intended supplier profile. Provide proof and production file separately only when requested and supported.
+## Marketing Powerhouse handoff
+Accept a brief containing client, brand, approved asset identifiers, audience, channel, objective, exact copy, CTA, dimensions, rights and restrictions. Flag missing essential inputs; infer routine visual preferences. Return a manifest with brief ID, asset filenames or actual identifiers, dimensions, format, revision, QA status, unresolved requirements and usage notes. Do not claim automatic cross-plugin transfer or storage.
+## Release and autonomous execution
+Complete requested production, inspection and up to two corrective attempts within available tools. Preserve first-pass evidence. Stop on material ambiguity, missing rights or credentials, unauthorized spending or irreversible changes. Do not request routine approval. For development assignments preserve rollback, validate packages and verify deployment when tools permit; do not claim work continues after the session. Use existing evaluation protocol; report NOT RUN for missing evidence.
