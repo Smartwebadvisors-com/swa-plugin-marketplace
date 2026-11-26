@@ -72,6 +72,30 @@ def restore(source, damage):
     return repaired
 
 
+def lift_shadows(source, allowed, lift, feather):
+    """Apply a bounded warm-neutral shadow lift to an authorized region."""
+    if source.mode not in {"RGB", "RGBA"}:
+        raise ValueError("Use an RGB or RGBA working copy for tonal adjustments")
+    if not 1 <= lift <= 32 or not 0 <= feather <= 32:
+        raise ValueError("Use a lift between 1 and 32 and feather between 0 and 32 pixels")
+    hard = mask_for(allowed, source.size)
+    blend = hard
+    if feather:
+        interior = hard.filter(ImageFilter.MinFilter(2 * feather + 1))
+        if not interior.getbbox():
+            raise ValueError("Reduce feathering to fit the allowed region")
+        blend = ImageChops.multiply(hard, interior.filter(ImageFilter.GaussianBlur(feather / 3)))
+    rgb = source.convert("RGB")
+    # Keep midtones and highlights fixed. Brighten the deepest shadow values
+    # most strongly, applying the same increment to all three color channels.
+    delta = rgb.convert("L").point(lambda value: round(lift * max(0, 1 - value / 128)))
+    adjustment = ImageChops.multiply(delta, blend)
+    result = Image.merge("RGB", tuple(ImageChops.add(channel, adjustment) for channel in rgb.split()))
+    if source.mode == "RGBA":
+        result.putalpha(source.getchannel("A"))
+    return result
+
+
 def print_spec(image, spec):
     width, height = spec["trim_inches"]
     left, top, right, bottom = spec["bleed_inches"]
@@ -160,12 +184,16 @@ def main():
         "verify-outside": ("source", "candidate", "mask"),
         "edit": ("source", "candidate", "mask", "output"),
         "restore": ("source", "mask", "output"),
+        "lift-shadows": ("source", "mask", "output"),
         "preflight": ("source", "spec"),
         "proof": ("source", "spec", "output"),
     }.items():
         command = commands.add_parser(action)
         for name in parameters:
             command.add_argument(name)
+        if action == "lift-shadows":
+            command.add_argument("--lift", type=int, default=12)
+            command.add_argument("--feather", type=int, default=8)
     args = parser.parse_args()
     try:
         scope = job_path(*args.job) if args.job else None
@@ -190,11 +218,13 @@ def main():
         if args.command in {"verify", "verify-outside"}:
             report = verify(source, load(args.candidate), args.mask,
                             outside=args.command == "verify-outside")
-        elif args.command in {"edit", "restore"}:
+        elif args.command in {"edit", "restore", "lift-shadows"}:
             if args.command == "edit":
                 image = edit(source, load(args.candidate), args.mask)
-            else:
+            elif args.command == "restore":
                 image = restore(source, args.mask)
+            else:
+                image = lift_shadows(source, args.mask, args.lift, args.feather)
             save_working(image, args.output, profile(source))
             report = {"output": str(args.output), "size": image.size, "mode": image.mode}
         else:

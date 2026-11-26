@@ -9,7 +9,8 @@ def plan(manifest):
         {"scenario": scenario["id"], "run": run, "status": "NOT RUN",
          "prompt": scenario["prompt"], "criteria": scenario["criteria"],
          "mode": scenario["mode"], "checks": scenario.get("checks", []),
-         "artistic": scenario.get("artistic", True), "inputs": scenario.get("inputs", [])}
+         "artistic": scenario.get("artistic", True), "inputs": scenario.get("inputs", []),
+         "input_sha256": scenario.get("input_sha256", {})}
         for scenario in manifest["scenarios"] for run in range(1, 4)
     ]
 def summarize(rows):

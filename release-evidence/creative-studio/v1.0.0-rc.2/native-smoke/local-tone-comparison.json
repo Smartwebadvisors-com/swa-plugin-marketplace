@@ -1,0 +1,17 @@
+{
+  "source_dark_pixels": 26943,
+  "outputs": {
+    "landscape.png": {
+      "allowed_mean_luma": 73.93489118632866,
+      "source_dark_pixels_mean_luma": 35.300783134765986
+    },
+    "protected-composite.png": {
+      "allowed_mean_luma": 85.66053911155171,
+      "source_dark_pixels_mean_luma": 47.19648888394017
+    },
+    "local-shadow-lift.png": {
+      "allowed_mean_luma": 78.71865174904404,
+      "source_dark_pixels_mean_luma": 42.60464684704747
+    }
+  }
+}

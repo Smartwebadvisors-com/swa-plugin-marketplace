@@ -1,7 +1,7 @@
 name: Creative Studio offline evaluation
 on:
   push:
-    branches: ['creative-studio/v1.0.0-rc.1']
+    branches: ['creative-studio/v1.0.0-rc.2']
   pull_request:
     paths:
       - 'plugins/creative-studio/**'
@@ -26,8 +26,11 @@ jobs:
           python3 runner.py --output "${RUNNER_TEMP}/creative-studio-ledger.json"
           python3 -m unittest discover -p 'test_*.py'
           python3 package_candidate.py "${RUNNER_TEMP}/creative-studio.zip"
-          if [ "${GITHUB_REF}" = refs/heads/creative-studio/v1.0.0-rc.1 ]; then
-            cmp "${RUNNER_TEMP}/creative-studio.zip" "${GITHUB_WORKSPACE}/release-evidence/creative-studio/v1.0.0-rc.1/swa-creative-studio-v1.0.0-rc.1.zip"
+          if [ "${GITHUB_REF}" = refs/heads/creative-studio/v1.0.0-rc.2 ]; then
+            fixture_dir="${GITHUB_WORKSPACE}/release-evidence/creative-studio/v1.0.0-rc.2/benchmark-fixtures"
+            python3 "$fixture_dir/run_smoke.py" .. "${RUNNER_TEMP}/studio-fixture-smoke" > "${RUNNER_TEMP}/studio-fixture-results.json"
+            cmp "${RUNNER_TEMP}/studio-fixture-results.json" "$fixture_dir/smoke-results.json"
+            cmp "${RUNNER_TEMP}/creative-studio.zip" "${GITHUB_WORKSPACE}/release-evidence/creative-studio/v1.0.0-rc.2/swa-creative-studio-v1.0.0-rc.2.zip"
           fi
       - uses: actions/upload-artifact@v4
         with:

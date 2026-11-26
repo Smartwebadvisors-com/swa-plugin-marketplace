@@ -1,0 +1,67 @@
+{
+  "scope": "Offline fixture integration smoke test",
+  "clothing": {
+    "before_compositing": {
+      "status": "FAIL",
+      "changed_protected_pixels": 180238,
+      "protected_pixels": 180238,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "after_compositing": {
+      "status": "PASS",
+      "changed_protected_pixels": 0,
+      "protected_pixels": 180238,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "changed_allowed_pixels": 81906
+  },
+  "face": {
+    "before_compositing": {
+      "status": "FAIL",
+      "changed_protected_pixels": 147738,
+      "protected_pixels": 147738,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "after_compositing": {
+      "status": "PASS",
+      "changed_protected_pixels": 0,
+      "protected_pixels": 147738,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "changed_allowed_pixels": 114406
+  },
+  "restoration": {
+    "protected": {
+      "status": "PASS",
+      "changed_protected_pixels": 0,
+      "protected_pixels": 262138,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "masked_rgb_absolute_error_before": 1899,
+    "masked_rgb_absolute_error_after": 27
+  },
+  "logo": {
+    "status": "PASS",
+    "changed_protected_pixels": 0,
+    "protected_pixels": 49364,
+    "size": [
+      256,
+      256
+    ]
+  }
+}

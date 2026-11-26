@@ -2,7 +2,7 @@
 
 ## Fine art
 
-Write down the medium, focal hierarchy, composition, palette, atmosphere, scale and intended output before generating. For landscapes anchor the horizon and major foreground, middle and distant forms. Inspect value separation at thumbnail size and edges, repeated textures, anatomy and reflections at full size. For enhancement preserve the approved master. Ask the native editor for one bounded improvement such as shadow separation or cleaner focal edges, then compare that region against the master. Inspect the same crops at the same scale for unwanted drift, halos, banding and invented details. Use a mask and the selective-edit workflow when a region must stay exact. Use the print workflow for resizing a proof.
+Write down the medium, focal hierarchy, composition, palette, atmosphere, scale and intended output before generating. For landscapes anchor the horizon and major foreground, middle and distant forms. Inspect value separation at thumbnail size and edges, repeated textures, anatomy and reflections at full size. For enhancement preserve the approved master. Ask the native editor for one bounded improvement such as shadow separation or cleaner focal edges, then compare that region against the master. Inspect the same crops at the same scale for unwanted drift, halos, banding and invented details. Use a mask and the selective-edit workflow when a region must stay exact. For an authorized shadow-only adjustment within a defined region, use lift-shadows on the master. It feathers inward from the binary mask, keeps midtones and highlights fixed, and preserves alpha. Inspect the result at 100% and run verify-outside. Use the print workflow for resizing a proof.
 
 ## Precision edits and restoration
 
@@ -31,6 +31,7 @@ From this plugin's directory, using Python 3.11+ and Pillow:
 ```sh
 python skills/creative-director/scripts/studio_image.py --job /private/studio client-a job-1 edit source.png candidate.png allowed.png edited.png
 python skills/creative-director/scripts/studio_image.py --job /private/studio client-a job-1 verify-outside source.png edited.png allowed.png
+python skills/creative-director/scripts/studio_image.py --job /private/studio client-a job-1 lift-shadows source.png allowed.png lifted.png --lift 12 --feather 8
 python skills/creative-director/scripts/studio_image.py --job /private/studio client-a job-1 restore original.png dust-mask.png restored.png
 python skills/creative-director/scripts/studio_image.py --job /private/studio client-a job-1 preflight edited.png vendor.json
 python skills/creative-director/scripts/studio_image.py --job /private/studio client-a job-1 proof edited.png vendor.json proof.tiff

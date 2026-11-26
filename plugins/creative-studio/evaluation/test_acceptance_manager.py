@@ -65,6 +65,16 @@ class ManagerTests(unittest.TestCase):
         data["scores"]["artistic"] = None
         self.assertEqual(record_result(self.root, data)["status"], "REVIEW")
 
+    def test_rejects_replacement_for_frozen_fixture(self):
+        spec = next(row for row in manifest()[1] if row["scenario"] == "face")
+        inputs = {}
+        for label in spec["inputs"]:
+            path = self.root / f"{label}.png"
+            path.write_text("Replacement fixture")
+            inputs[label] = {"path": path.name, "sha256": sha256(path)}
+        with self.assertRaisesRegex(ValueError, "frozen"):
+            record_result(self.root, self.submission(scenario="face", inputs=inputs))
+
     def test_failed_production_axis_overrides_artistic(self):
         data = self.submission(scenario="portrait")
         data["scores"]["production"]["technical"]["points"] = 0

@@ -88,6 +88,9 @@ def assess(root, spec, record):
         paths.add(path)
     if set(spec.get("inputs", [])) != set(inputs):
         raise ValueError("Required fixture inputs and masks are missing or unexpected")
+    for label, expected_hash in spec.get("input_sha256", {}).items():
+        if inputs[label]["sha256"] != expected_hash:
+            raise ValueError(f"Input bytes differ from the frozen {label} fixture")
     checks = record["checks"]
     required = spec["checks"]
     if set(checks) != set(required):

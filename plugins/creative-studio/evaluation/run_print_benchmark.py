@@ -45,7 +45,7 @@ def main():
         record_result(root, {
             "scenario": "print", "run": index, "attempt": 0, "execution": f"local-print-{index}",
             "reviewer": "Automated oracle", "environment": "OFFLINE", "date": args.date.isoformat(),
-            "tool": "print_size.py", "version": f"1.0.0-rc.1 with Python {platform.python_version()}",
+            "tool": "print_size.py", "version": f"1.0.0-rc.2 with Python {platform.python_version()}",
             "prompt": case["prompt"], "notes": "Fresh local process for each deterministic sizing run.",
             "inputs": {}, "artifacts": [{"path": artifact.name, "sha256": sha256(artifact)}],
             "checks": results, "blocking_defects": [],

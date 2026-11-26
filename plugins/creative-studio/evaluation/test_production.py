@@ -5,12 +5,12 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/creative-director/scripts"
 sys.path.insert(0, str(SCRIPTS))
 from job_assets import audit, confined, sha256
-from studio_image import edit, preflight, restore, verify
+from studio_image import edit, lift_shadows, preflight, restore, verify
 
 
 class ProductionTests(unittest.TestCase):
@@ -63,6 +63,21 @@ class ProductionTests(unittest.TestCase):
         Image.new("L", self.source.size, 255).save(self.mask)
         with self.assertRaises(ValueError):
             restore(self.source, self.mask)
+
+    def test_shadow_lift_preserves_alpha_highlights_and_protected_pixels(self):
+        source = Image.new("RGBA", (32, 32), (20, 20, 20, 91))
+        source.putpixel((16, 16), (180, 180, 180, 91))
+        mask = Image.new("L", source.size)
+        ImageDraw.Draw(mask).rectangle((8, 8, 23, 23), fill=255)
+        mask.save(self.mask)
+        result = lift_shadows(source, self.mask, 12, 4)
+        self.assertEqual(verify(source, result, self.mask, outside=True)["status"], "PASS")
+        self.assertEqual(result.getpixel((16, 16)), (180, 180, 180, 91))
+        self.assertGreater(result.getpixel((15, 16))[0], 20)
+        self.assertEqual(result.getpixel((15, 16))[3], 91)
+        self.assertEqual(result.getpixel((8, 8)), source.getpixel((8, 8)))
+        with self.assertRaises(ValueError):
+            lift_shadows(source, self.mask, 12, 32)
 
     def test_proof_resolution_and_original(self):
         source, spec, proof = (self.root / filename for filename in ["src.png", "spec.json", "proof.png"])

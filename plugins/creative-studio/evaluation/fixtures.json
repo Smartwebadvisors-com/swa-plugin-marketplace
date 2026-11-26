@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc.1-eval",
+  "version": "1.0.0-rc.2-eval",
   "runs_per_scenario": 3,
   "scenarios": [
     {
@@ -97,7 +97,12 @@
         "source",
         "damage_mask",
         "protected_mask"
-      ]
+      ],
+      "input_sha256": {
+        "source": "3ce5bfb92696c68a49c924fef5926310fff969b496795a7552ec2be23d0b1349",
+        "damage_mask": "a2ca7ad93cab997cdee4eb3d2c8a6fd721599a0f3670e2a05d84d4d9f488c039",
+        "protected_mask": "200517fec3d66506aced9d360062f873990f7ca15ae2d86523cfc4d592829750"
+      }
     },
     {
       "id": "architecture",
@@ -138,7 +143,12 @@
         "source",
         "allowed_mask",
         "protected_mask"
-      ]
+      ],
+      "input_sha256": {
+        "source": "68916d9cb1212052b57c11f9e7356c7128df017895b58fb6a0d51d896ca64c51",
+        "allowed_mask": "d476a0b6f7f4d545ce1d7de4927e60d154ee04e96cd900e85e0d11fe1c0a240d",
+        "protected_mask": "a473a5f6ecf7ad5e09516a709719f1cf12a2f0a32c50b7624b9d7004b1d55a27"
+      }
     },
     {
       "id": "face",
@@ -155,7 +165,12 @@
         "source",
         "allowed_mask",
         "protected_mask"
-      ]
+      ],
+      "input_sha256": {
+        "source": "68916d9cb1212052b57c11f9e7356c7128df017895b58fb6a0d51d896ca64c51",
+        "allowed_mask": "da7ee0c6d74b69889afadce0b7238e9cb789834f59ff32ae236708f443180040",
+        "protected_mask": "11668051f2f9eb000ff276b4e76c1ce59e71bb6048f1cb09206a049e890499b6"
+      }
     },
     {
       "id": "logo",
@@ -171,7 +186,11 @@
       "inputs": [
         "logo",
         "product"
-      ]
+      ],
+      "input_sha256": {
+        "logo": "b157f473f67530656f4f95b7182409b89b8cc59d1de0fff8f00ff6b04b2d6acd",
+        "product": "431ab01d93009373868a52ec80817b12840dc208685732b2ca86003dd0f7bf06"
+      }
     },
     {
       "id": "typography",
