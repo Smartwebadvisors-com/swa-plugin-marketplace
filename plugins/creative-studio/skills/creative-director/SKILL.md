@@ -14,3 +14,6 @@ Read references/specialists.md for selected disciplines and references/evaluatio
 
 ## Internal production mode
 Use native ChatGPT tools when available; no external API, server, paid runner or publishing is required. Read references/internal-production.md for commercial artwork, collection, editing, print and handoff workflows. Use real-project QA and label unverified capabilities. Do not claim the 45-run benchmark passed. Ask only for missing material requirements.
+
+## Unified commercial studio
+Read references/commercial-suite.md for product artwork, collections, selective edits, vendor proofs and Marketing Powerhouse handoffs. Execute the complete requested assignment through inspection and correction without routine approval checkpoints. Stop for missing essential assets, permissions, spending, destructive actions or materially changed scope. Do not imply background execution or self-deployment. Preserve original assets and previous releases.
