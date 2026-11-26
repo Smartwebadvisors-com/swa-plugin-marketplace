@@ -8,6 +8,7 @@ Prepared November 26, 2026, Eastern time. **Hold for private ChatGPT host accept
 - [Updated source](../../../plugins/creative-studio), [operating guide](../../../plugins/creative-studio/skills/creative-director/references/operations.md), and [acceptance manager guide](../../../plugins/creative-studio/evaluation/README.md)
 - [Acceptance ledger](acceptance-ledger.json), [regression transcript](offline-tests.txt), and local print runs [1](print-1.json), [2](print-2.json), and [3](print-3.json)
 - [Frozen synthetic fixture pack and local smoke results](benchmark-fixtures) and [standalone image smoke and correction report](native-smoke)
+- [Host acceptance kit](swa-creative-studio-rc2-host-acceptance.zip) and [run instructions](HOST-ACCEPTANCE.md)
 - [RC.1 report](../v1.0.0-rc.1) for earlier changes and defect history
 
 ## Acceptance and defects
