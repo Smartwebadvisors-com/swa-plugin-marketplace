@@ -1,0 +1,32 @@
+test_correction_retains_initial_failure (test_acceptance_manager.ManagerTests.test_correction_retains_initial_failure) ... ok
+test_empty_plan (test_acceptance_manager.ManagerTests.test_empty_plan) ... ok
+test_evidence_tampering (test_acceptance_manager.ManagerTests.test_evidence_tampering) ... ok
+test_failed_production_axis_overrides_artistic (test_acceptance_manager.ManagerTests.test_failed_production_axis_overrides_artistic) ... ok
+test_rejects_duplicate_execution_and_missing_first_attempt (test_acceptance_manager.ManagerTests.test_rejects_duplicate_execution_and_missing_first_attempt) ... ok
+test_requires_fixtures_and_both_applicable_axes (test_acceptance_manager.ManagerTests.test_requires_fixtures_and_both_applicable_axes) ... ok
+test_ceiling (test_budget_guard.BudgetTests.test_ceiling) ... ok
+test_invalid (test_budget_guard.BudgetTests.test_invalid) ... ok
+test_over (test_budget_guard.BudgetTests.test_over) ... ok
+test_remaining (test_budget_guard.BudgetTests.test_remaining) ... ok
+test_alignment_and_invalid_mask (test_production.ProductionTests.test_alignment_and_invalid_mask) ... ok
+test_alpha_change_detected (test_production.ProductionTests.test_alpha_change_detected) ... ok
+test_icc_and_incompatible_crop (test_production.ProductionTests.test_icc_and_incompatible_crop) ... ok
+test_masked_edit_preserves_outside (test_production.ProductionTests.test_masked_edit_preserves_outside) ... ok
+test_path_isolation (test_production.ProductionTests.test_path_isolation) ... ok
+test_proof_resolution_and_original (test_production.ProductionTests.test_proof_resolution_and_original) ... ok
+test_restoration_changes_only_damage_and_preserves_alpha (test_production.ProductionTests.test_restoration_changes_only_damage_and_preserves_alpha) ... ok
+test_rights_scopes_and_tampering (test_production.ProductionTests.test_rights_scopes_and_tampering) ... ok
+test_transparency_outside_crop_and_conflicting_jpeg (test_production.ProductionTests.test_transparency_outside_crop_and_conflicting_jpeg) ... ok
+test_duplicate (test_reservation.ReservationTests.test_duplicate) ... ok
+test_invalid (test_reservation.ReservationTests.test_invalid) ... ok
+test_persistence (test_reservation.ReservationTests.test_persistence) ... ok
+test_duplicate (test_runner.LedgerTests.test_duplicate) ... ok
+test_fixture_modes (test_runner.LedgerTests.test_fixture_modes) ... ok
+test_plan (test_runner.LedgerTests.test_plan) ... ok
+test_print_orientation (test_runner.LedgerTests.test_print_orientation) ... ok
+test_wrong_count (test_runner.LedgerTests.test_wrong_count) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.285s
+
+OK

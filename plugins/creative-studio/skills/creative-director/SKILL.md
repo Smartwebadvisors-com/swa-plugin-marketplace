@@ -17,3 +17,8 @@ Use native ChatGPT tools when available; no external API, server, paid runner or
 
 ## Unified commercial studio
 Read references/commercial-suite.md for product artwork, collections, selective edits, vendor proofs and Marketing Powerhouse handoffs. Execute the complete requested assignment through inspection and correction without routine approval checkpoints. Stop for missing essential assets, permissions, spending, destructive actions or materially changed scope. Do not imply background execution or self-deployment. Preserve original assets and previous releases.
+
+## Release candidate production controls
+For the selected specialist, read references/inspectors.md and inspect the actual artifact at full view and at the specified crop or proof scale. For fine art and enhancement, protected edits, restoration, print and commercial assets follow references/operations.md. The production scripts require local Python and Pillow. If the current host provides no local execution, report the affected technical checks as NOT VERIFIED and provide any completed visual review.
+
+For acceptance requests use references/evaluation.md and the Acceptance Test Manager instructions in evaluation/README.md. Retain each original attempt and distinguish native host evidence, local technical checks and paid API evidence. Release a commercial derivative only after its production checks, rights evidence and applicable vendor proof have cleared.

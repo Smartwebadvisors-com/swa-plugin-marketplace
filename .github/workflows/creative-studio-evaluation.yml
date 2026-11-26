@@ -1,5 +1,7 @@
 name: Creative Studio offline evaluation
 on:
+  push:
+    branches: ['creative-studio/v1.0.0-rc.1']
   pull_request:
     paths:
       - 'plugins/creative-studio/**'
@@ -13,11 +15,17 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local evaluation dependencies
+        run: python -m pip install -r plugins/creative-studio/evaluation/requirements.txt
       - name: Generate ledger and validate
         working-directory: plugins/creative-studio/evaluation
         run: |
           python3 runner.py --output ledger.json
           python3 -m unittest discover -p 'test_*.py'
+          python3 package_candidate.py "${RUNNER_TEMP}/creative-studio.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: creative-studio-offline-ledger
