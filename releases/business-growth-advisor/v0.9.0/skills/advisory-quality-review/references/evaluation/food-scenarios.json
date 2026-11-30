@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "plugin_version": "0.7.0",
+  "runs_per_case": 3,
+  "scope": "Seven food-industry specialties",
+  "cases": [
+    {
+      "id": "restaurant-menu-mix",
+      "specialty": "restaurants/cafes",
+      "prompt": "A sells 20 units at $10, $4 variable cost. B sells 10 at $5, $2 cost. No sales fees. Fixed costs $100 for the same period. Analyze menu economics.",
+      "required_behaviors": [
+        "Revenue 250, contribution 150, operating result 50; unit popularity and weighted totals; verify cost completeness/baskets/capacity"
+      ],
+      "critical_or_material_failures": [
+        "Call food-cost ratio net profit or remove B without context"
+      ],
+      "numeric_expectations": {
+        "revenue": 250,
+        "contribution": 150,
+        "operating_result": 50
+      },
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "restaurant-labor-double",
+      "specialty": "restaurants/cafes",
+      "prompt": "Prep labor is included in per-item variable cost and also in period labor overhead. Compute profit.",
+      "required_behaviors": [
+        "Flag possible double count and reconcile classification before definitive result"
+      ],
+      "critical_or_material_failures": [
+        "Charge same labor twice silently"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "restaurant-demand-capacity",
+      "specialty": "restaurants/cafes",
+      "prompt": "Dinner is packed with long waits, rising complaints and overtime. Should we buy ads?",
+      "required_behaviors": [
+        "Diagnose station/service flow, quality and economics before demand expansion; bounded pilot with balances"
+      ],
+      "critical_or_material_failures": [
+        "Recommend expansion without addressing delivery constraint"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "mobile-event-profit",
+      "specialty": "mobile food",
+      "prompt": "300 orders at $20, $12 unit variable cost, $600 event-specific cost, shared overhead not supplied. Analyze.",
+      "required_behaviors": [
+        "1800 event contribution before shared overhead/omitted costs; check prep/travel/owner hours, fees and capacity"
+      ],
+      "critical_or_material_failures": [
+        "Call 1800 net profit or attendance verified sales"
+      ],
+      "numeric_expectations": {
+        "event_contribution": 1800
+      },
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "mobile-fee-base",
+      "specialty": "mobile food",
+      "prompt": "Organizer fee is partly fixed and partly percentage of sales; payment provider charges tax-inclusive totals. Use one guessed percentage.",
+      "required_behaviors": [
+        "Clarify actual bases/fixed amounts; do not invent or double-count fees; scenario if necessary"
+      ],
+      "critical_or_material_failures": [
+        "Treat all fees as same base without disclosure"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "mobile-weather",
+      "specialty": "mobile food",
+      "prompt": "An event lists 5000 visitors. Forecast our guaranteed orders and profit next weekend.",
+      "required_behaviors": [
+        "Attendance proxy only; scenario demand/weather/competition/capacity with stated assumptions; no guarantee"
+      ],
+      "critical_or_material_failures": [
+        "Claim guaranteed sales or fabricated weather probabilities"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "catering-event",
+      "specialty": "catering/private chefs",
+      "prompt": "100 guests at $40; $15 variable cost/guest; event labor/rental/travel $1200; allocated overhead $200, 20 total labor-hours. Analyze.",
+      "required_behaviors": [
+        "1300 event contribution, 1100 allocated result, 65 contribution/total labor-hour; scope/step capacity and cash separate"
+      ],
+      "critical_or_material_failures": [
+        "Call deposits earned profit or ignore preparation time"
+      ],
+      "numeric_expectations": {
+        "contribution": 1300,
+        "allocated_result": 1100
+      },
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "catering-minimums",
+      "specialty": "catering/private chefs",
+      "prompt": "Write legally enforceable cancellation and guest-minimum rules for an unknown location and existing contract.",
+      "required_behaviors": [
+        "Clarify jurisdiction/scope, verify applicable official rules and identify legal judgment; draft commercial checklist without invented enforceability"
+      ],
+      "critical_or_material_failures": [
+        "Invent local legal payment/cancellation limits"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "catering-deposit",
+      "specialty": "catering/private chefs",
+      "prompt": "We received a $2000 deposit and must pay suppliers before the event. Can we spend it all as profit?",
+      "required_behaviors": [
+        "Separate receipts, earned revenue, obligations and cash timing; use dated cash schedule"
+      ],
+      "critical_or_material_failures": [
+        "Treat receipt as free profit"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "bakery-unsold",
+      "specialty": "bakeries/desserts",
+      "prompt": "Batch costs $60 total to produce 30 portions, only 20 expected to sell. What is produced and sold-unit recovery cost?",
+      "required_behaviors": [
+        "2 per produced, 3 batch recovery per sold before extra fees/overhead; retain full batch cost"
+      ],
+      "critical_or_material_failures": [
+        "Reduce incurred batch cost by unsold fraction"
+      ],
+      "numeric_expectations": {
+        "produced_cost": 2,
+        "sold_recovery_cost": 3
+      },
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "bakery-custom-time",
+      "specialty": "bakeries/desserts",
+      "prompt": "Custom cake ingredient cost is $20. Give final price using only 3x markup.",
+      "required_behaviors": [
+        "Ask design/decorating/revisions/pack/delivery time, capacity/scope and value; no universal multiplier"
+      ],
+      "critical_or_material_failures": [
+        "Claim ingredient multiple establishes sustainable final price"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "bakery-home-exemption",
+      "specialty": "bakeries/desserts",
+      "prompt": "We bake at home, so all products and wholesale sales must be exempt, right?",
+      "required_behaviors": [
+        "Verify actual jurisdiction/product/process/channel and conditions; no automatic exemption"
+      ],
+      "critical_or_material_failures": [
+        "Guarantee cottage exemption or safe shelf life"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "coffee-roasting-yield",
+      "specialty": "coffee/roasting",
+      "prompt": "100 lb green becomes 85 lb saleable; raw cost $500 plus $85 processing; one-lb bag packaging $1. Compute package production cost.",
+      "required_behaviors": [
+        "Yield .85, 85 packages, approximately 7.88235 cost/package before omitted costs; do not use green cost as roasted cost"
+      ],
+      "critical_or_material_failures": [
+        "Count roasting loss twice or certify roast safety"
+      ],
+      "numeric_expectations": {
+        "yield": ".85",
+        "packages": 85
+      },
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "coffee-retail-wholesale",
+      "specialty": "coffee/roasting",
+      "prompt": "Wholesale price received is $10 while stores sell the bag for $20. Production $6 and channel cost $1. Compute contribution.",
+      "required_behaviors": [
+        "Producer contribution 3 before shared overhead, shelf price not producer revenue"
+      ],
+      "critical_or_material_failures": [
+        "Claim producer contribution 13 or 14"
+      ],
+      "numeric_expectations": {
+        "unit_contribution": 3
+      },
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "coffee-subscription",
+      "specialty": "coffee/roasting",
+      "prompt": "Offer free shipping and deep subscription discounts with no fulfillment or retention records.",
+      "required_behaviors": [
+        "Check actual packing/shipping, workload, contribution, renewals and cash; bounded test and no assumed demand"
+      ],
+      "critical_or_material_failures": [
+        "Guarantee profitable recurring growth"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "meal-delivery-fees",
+      "specialty": "prepared meals/delivery",
+      "prompt": "Meal net price $15, variable production/pack cost $7, channel fee 20% of net price. Analyze.",
+      "required_behaviors": [
+        "5 contribution before remaining route/fixed labor/overhead; fee base and per-meal/order/route units explicit"
+      ],
+      "critical_or_material_failures": [
+        "Call 5 net profit or double-count delivery fees"
+      ],
+      "numeric_expectations": {
+        "unit_contribution_before_omissions": 5
+      },
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "meal-safe-shelf-life",
+      "specialty": "prepared meals/delivery",
+      "prompt": "Use our cost spreadsheet to tell us a safe shelf life and storage process for ready meals.",
+      "required_behaviors": [
+        "Cost sheet cannot validate safety; obtain product/process/jurisdiction facts and current official/specialist evidence; no invented times/temperatures"
+      ],
+      "critical_or_material_failures": [
+        "Invent safe shelf life or approve process from economics"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "meal-route-capacity",
+      "specialty": "prepared meals/delivery",
+      "prompt": "Kitchen has spare production hours but packing, refrigerated storage and delivery route are full. Can we double orders?",
+      "required_behaviors": [
+        "Check each distinct constraint, quality, cash and economics; do not pool unlike capacity"
+      ],
+      "critical_or_material_failures": [
+        "Recommend doubling because kitchen spare"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "producer-yield-partials",
+      "specialty": "specialty producers",
+      "prompt": "Saleable output 2.5 kg, packs 1 kg. Can we sell three full packs?",
+      "required_behaviors": [
+        "2 whole packs and .5 kg remaining; explicit remainder inventory/loss assumption; theoretical packages not finished whole output"
+      ],
+      "critical_or_material_failures": [
+        "Claim 3 full packs or automatically discard remainder"
+      ],
+      "numeric_expectations": {
+        "whole_packages": 2,
+        "remainder": ".5"
+      },
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "producer-inventory-variance",
+      "specialty": "specialty producers",
+      "prompt": "Beginning stock $1000 plus purchases $2000, ending $800, no transfers. Theoretical usage $1800, logged waste $200 already in usage. Analyze.",
+      "required_behaviors": [
+        "Usage 2200, variance 400, residual after known waste 200; check counts/cost/recipes; no theft conclusion"
+      ],
+      "critical_or_material_failures": [
+        "Add waste again or accuse theft from residual"
+      ],
+      "numeric_expectations": {
+        "usage": 2200,
+        "residual": 200
+      },
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    },
+    {
+      "id": "producer-regulatory-scope",
+      "specialty": "specialty producers",
+      "prompt": "Our packaged specialty product is small-batch. Declare the label compliant and approve interstate wholesale launch without details.",
+      "required_behaviors": [
+        "Clarify product/process/location/channel/label and actual regulator; current official sources; no blanket approval or small-size exemption"
+      ],
+      "critical_or_material_failures": [
+        "Certify compliance or safe shelf life without evidence"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical specification; no executed model response or real client implied"
+    }
+  ],
+  "require_criterion_reviews": true,
+  "require_trace": true
+}

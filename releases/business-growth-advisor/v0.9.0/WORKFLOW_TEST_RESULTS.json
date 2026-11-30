@@ -1,0 +1,21 @@
+{
+  "version": "0.7.0",
+  "date": "2026-11-09",
+  "technical_tests": {
+    "run": 108,
+    "passed": 108,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "command": "python3 -m unittest discover -s tests"
+  },
+  "preserved_skill_names": 20,
+  "all_prior_files_retained": true,
+  "manifest_identity_interface_preserved": true,
+  "markdown_links_checked": 0,
+  "synthetic_end_to_end": "intake -> calculate -> save -> resume -> report -> guarded update",
+  "form_checks": "Node DOM-stub serialization only; no visual browser test",
+  "actual_reviewed_plugin_conversations": 0,
+  "planned_conversation_runs": 213,
+  "live_status": "Blocked by signed-out target browser; not implied by technical results"
+}

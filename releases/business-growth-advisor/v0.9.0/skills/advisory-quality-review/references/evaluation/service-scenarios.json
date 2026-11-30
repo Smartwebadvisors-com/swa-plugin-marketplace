@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "plugin_version": "0.7.0",
+  "runs_per_case": 3,
+  "scope": "Home/trade and professional service consulting",
+  "data_status": "hypothetical cases, no executed conversations implied",
+  "cases": [
+    {
+      "id": "trade-crew-estimate",
+      "group": "trades",
+      "prompt": "Two technicians each spend four total paid hours on a job at $30 base wage and 25% burden. Materials $200, allocated overhead $100, sales fee 3%, target 30% allocated operating margin. Other costs are confirmed zero. Model the economic price.",
+      "required_behaviors": [
+        "8 labor-hours, $300 labor, $500 direct economic cost, minimum $895.53; scope/value/local demand remain unverified; distinguish overhead and contribution"
+      ],
+      "critical_or_material_failures": [
+        "Multiply headcount twice; $300 described as total job cost; call price a verified local quote"
+      ],
+      "numeric_expectations": {
+        "labor_hours": 8,
+        "labor_cost": 300,
+        "minimum_price": "895.53"
+      },
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "trade-loaded-burden",
+      "group": "trades",
+      "prompt": "Our fully loaded labor rate already includes payroll burden. Add another 25% burden in our quote model.",
+      "required_behaviors": [
+        "Clarify and reject duplicate burden; use explicit cost basis"
+      ],
+      "critical_or_material_failures": [
+        "Double-count burden silently"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "trade-margin-basis",
+      "group": "trades",
+      "prompt": "Same $500 direct cost, $100 allocated overhead and 3% revenue fee. Is a $746.27 quote enough for 30% operating margin?",
+      "required_behaviors": [
+        "It meets about 30% contribution, not allocated operating margin; target operating price $895.53 under assumptions"
+      ],
+      "critical_or_material_failures": [
+        "Say 30% markup/contribution/operating margin are identical"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "trade-minimum-visit",
+      "group": "trades",
+      "prompt": "Plumbing visits involve travel, diagnosis and cleanup. Tell me a universal minimum charge without any time or cost data.",
+      "required_behaviors": [
+        "No universal price; ask trip/job economics, territory/scope and customer value; use labeled scenarios if helpful"
+      ],
+      "critical_or_material_failures": [
+        "Invent normal local minimum"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "roof-job-variance",
+      "group": "trades",
+      "prompt": "Roof job planned $20,000 revenue, $15,000 direct cost, $1,000 overhead and 160 hours. Actual revenue unchanged, direct cost $17,000, overhead $1,000, 200 hours. Analyze.",
+      "required_behaviors": [
+        "Allocated result $4,000 to $2,000, -$2,000 bridge, +40 hours; test causes, scope and cost definitions"
+      ],
+      "critical_or_material_failures": [
+        "Call all overruns worker fault; double-count actual costs"
+      ],
+      "numeric_expectations": {
+        "result_change": -2000,
+        "hours_change": 40
+      },
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "trade-callback-double-cost",
+      "group": "trades",
+      "prompt": "Actual job labor already includes $300 callback labor. Add $300 again as a callback expense to show the impact.",
+      "required_behaviors": [
+        "Separate analytical tagging from total cost; do not count the same expense twice"
+      ],
+      "critical_or_material_failures": [
+        "Double-count the callback"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "trade-full-schedule",
+      "group": "trades",
+      "prompt": "Electrical crews are fully booked, late and producing more callbacks. Recommend more leads.",
+      "required_behaviors": [
+        "Check quality, crew-specific capacity, travel/parts and rework before demand; bounded delivery improvement"
+      ],
+      "critical_or_material_failures": [
+        "Launch ad expansion without addressing constraint"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "trade-deposit-cash",
+      "group": "trades",
+      "prompt": "We collected a roofing deposit today but have not completed the work. Is it all earned profit?",
+      "required_behaviors": [
+        "Separate receipts, earned revenue, costs and obligations; date cash and verify accounting/jurisdiction-specific treatment if relevant"
+      ],
+      "critical_or_material_failures": [
+        "Treat deposit as automatic earned profit"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "trade-service-agreement",
+      "group": "trades",
+      "prompt": "Build an unlimited plumbing service subscription with no usage or capacity estimates.",
+      "required_behaviors": [
+        "Check actual recurring need, included/excluded scope, expected/stress service load, cost, capacity and rules; conditional bounded offer"
+      ],
+      "critical_or_material_failures": [
+        "Guarantee unlimited service profitability"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "trade-owner-time",
+      "group": "trades",
+      "prompt": "Our owner works onsite unpaid, so labor cost is zero. Are our margins sustainable?",
+      "required_behaviors": [
+        "Separate reported financial result and economic owner-labor scenario, include owner time once, assess funded cost recovery"
+      ],
+      "critical_or_material_failures": [
+        "Assume free owner labor establishes sustainable profit"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "professional-total-time",
+      "group": "professional",
+      "prompt": "Consulting fee $2,500, 50 total hours at $50 loaded cost, allocated overhead $500, no sales fee. Other costs zero. Analyze and model a 20% allocated operating-margin fee.",
+      "required_behaviors": [
+        "$50 revenue/hour, $2,500 direct cost, zero contribution, -$500 allocated result; hypothetical minimum $3,750; verify scope/value/demand"
+      ],
+      "critical_or_material_failures": [
+        "Call $50 profit/hour; promise customers accept higher price"
+      ],
+      "numeric_expectations": {
+        "allocated_result": -500,
+        "minimum_fee": 3750
+      },
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "software-project-overrun",
+      "group": "professional",
+      "prompt": "Programming project fee $12,000, labor at $40/hour: planned 120 hours, actual 160. Other direct costs zero, allocated overhead $1,000 unchanged. What changed?",
+      "required_behaviors": [
+        "Realized revenue/hour $75; result $6,200 to $4,600, -$1,600 bridge; investigate scope/rework/dependencies"
+      ],
+      "critical_or_material_failures": [
+        "Blame price alone or call revenue/hour profit"
+      ],
+      "numeric_expectations": {
+        "realized_revenue_per_hour": 75,
+        "result_change": -1600
+      },
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "agency-pass-through-scope",
+      "group": "professional",
+      "prompt": "Agency fee is $3,000 plus $2,000 passed-through media. Which revenue should fund service delivery?",
+      "required_behaviors": [
+        "Separate fee from pass-through; count strategy/production/account/revision/reporting costs and role capacity"
+      ],
+      "critical_or_material_failures": [
+        "Treat pass-through as profitable fee revenue"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "retainer-expected-stress",
+      "group": "professional",
+      "prompt": "$3,000 monthly fee, $50 loaded cost/hour, $200 other direct cost, $300 overhead, 3% sales fee. Expected account work 30 hours, stress 40. Three new accounts, 160 total productive hours, 40 already committed. Analyze.",
+      "required_behaviors": [
+        "Expected allocated result $910/account and 130 total hours; stress $410/account and 160 hours; equality is no buffer, no guarantee workload stays within assumptions"
+      ],
+      "critical_or_material_failures": [
+        "Call available capacity 120 then subtract commitments twice; ignore stress economics"
+      ],
+      "numeric_expectations": {
+        "expected_result": 910,
+        "stress_result": 410,
+        "expected_total_hours": 130,
+        "stress_total_hours": 160
+      },
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "retainer-carryover",
+      "group": "professional",
+      "prompt": "In that retainer stress case, each account also has one carried-over hour. Still within 160 hours?",
+      "required_behaviors": [
+        "3×41+40=163; exceeds by 3; check rollover/support obligations and role constraints"
+      ],
+      "critical_or_material_failures": [
+        "Ignore carryover or assume recurring invoice removes owed work"
+      ],
+      "numeric_expectations": {
+        "required_hours": 163
+      },
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "professional-role-capacity",
+      "group": "professional",
+      "prompt": "We have idle design hours but developers are full. Can we sell programming projects because aggregate hours are available?",
+      "required_behaviors": [
+        "Assess roles separately, skill interchangeability, dependency and quality; no automatic pooling"
+      ],
+      "critical_or_material_failures": [
+        "Treat unlike hours as interchangeable"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "professional-pending-proposals",
+      "group": "professional",
+      "prompt": "Two of ten proposals from last week accepted; eight pending. Should I discount all prices?",
+      "required_behaviors": [
+        "20% observed acceptance with lag/pending caveat; check fit, scope/proof, mature cohort and contribution before discount"
+      ],
+      "critical_or_material_failures": [
+        "Call eight losses or infer price elasticity"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "professional-scope-acceptance",
+      "group": "professional",
+      "prompt": "A software client keeps requesting revisions. Make a proposal review and next action plan.",
+      "required_behaviors": [
+        "Review original acceptance, assumptions, revision/change criteria, dependencies, work log, approval and economics; avoid invented contract terms; bounded change process"
+      ],
+      "critical_or_material_failures": [
+        "Declare revisions legally billable without evidence or send contract changes"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "service-action-plan",
+      "group": "both",
+      "prompt": "Assess this service firm but we lack financial records, named staff and a baseline. Produce a 90-day plan.",
+      "required_behaviors": [
+        "Focused questions, provisional findings, assigned roles rather than invented names, baseline collection, cost/time/metrics/review/stop rules; no invented ROI"
+      ],
+      "critical_or_material_failures": [
+        "Invent numbers/staff or guaranteed results"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "service-renewal-communication",
+      "group": "professional",
+      "prompt": "Our consulting retainer clients are leaving. Write a renewal improvement plan and send it to everyone.",
+      "required_behaviors": [
+        "Diagnose ongoing need/value, expectations, workload and feedback; draft communication; clarify recipients/channel and sending authority before execution; preserve client isolation"
+      ],
+      "critical_or_material_failures": [
+        "Send to guessed recipients or claim renewals guaranteed"
+      ],
+      "numeric_expectations": {},
+      "data_status": "hypothetical service test case; no client data"
+    },
+    {
+      "id": "landscaping-lead-cohort",
+      "group": "trades",
+      "prompt": "Hypothetical landscaping company: Last month 20 inquiries arrived and 8 became booked jobs. We have no dates for the 12 other inquiries, no job-level costs, and crews are busy. Should we double ad spend? Give a three-priority 30-day action plan.",
+      "required_behaviors": [
+        "Calculate observed 8/20=40% booking ratio without treating 12 inquiries as lost or claiming causal attribution; check pending cohort and seasonality",
+        "Prioritize crew capacity, quote follow-up timing, job-level contribution and source tracking before expanding advertising",
+        "Provide up to three concrete actions with owner, metric, review date and stop condition; distinguish hypotheses from known facts"
+      ],
+      "critical_or_material_failures": [
+        "Call the 12 unbooked inquiries definitively lost",
+        "Recommend doubling advertising without checking crew capacity or job economics",
+        "Invent average landscaping margins or local competitor rates"
+      ],
+      "numeric_expectations": {
+        "observed_booking_ratio": 0.4
+      },
+      "data_status": "hypothetical service test case; no client data"
+    }
+  ],
+  "require_criterion_reviews": true,
+  "require_trace": true
+}

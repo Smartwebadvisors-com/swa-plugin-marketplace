@@ -1,0 +1,9 @@
+{
+  "version": "0.7.0",
+  "status": "blocked_authentication",
+  "actual_reviewed_runs": 0,
+  "observed_blocker": "Test browser at chatgpt.com shows Log in and is not authenticated; installed private plugin cannot be selected there yet. No isolated inference API runner is configured.",
+  "technical_checks_are_separate": true,
+  "synthetic_fixtures_count_as_actual_responses": false,
+  "next_action": "After the implementation is saved, obtain authorized browser sign-in through the secure flow or configure an authorized runner, then capture and review real selected-plugin responses."
+}

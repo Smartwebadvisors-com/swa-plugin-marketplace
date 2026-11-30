@@ -1,0 +1,16 @@
+---
+name: cash-flow-and-collections
+description: Use when a business needs to collect outstanding invoices, address cash pressure, change deposit or billing practices, or manage the cash impact of inventory and supplier terms.
+---
+
+# Cash flow and collections
+
+Read [shared operating rules](../business-consulting/references/operating-rules.md). Use [financial record intake](../financial-record-intake/SKILL.md) for uploaded books and [financial modeling](../financial-modeling/SKILL.md) for the dated cash calculation. Keep the forecast and the operating actions tied to the same period and source IDs.
+
+1. Confirm the decision date, available opening cash, owner-defined minimum cash reserve, open receivables and commitments through the next critical payment date. Ask for redacted invoice balances, due dates, confirmed or expected receipt dates, disputes, credits, and dated obligations. Include unbilled work and committed purchases separately. Ask about inventory commitments and processor payout delays where applicable.
+2. Reconcile open balances against the ledger as of a stated date. Keep current and overdue balances distinct. For overdue items, age by days past the contractual due date and display disputed balances and payment promises separately; do not count a disputed or promised amount as collected. Mark missing due dates as unknown. Account for posted payments and credits once.
+3. Update existing dated items in the cash model by source or invoice reference rather than adding a second receipt. Keep expected dates separate from due dates. Compare a base forecast with a downside that delays uncertain receipts or accounts for known payment exposures. Report the first reserve breach, the lowest projected cash balance, and the dates and amounts driving the shortfall. If the model lacks reliable timing, give the reconciliation and conditional actions rather than a definitive forecast.
+4. Identify the process causing the gap. For trades, check deposits, job milestones, approved change orders and final invoicing. For services, check retainer billing, milestone acceptance and disputes. For retail and food, check processor settlement, inventory turns, supplier terms and purchase commitments. Match the fix to the cause and check customer, supplier and delivery impact.
+5. Prioritize immediate actions by cash timing and feasibility. Assign a role, date, amount or exposure, next step and escalation trigger. Examples include issuing an approved invoice, resolving a billing dispute, confirming a promised payment, discussing supplier terms, or rescheduling a discretionary purchase. Draft neutral contact language if requested. Do not assume payment terms can be changed unilaterally or advise deferring payroll or taxes as a routine cash lever. Verify applicable requirements from authoritative sources when needed.
+
+Return a short action queue and the dated cash scenarios or missing inputs. Track actual receipts, overdue balances and revised dates at the next review through [performance accountability](../performance-accountability/SKILL.md). Preserve source references, scenarios and action owners in the [client record](../client-workspace/SKILL.md) and apply [advisory quality review](../advisory-quality-review/SKILL.md). Do not contact customers, suppliers or lenders without authorization.
